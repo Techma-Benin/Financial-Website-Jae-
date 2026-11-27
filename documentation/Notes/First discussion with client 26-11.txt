@@ -1,0 +1,154 @@
+Jae O
+
+Nov 19, 4:03 PM
+i havent changed my mind but have a couple of followup questions.
+i think this:
+1 homepage
+2 services offered
+3 publications / articles
+4 client site with stripe/paypal integration and upload capabilities
+5 Who we are
+6 Say hello to us (Landing page)
+
+global footer for the regulatory stuff, link to privacy policy page etc
+
+Questions:
+simple static page(s) i think that i can build, what is an add-on charge?
+i dont think this particularly tough (you are not running an engine or calculator)
+
+T
+TECHMA AI
+Me
+
+Nov 22, 9:59 AM
+Hey Jae! Thanks for the order.
+
+T
+TECHMA AI
+Me
+
+Nov 22, 10:00 AM
+Do you have the list of items you would like defined?
+
+J
+Jae O
+
+Nov 22, 10:06 AM
+not yet. I just wanted to let you know....
+we will need pretty flipcard scrollart in the front page
+
+we have a lot of services and I dont want to excessive crowd the front page 
+
+idea is
+we are nice
+behind the scenes I am an actual expert with very heavy lifting as a background
+
+T
+TECHMA AI
+Me
+
+Nov 22, 10:22 AM
+Got it. Waiting for your decision on what we will be building then - I sent you an extension offer so can have time to start building.
+
+T
+TECHMA AI
+Me
+
+Nov 23, 10:37 AM
+Are you still there?
+
+J
+Jae O
+
+Nov 24, 4:40 PM
+HAHA i am pretty busy how are you doing
+
+T
+TECHMA AI
+Me
+
+Nov 24, 4:41 PM
+Good man and you?
+
+J
+Jae O
+
+Nov 24, 4:43 PM
+how do i add you as teammate or whatever to replit, can i do this?
+
+T
+TECHMA AI
+Me
+
+Nov 24, 4:44 PM
+You can add me as admin there : use my email : Masdouk@techma.ca
+
+J
+Jae O
+
+Nov 24, 5:22 PM
+sent, on the existing are just dumb ideas
+not awful: https://www.ritholtzwealth.com/
+https://datalign.com/ >>> the multipanel rows are good but modern tech is better now
+https://creativeplanning.com/   >>> this one has the "+" where they are reducing # of pages and populating with answers. but it is kinda ugly
+
+we need a GH2 EDGE as a main menu item wherever you put it (that is what I said would be gig2, perhaps).
+
+
+image.png
+
+(2.88 MB)
+
+T
+TECHMA AI
+Me
+
+Nov 24, 5:23 PM
+So building something like that site, correct?
+
+J
+Jae O
+
+Nov 24, 5:24 PM
+i am giving design ideas and it is a test of your creative use of new tech for site design....
+
+J
+Jae O
+
+Nov 24, 5:26 PM
+https://www.scrolltide.co/    >>> example that the advancements for flexibility have exploded (you know this better than i). i need "modular" just in case we need to change course (a certainty).
+
+T
+TECHMA AI
+Me
+
+Nov 24, 5:29 PM
+What about the content we want to use.? The service content..
+
+J
+Jae O
+
+Nov 24, 5:42 PM
+look at the replit and use the 'personal' one to start i will have more in the AM. I unlocked the gate with a w few mockups.
+front page
+hero section
+expertise
+services as a scroll
+simple cintact
+faq
+contact us
+
+this might be too much
+
+J
+Jae O
+
+Nov 24, 5:43 PM
+modern not wild
+
+T
+TECHMA AI
+Me
+
+Nov 26, 12:09 PM
+great!

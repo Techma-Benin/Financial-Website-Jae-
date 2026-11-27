@@ -1,0 +1,26 @@
+---
+import '../styles/interior.css';
+
+interface Props {
+  label: string;
+  title: string;
+  description: string;
+  compact?: boolean;
+  editorial?: boolean;
+}
+
+const { label, title, description, compact = false, editorial = false } = Astro.props;
+---
+
+<section class:list={['inside-hero', { 'inside-hero--compact': compact, 'inside-hero--editorial': editorial }]}>
+  <div class="inside-wrap inside-hero__inner">
+    <div>
+      <p class="inside-label">{label}</p>
+      <h1>{title}</h1>
+    </div>
+    <div class="inside-hero__aside">
+      <p>{description}</p>
+      <slot />
+    </div>
+  </div>
+</section>

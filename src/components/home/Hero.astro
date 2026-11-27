@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import scene from '../../assets/photos/hero-office.webp';
+import Icon from '../Icon.astro';
+
+const articles = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
+const selected = articles.find(article => article.data.heroPick) ?? articles[0];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <Image class="hero__image" src={scene} widths={[640, 960, 1440, 1920, 2400]} sizes="100vw" alt="" loading="eager" fetchpriority="high" quality={83} />
+  <div class="hero__veil"></div>
+  <div class="frame hero__layout">
+    <div class="hero__message">
+      <p class="topic-label hero__topic">Financial planning</p>
+      <h1 id="hero-title">Your finances,<br /><em>in perspective.</em></h1>
+      <p class="hero__deck">A clear view of your options when life, work and money come together.</p>
+      <div class="hero__actions">
+        <a class="action action--light" href="/contact/">Start a conversation <Icon name="arrow" class="diagonal" /></a>
+        <a class="quiet-link" href="#services">Explore services <Icon name="down" /></a>
+      </div>
+    </div>
+    <div class="hero__foot">
+      <a class="scroll-link" href="#approach"><span class="circle"><Icon name="down" /></span> Scroll to explore</a>
+      <!-- The editor can change the selected reading in the article frontmatter. -->
+      {selected && <a class="hero__reading" href={`/publications/${selected.id}/`}><span>Selected reading</span>{selected.data.title} <Icon name="arrow" class="diagonal" /></a>}
+    </div>
+  </div>
+</section>

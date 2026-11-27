@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/city.webp';
+import Icon from '../Icon.astro';
+const entries = (await getCollection('publications')).sort((a,b) => a.data.order - b.data.order);
+---
+<section class="publications" aria-labelledby="publications-title">
+  <div class="frame publications__grid">
+    <div class="publications__image">
+      <Image src={photo} widths={[480, 720, 960, 1280]} sizes="(max-width: 720px) 100vw, 43vw" alt="Two people reviewing a folder together on a city street." quality={82} />
+    </div>
+    <div class="publications__body">
+      <p class="topic-label">Publications</p>
+      <h2 id="publications-title">A closer <em>look.</em></h2>
+      <p class="section-prose">Notes on the questions behind a financial decision.</p>
+      <div class="reading-list">{entries.slice(0,3).map(entry => (
+        <a href={'/publications/' + entry.id + '/'}>
+          <span><small>{entry.data.topic}</small><strong>{entry.data.title}</strong></span>
+          <Icon name="arrow" class="diagonal" />
+        </a>
+      ))}</div>
+      <a class="text-link" href="/publications/">Browse publications <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteriorHero from '../components/InteriorHero.astro';
+import consultation from '../assets/photos/consultation.webp';
+
+const description = 'The Jae O Financial approach starts with the decision you need to make and the facts that could change it.';
+---
+
+<BaseLayout title="Who we are | Jae O Financial" description={description}>
+  <main id="main-content" class="inside">
+    <InteriorHero
+      label="Who we are"
+      title="Good work starts with good questions."
+      description={description}
+    />
+
+    <section class="inside-wrap inside-section inside-split inside-approach" aria-labelledby="approach-title">
+      <div class="inside-approach__photo">
+        <Image src={consultation} alt="" widths={[480, 720, 1080]} sizes="(max-width: 784px) 90vw, 50vw" />
+      </div>
+      <div class="inside-approach__intro">
+        <p class="inside-label">Our approach</p>
+        <h2 id="approach-title">Make the reasoning easy to follow.</h2>
+        <div class="inside-prose">
+          <p>A useful financial conversation makes room for the details and connects them to the decision in front of you. That means being clear about what is known, what is uncertain, and what still needs an answer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="inside-wrap inside-section inside-approach__method" aria-labelledby="approach-method-title">
+      <h2 id="approach-method-title">How a conversation takes shape</h2>
+      <ol class="inside-list inside-approach__steps" role="list">
+        <li>
+          <h3>Start with the decision</h3>
+          <p>What has brought it forward? What matters to you about the outcome?</p>
+        </li>
+        <li>
+          <h3>Check what could change it</h3>
+          <p>Which assumptions are doing the most work? What information would change the comparison?</p>
+        </li>
+        <li>
+          <h3>Agree on what comes next</h3>
+          <p>Who needs to act, what remains open, and when should you look again?</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="inside-cta">
+      <div class="inside-wrap">
+        <h2>See how this looks in practice.</h2>
+        <a class="inside-button" href="/publications/">Read the publications <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

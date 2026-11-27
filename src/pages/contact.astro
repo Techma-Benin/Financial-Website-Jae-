@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteriorHero from '../components/InteriorHero.astro';
+
+const description = 'A short note about the decision you are facing is enough to get your thoughts together.';
+const starter = 'What would I like to talk about?\n\nWhat prompted this now?\n\nIs there a decision or deadline I have in mind?';
+---
+
+<BaseLayout title="Say hello | Jae O Financial" description={description}>
+  <main id="main-content" class="inside">
+    <InteriorHero label="Contact" title="Say hello." description={description} compact />
+    <section class="inside-wrap inside-section inside-split inside-contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">What’s on your mind?</h2>
+        <div class="inside-prose">
+          <p>Start with what brought you here and any timing that matters. A few sentences are enough. Leave out account numbers, personal records, and financial documents.</p>
+          <p>Contact details are pending. This page prepares a draft locally for you to copy.</p>
+        </div>
+        <a class="inside-link" href="/services/">Explore conversation topics <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="inside-note inside-draft">
+        <label for="enquiry-draft">Your enquiry draft</label>
+        <textarea id="enquiry-draft" autocomplete="off" rows="8" maxlength="2400" aria-describedby="enquiry-help">{starter}</textarea>
+        <p id="enquiry-help">Edit the draft here and copy the text when it’s ready.</p>
+        <div class="inside-draft__actions">
+          <button class="inside-button" id="copy-enquiry" type="button" hidden>Copy draft <span aria-hidden="true">↗</span></button>
+          <p id="enquiry-status" class="inside-draft__status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const draft = document.querySelector<HTMLTextAreaElement>('#enquiry-draft');
+  const copy = document.querySelector<HTMLButtonElement>('#copy-enquiry');
+  const status = document.querySelector<HTMLParagraphElement>('#enquiry-status');
+
+  if (draft && copy && status) {
+    copy.hidden = false;
+
+    draft.addEventListener('input', () => {
+      status.textContent = '';
+    });
+
+    copy.addEventListener('click', async () => {
+      const text = draft.value.trim();
+
+      if (!text) {
+        status.textContent = 'Write a short note to copy.';
+        draft.focus();
+        return;
+      }
+
+      copy.disabled = true;
+      copy.setAttribute('aria-busy', 'true');
+      status.textContent = 'Copying…';
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Draft copied.';
+      } catch {
+        draft.focus();
+        draft.select();
+        status.textContent = 'Your draft is selected. Use your device’s copy command.';
+      } finally {
+        copy.disabled = false;
+        copy.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>

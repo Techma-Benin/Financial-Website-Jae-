@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InteriorHero from '../../components/InteriorHero.astro';
+import planning from '../../assets/photos/planning.webp';
+
+const articles = (await getCollection('publications')).sort((first, second) => first.data.order - second.data.order);
+const [featured, ...moreArticles] = articles;
+const description = 'Short reads on getting a plan into focus, weighing a decision, and preparing for a conversation with your advisers.';
+---
+
+<BaseLayout title="Publications | Jae O Financial" description={description}>
+  <main id="main-content" class="inside">
+    <InteriorHero label="Publications" title="Notes for the decisions ahead." description={description} editorial />
+    {featured && (
+      <section class="inside-wrap inside-section inside-featured-article" aria-labelledby="featured-title">
+        <a href={`/publications/${featured.id}/`}>
+          <div class="inside-featured-article__photo">
+            <Image src={planning} alt="" widths={[480, 720, 1080]} sizes="(max-width: 784px) 90vw, 50vw" />
+          </div>
+          <div class="inside-featured-article__text">
+            <p class="inside-label">{featured.data.topic} · {featured.data.readingTime} min read</p>
+            <h2 id="featured-title">{featured.data.title}</h2>
+            <p>{featured.data.description}</p>
+            <span class="inside-link">Read the article <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </section>
+    )}
+    {moreArticles.length > 0 && <section class="inside-wrap inside-section inside-more-articles" aria-label="More articles">
+      <ul class="inside-list inside-article-list" role="list">
+        {moreArticles.map(({ id, data }) => (
+          <li>
+            <a class="inside-article-row" href={`/publications/${id}/`}>
+              <p class="inside-label">{data.topic} · {data.readingTime} min read</p>
+              <div>
+                <h2>{data.title}</h2>
+                <p>{data.description}</p>
+              </div>
+              <span class="inside-article-row__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>}
+  </main>
+</BaseLayout>

@@ -1,21 +1,43 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { isIndexablePath } from '../data/indexing.mjs';
+import heroPhoto from '../assets/photos/hero-office.webp';
+import sans from '../assets/fonts/instrument-sans.woff2?url';
 
-interface Props {
-  title: string;
-}
-
-const { title } = Astro.props;
+interface Props { title: string; description?: string; article?: boolean; }
+const { title, description = 'Financial planning, perspectives and conversations with Jae O Financial.', article = false } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const indexable = canonical && isIndexablePath(canonical.pathname);
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142e27" />
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content="Jae O Financial" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    {canonical && <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={new URL(heroPhoto.src, Astro.site)} />
+      <meta property="og:image:alt" content="Two people in conversation beside tall office windows." />
+      <meta name="twitter:card" content="summary_large_image" />
+      <link rel="sitemap" href="/sitemap-index.xml" />
+    </>}
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader />
     <slot />
+    <SiteFooter />
   </body>
 </html>

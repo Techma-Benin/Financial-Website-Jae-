@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteriorHero from '../components/InteriorHero.astro';
+
+const description = 'The GH2 EDGE page is in preparation.';
+---
+
+<BaseLayout title="GH2 EDGE | Jae O Financial" description={description}>
+  <main id="main-content" class="inside">
+    <InteriorHero label="Jae O Financial" title="GH2 EDGE" description={description} compact />
+    <section class="inside-wrap inside-section inside-split" aria-labelledby="gh2-title">
+      <div>
+        <h2 id="gh2-title">Explore Jae O Financial.</h2>
+      </div>
+      <ul class="inside-list inside-destinations" role="list">
+        <li><a class="inside-link" href="/services/">Explore services <span aria-hidden="true">↗</span></a></li>
+        <li><a class="inside-link" href="/publications/">Read the publications <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

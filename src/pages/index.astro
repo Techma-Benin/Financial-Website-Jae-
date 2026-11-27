@@ -1,9 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Approach from '../components/home/Approach.astro';
+import Services from '../components/home/Services.astro';
+import Publications from '../components/home/Publications.astro';
+import Faq from '../components/home/Faq.astro';
+import Invitation from '../components/home/Invitation.astro';
+import '../styles/home.css';
 ---
-
-<BaseLayout title="Jae O Financial">
-  <main class="mx-auto max-w-6xl px-6 py-12">
-    <h1 class="text-3xl font-semibold">Jae O Financial</h1>
+<BaseLayout title="Jae O Financial | Financial planning & perspective" description="A clear view of your options when life, work and money come together. Explore financial planning, practical questions and perspectives from Jae O Financial.">
+  <main id="main-content" class="home">
+    <Hero />
+    <Approach />
+    <Services />
+    <Publications />
+    <Faq />
+    <Invitation />
   </main>
 </BaseLayout>

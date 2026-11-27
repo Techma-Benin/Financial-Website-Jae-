@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+
+const links = [
+  ['/about/', 'Our approach'], ['/services/', 'Services'],
+  ['/publications/', 'Publications'], ['/gh2-edge/', 'GH2 EDGE'],
+];
+const isHome = Astro.url.pathname === '/';
+---
+<header class:list={['masthead', { 'masthead--overlay': isHome }]}>
+  <div class="frame masthead__row">
+    <Wordmark />
+    <nav class="topnav" aria-label="Primary">
+      {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <div class="masthead__actions">
+      <a class="client-link" href="/client-site/"><Icon name="lock" /> Client access</a>
+      <a class="nav-contact" href="/contact/">Say hello <Icon name="arrow" class="diagonal" /></a>
+    </div>
+    <details class="mobile-nav">
+      <summary aria-label="Navigation menu"><Icon name="menu" class="open-icon" /><Icon name="close" class="close-icon" /></summary>
+      <nav aria-label="Mobile navigation">
+        {links.map(([href, label]) => <a href={href}>{label}<Icon name="arrow" /></a>)}
+        <a href="/client-site/">Client access <Icon name="lock" /></a>
+        <a href="/contact/">Say hello <Icon name="arrow" class="diagonal" /></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  if (menu) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    window.matchMedia('(min-width: 1001px)').addEventListener('change', () => { menu.open = false; });
+  }
+</script>

@@ -1,0 +1,14 @@
+---
+import Icon from '../Icon.astro';
+const questions = [
+  ['Where should I start?', 'Start with one decision you would like to talk through. What has brought it forward? What would you like to understand better?', 'Prepare a first enquiry', '/contact/'],
+  ['What should I prepare for a first conversation?', 'A short description of the situation, any important dates and the questions you already have make a useful starting point. Keep account details and private documents for an agreed secure channel.', 'About privacy', '/privacy/'],
+  ['Where can I read about your approach?', 'The publications explore practical questions about setting priorities, weighing alternatives and working with different advisers.', 'Browse publications', '/publications/'],
+];
+---
+<section class="frame split-section faq" aria-labelledby="faq-title">
+  <div><p class="topic-label">FAQ</p><h2 id="faq-title">First questions.</h2></div>
+  <div class="faq-list">
+    {questions.map(([question, answer, label, href]) => <details><summary>{question}<Icon name="plus" /></summary><p>{answer} <a class="answer-link" href={href}>{label}</a>.</p></details>)}
+  </div>
+</section>

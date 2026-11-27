@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteriorHero from '../components/InteriorHero.astro';
+import { conversationTopics } from '../data/editorial';
+
+const title = 'Make room for better decisions.';
+const description = 'Explore the questions that come up when you are making a plan, facing a change, or bringing several people into a decision.';
+---
+
+<BaseLayout title="Services | Jae O Financial" description={description}>
+  <main id="main-content" class="inside">
+    <InteriorHero label="Services" title={title} description={description} />
+    <div class="inside-wrap">
+      <nav class="inside-inline-nav" aria-label="On this page">
+        {conversationTopics.map(({ id, label }) => (
+          <a class="inside-link" href={`#${id}`}>{label} <span aria-hidden="true">↓</span></a>
+        ))}
+      </nav>
+      {conversationTopics.map(({ id, label, title, summary, detail, prompts, article }) => (
+        <section class="inside-section inside-split inside-feature" id={id} aria-labelledby={`${id}-title`}>
+          <div>
+            <p class="inside-label">{label}</p>
+            <h2 id={`${id}-title`}>{title}</h2>
+            <div class="inside-prose">
+              <p>{summary}</p>
+              <p>{detail}</p>
+            </div>
+            <a class="inside-link" href={`/publications/${article}/`}>
+              Read about {label.toLowerCase()} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="inside-note">
+            <h3>Questions to start with</h3>
+            <ul class="inside-list inside-prose" role="list">
+              {prompts.map((prompt) => <li>{prompt}</li>)}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+    <section class="inside-cta">
+      <div class="inside-wrap">
+        <h2>What would you like to work through?</h2>
+        <a class="inside-button" href="/contact/">Say hello <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

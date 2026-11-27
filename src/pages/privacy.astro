@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteriorHero from '../components/InteriorHero.astro';
+
+const description = 'How this preview handles the enquiry drafting tool and where to take client information.';
+---
+
+<BaseLayout title="Privacy | Jae O Financial" description={description}>
+  <main id="main-content" class="inside">
+    <InteriorHero label="Site information" title="Privacy." description={description} compact />
+    <div class="inside-wrap inside-section inside-privacy">
+      <section class="inside-split inside-feature" aria-labelledby="privacy-draft-title">
+        <h2 id="privacy-draft-title">Enquiry drafts</h2>
+        <div class="inside-prose">
+          <p>The enquiry tool keeps your text in your browser. Choosing Copy draft puts the text on your device’s clipboard.</p>
+          <a class="inside-link" href="/contact/">Visit the contact page <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="inside-split inside-feature" aria-labelledby="privacy-client-title">
+        <h2 id="privacy-client-title">Client information</h2>
+        <div class="inside-prose">
+          <p>For an existing relationship, use the contact channel you already have with Jae O Financial to ask how to share confidential information.</p>
+          <a class="inside-link" href="/client-site/">Go to the client site page <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

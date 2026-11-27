@@ -1,0 +1,49 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InteriorHero from '../../components/InteriorHero.astro';
+import { conversationTopics } from '../../data/editorial';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('publications');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'publications'>;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { data } = article;
+const relatedTopic = conversationTopics.find(({ article: slug }) => slug === article.id);
+---
+
+<BaseLayout article title={`${data.title} | Jae O Financial`} description={data.description}>
+  <main id="main-content" class="inside">
+    <article>
+      <InteriorHero label={`${data.topic} · ${data.readingTime} min read`} title={data.title} description={data.description} compact editorial />
+      <div class="inside-wrap inside-breadcrumb">
+        <a class="inside-link" href="/publications/"><span aria-hidden="true">←</span> All publications</a>
+      </div>
+      <section class="inside-section inside-reading" aria-label="Article text">
+        <div class="inside-prose">
+          <Content />
+        </div>
+      </section>
+    </article>
+    {relatedTopic && (
+      <section class="inside-cta">
+        <div class="inside-wrap">
+          <h2>Keep exploring</h2>
+          <a class="inside-button" href={`/services/#${relatedTopic.id}`}>
+            {relatedTopic.label} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>

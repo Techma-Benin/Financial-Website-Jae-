@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteriorHero from '../components/InteriorHero.astro';
+
+const description = 'This preview shows where existing clients will find their dedicated access.';
+---
+
+<BaseLayout title="Client site | Jae O Financial" description={description}>
+  <main id="main-content" class="inside">
+    <InteriorHero label="Existing clients" title="Client site." description={description} compact />
+    <section class="inside-wrap inside-section inside-split" aria-labelledby="client-access-title">
+      <div>
+        <p class="inside-label">Access status</p>
+        <h2 id="client-access-title">Client access is pending.</h2>
+      </div>
+      <div class="inside-note">
+        <h3>Already in touch?</h3>
+        <div class="inside-prose">
+          <p>Use your existing contact channel for questions about access, invoices, or document delivery.</p>
+        </div>
+        <a class="inside-link" href="/">Return to Jae O Financial <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

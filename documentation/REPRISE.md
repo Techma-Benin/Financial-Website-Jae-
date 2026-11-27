@@ -1,5 +1,7 @@
 # Reprendre Jae O Financial
 
+> **27 novembre 2026 · V3 en préparation.** La V2 a été jugée insuffisante (texte trop grand, hero, services, publications, contact). La proposition de refonte, fondée sur un relevé en mouvement de Primefold et Datalign, est dans [11 · Proposition de refonte V3](Recherche%20design/11-Proposition-refonte-V3.md). Rien n’est implémenté avant validation.
+
 La deuxième proposition est disponible dans `financial-website-jae/` sur la branche locale `design/premiere-vitrine`. Consulter le [relevé de la refonte](../financial-website-jae/docs/v2-design.md) et [l’aperçu local](http://127.0.0.1:4328/). Tout nouvel envoi sur GitHub demande l’accord explicite de l’utilisateur.
 
 L’accueil comprend trois scènes photo, un dossier de décision qui évolue au défilement, des panneaux de services, un choix de publications, une FAQ et une invitation au contact. Chaque section peut être déplacée depuis [index.astro](../financial-website-jae/src/pages/index.astro). La direction utilise Instrument Sans, des surfaces claires, le bleu encre et le cobalt, avec des photographies créditées. [Crédits de la V2](../financial-website-jae/docs/sources.md#deuxième-proposition)

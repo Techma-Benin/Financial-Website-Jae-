@@ -1,6 +1,6 @@
 # Jae O Financial
 
-Première proposition de vitrine en anglais pour Jae. L’accueil, les services, la présentation du cabinet, les publications et le contact sont prérendus avec Astro, TypeScript et Tailwind CSS 4. Le projet part de la discussion client et des références visuelles. Ses sources et ses photographies sont incluses dans le dépôt.
+Vitrine de prévisualisation de vitrine en anglais pour Jae. L’accueil, les services, la présentation du cabinet, les publications et le contact sont prérendus avec Astro, TypeScript et Tailwind CSS 4. Le projet part de la discussion client et des références visuelles. Ses sources et ses photographies sont incluses dans le dépôt.
 
 ## Lancer le site
 
@@ -27,7 +27,7 @@ Le site statique compilé se trouve dans `dist/`. Le budget de build est de 60 s
 | --- | --- |
 | Déplacer, retirer ou ajouter une section d’accueil | Modifier l’ordre des six composants dans [index.astro](src/pages/index.astro). Chaque section possède son fichier dans [components/home](src/components/home/). |
 | Changer un service, sa photo ou ses questions | Modifier [editorial.ts](src/data/editorial.ts). Les trois premières entrées alimentent les panneaux de l’accueil. La page Services reprend la liste entière. Conserver l’identifiant pour préserver les liens existants. |
-| Publier un article | Ajouter un fichier Markdown dans [content/publications](src/content/publications/). Le nom du fichier détermine l’URL. Le champ `order` règle l’ordre et `heroPick: true` désigne la lecture mise en avant dans le premier écran. |
+| Publier un article | Ajouter un fichier Markdown dans [content/publications](src/content/publications/). Le nom du fichier détermine l’URL. Le champ `order` règle l’ordre. Les trois premiers articles apparaissent sur l’accueil. |
 | Ajuster la typographie, les couleurs et la navigation | Consulter [global.css](src/styles/global.css), [SiteHeader](src/components/SiteHeader.astro) et [SiteFooter](src/components/SiteFooter.astro). Les mises en page de l’accueil et des pages intérieures ont leurs propres feuilles de style. |
 | Remplacer un visuel ou une icône | Remplacer la ressource dans [assets](src/assets/), vérifier les recadrages bureau/mobile et mettre à jour les [crédits](docs/sources.md). |
 

@@ -28,3 +28,13 @@ Les fichiers WOFF2 et SVG sont servis depuis le site. Les écrans, animations et
 | `city.webp` | Deux personnes examinent un dossier en ville, introduction aux publications. | [Ketut Subiyanto, Pexels 4964768](https://www.pexels.com/photo/man-and-woman-in-formal-attire-looking-at-the-papers-4964768/) |
 
 Les photographies de stock illustrent les situations évoquées. Lors d’une prochaine itération, un portrait ou une photographie des bureaux remis par le cabinet pourra prendre la place d’une scène d’ambiance. Les images sont stockées en WebP et Astro en génère plusieurs largeurs au build. [Licence Pexels](https://www.pexels.com/license/)
+
+## Deuxième proposition
+
+Le [relevé des choix de la V2](v2-design.md) décrit les interactions développées pour Jae et les limites de l’aperçu. Instrument Sans assure désormais toute la hiérarchie typographique. Les photographies et les icônes créditées ci-dessus sont réutilisées. Le dossier de décision est composé en HTML et CSS.
+
+| Fichier | Sujet et usage | Photographie |
+| --- | --- | --- |
+| `near-window.webp` | Deux personnes devant un ordinateur près d’une baie vitrée, scène Priorities. | [Pexels 3865843](https://www.pexels.com/photo/3865843/) |
+| `work-table.webp` | Conversation autour d’une table éclairée, scène Decisions. | [Pexels 6248968](https://www.pexels.com/photo/6248968/) |
+| `street-conversation.webp` | Deux personnes en conversation dans la rue, publication mise en avant. | [Pexels 4963375](https://www.pexels.com/photo/4963375/) |

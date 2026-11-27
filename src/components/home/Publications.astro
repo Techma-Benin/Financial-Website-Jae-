@@ -1,26 +1,37 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import photo from '../../assets/photos/city.webp';
 import Icon from '../Icon.astro';
+import editorialPhoto from '../../assets/photos/street-conversation.webp';
+
 const entries = (await getCollection('publications')).sort((a,b) => a.data.order - b.data.order);
+const [featured, ...more] = entries.slice(0, 3);
 ---
-<section class="publications" aria-labelledby="publications-title">
-  <div class="frame publications__grid">
-    <div class="publications__image">
-      <Image src={photo} widths={[480, 720, 960, 1280]} sizes="(max-width: 720px) 100vw, 43vw" alt="Two people reviewing a folder together on a city street." quality={82} />
-    </div>
-    <div class="publications__body">
-      <p class="topic-label">Publications</p>
-      <h2 id="publications-title">A closer <em>look.</em></h2>
-      <p class="section-prose">Notes on the questions behind a financial decision.</p>
-      <div class="reading-list">{entries.slice(0,3).map(entry => (
-        <a href={'/publications/' + entry.id + '/'}>
-          <span><small>{entry.data.topic}</small><strong>{entry.data.title}</strong></span>
-          <Icon name="arrow" class="diagonal" />
-        </a>
-      ))}</div>
-      <a class="text-link" href="/publications/">Browse publications <Icon name="arrow" /></a>
-    </div>
+{featured && <section class="publications page-grid" aria-labelledby="publications-title">
+  <div class="section-intro publications__intro" data-reveal>
+    <p class="section-label">Publications</p>
+    <h2 id="publications-title">A little more perspective.</h2>
+    <a class="line-link" href="/publications/">All publications <Icon name="arrow" class="diagonal" /></a>
   </div>
-</section>
+  <div class="publication-grid" data-reveal>
+    <a class="publication publication--lead" href={`/publications/${featured.id}/`}>
+      <Image src={editorialPhoto} widths={[360, 600, 900, 1200]} sizes="(max-width: 780px) 90vw, 47vw" alt="" quality={80} />
+      <div class="publication__text">
+        <p>{featured.data.topic} · {featured.data.readingTime} min read</p>
+        <h3>{featured.data.title}</h3>
+      </div>
+      <span class="publication__arrow"><Icon name="arrow" class="diagonal" /></span>
+    </a>
+    {more.length > 0 && <div class="publication-list">
+      {more.map(entry => (
+        <a class="publication" href={`/publications/${entry.id}/`}>
+          <div class="publication__text">
+            <p>{entry.data.topic} · {entry.data.readingTime} min read</p>
+            <h3>{entry.data.title}</h3>
+          </div>
+          <span class="publication__arrow"><Icon name="arrow" class="diagonal" /></span>
+        </a>
+      ))}
+    </div>}
+  </div>
+</section>}

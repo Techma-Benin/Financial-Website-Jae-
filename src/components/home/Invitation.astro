@@ -1,9 +1,23 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/city.webp';
 import Icon from '../Icon.astro';
 ---
 <section class="invitation" aria-labelledby="invitation-title">
-  <div class="frame invitation__inner">
-    <div><p class="topic-label">Say hello</p><h2 id="invitation-title">What’s on <em>your mind?</em></h2></div>
-    <a class="action action--light" href="/contact/">Start a conversation <Icon name="arrow" class="diagonal" /></a>
+  <div class="invitation__scene page-grid" data-reveal>
+    <Image src={photo} widths={[640, 960, 1440, 1920]} sizes="100vw" alt="" quality={80} />
+    <div class="invitation__light" aria-hidden="true"></div>
+    <div class="invitation__inner">
+      <h2 id="invitation-title">Bring us the decision<br />you’re facing.</h2>
+      <p>Tell us what’s changing and what you’d like to understand better.</p>
+      <a class="action action--white" href="/contact/">Get in touch <Icon name="arrow" class="diagonal" /></a>
+    </div>
   </div>
 </section>
+<script>
+  const invitation = document.querySelector('.invitation__scene');
+  if (invitation) {
+    new IntersectionObserver(([entry]) => invitation.toggleAttribute('data-in-view', entry.isIntersecting))
+      .observe(invitation);
+  }
+</script>

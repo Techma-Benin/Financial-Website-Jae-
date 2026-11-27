@@ -1,11 +1,76 @@
 ---
 import Icon from '../Icon.astro';
+
+const steps = [
+  { title: 'Define the decision', description: 'Start with what might change. Name the decision, when it needs to be made, and what you want to protect.' },
+  { title: 'Compare the trade-offs', description: 'Bring income, ongoing commitments and timing into the same view. See which assumptions make the biggest difference.' },
+  { title: 'Agree on the next step', description: 'Clarify what you can decide now, what needs checking and whom to involve.' },
+];
 ---
-<section id="approach" class="frame approach split-section">
-  <p class="topic-label">Our approach</p>
-  <div>
-    <h2>A financial decision rarely<br class="desktop-break" /> stands <em>alone.</em></h2>
-    <p class="section-prose">A change at work can reshape a plan at home. We start with the decision in front of you, look at what it touches and work through the questions that matter.</p>
-    <a class="text-link" href="/about/">Get to know our approach <Icon name="arrow" class="diagonal" /></a>
+<section id="approach" class="approach page-grid" aria-labelledby="approach-title">
+  <div class="section-intro approach__intro" data-reveal>
+    <p class="section-label">Our approach</p>
+    <h2 id="approach-title">The work behind<br />a clear decision.</h2>
+    <p>Financial questions rarely arrive one at a time. We look at what connects them, starting with the decision that brought you here.</p>
+  </div>
+  <div class="method" data-method data-step="0">
+    <div class="method__stage" aria-hidden="true">
+      <div class="method__stage-head"><span>Decision brief</span><span>Illustrative example</span></div>
+      <div class="method__art">
+        <div class="method__draft">
+          <div class="method__paper" data-sheet="0">
+            <span class="method__key">01 / Question</span>
+            <strong>What would changing how I work mean for my finances?</strong>
+            <span class="method__rule"></span>
+            <span class="method__rule method__rule--short"></span>
+          </div>
+          <div class="method__paper" data-sheet="1">
+            <span class="method__key">02 / Comparison</span>
+            <strong>What changes across both options?</strong>
+            <dl class="method__comparison">
+              <div><dt>Income</dt><dd>Variable</dd></div>
+              <div><dt>Commitments</dt><dd>Ongoing</dd></div>
+              <div><dt>Timing</dt><dd>Flexible</dd></div>
+            </dl>
+          </div>
+          <div class="method__paper" data-sheet="2">
+            <span class="method__key">03 / Next step</span>
+            <strong>Check how much income you need before setting a date.</strong>
+            <span class="method__stamp"><Icon name="arrow" class="diagonal" /></span>
+          </div>
+        </div>
+      </div>
+      <div class="method__progress"><span></span><span></span><span></span></div>
+    </div>
+    <div class="method__steps">
+      {steps.map((step, index) => (
+        <article class="method__step" data-method-step={index}>
+          <span class="method__number" aria-hidden="true">0{index + 1}</span>
+          <div><h3>{step.title}</h3><p>{step.description}</p></div>
+        </article>
+      ))}
+      <a class="line-link" href="/about/">More about our approach <Icon name="arrow" class="diagonal" /></a>
+    </div>
   </div>
 </section>
+
+<script>
+  const method = document.querySelector<HTMLElement>('[data-method]');
+  const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-method-step]'));
+  if (method && steps.length) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const guide = window.innerHeight * .57;
+      let current = 0;
+      for (const step of steps) {
+        if (step.getBoundingClientRect().top <= guide) current = Number(step.dataset.methodStep);
+      }
+      method.dataset.step = String(current);
+    };
+    const requestUpdate = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    update();
+  }
+</script>

@@ -6,8 +6,8 @@ const questions = [
   ['Where can I read about your approach?', 'The publications explore practical questions about setting priorities, weighing alternatives and working with different advisers.', 'Browse publications', '/publications/'],
 ];
 ---
-<section class="frame split-section faq" aria-labelledby="faq-title">
-  <div><p class="topic-label">FAQ</p><h2 id="faq-title">First questions.</h2></div>
+<section class="page-grid faq" aria-labelledby="faq-title">
+  <div class="section-intro" data-reveal><p class="section-label">FAQ</p><h2 id="faq-title">Before you get<br />in touch.</h2></div>
   <div class="faq-list">
     {questions.map(([question, answer, label, href]) => <details><summary>{question}<Icon name="plus" /></summary><p>{answer} <a class="answer-link" href={href}>{label}</a>.</p></details>)}
   </div>

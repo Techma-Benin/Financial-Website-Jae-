@@ -1,29 +1,109 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import scene from '../../assets/photos/hero-office.webp';
+import office from '../../assets/photos/hero-office.webp';
+import planning from '../../assets/photos/near-window.webp';
+import consultation from '../../assets/photos/work-table.webp';
 import Icon from '../Icon.astro';
 
-const articles = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
-const selected = articles.find(article => article.data.heroPick) ?? articles[0];
+const scenes = [
+  { label: 'Perspective', title: 'See the whole picture.', description: 'A clearer view of the financial decisions that shape what comes next.', image: office, focus: 'center 53%' },
+  { label: 'Priorities', title: 'Give your plans a direction.', description: 'See which priorities need your attention now and which have room to move.', image: planning, focus: 'center 48%' },
+  { label: 'Decisions', title: 'Know what each choice involves.', description: 'Bring timing, obligations and open questions into the same conversation.', image: consultation, focus: 'center 45%' },
+];
 ---
-<section class="hero" aria-labelledby="hero-title">
-  <Image class="hero__image" src={scene} widths={[640, 960, 1440, 1920, 2400]} sizes="100vw" alt="" loading="eager" fetchpriority="high" quality={83} />
-  <div class="hero__veil"></div>
-  <div class="frame hero__layout">
-    <div class="hero__message">
-      <p class="topic-label hero__topic">Financial planning</p>
-      <h1 id="hero-title">Your finances,<br /><em>in perspective.</em></h1>
-      <p class="hero__deck">A clear view of your options when life, work and money come together.</p>
-      <div class="hero__actions">
-        <a class="action action--light" href="/contact/">Start a conversation <Icon name="arrow" class="diagonal" /></a>
-        <a class="quiet-link" href="#services">Explore services <Icon name="down" /></a>
+<h1 class="visually-hidden">Financial planning with Jae O Financial</h1>
+<jae-hero class="hero" role="region" aria-label="Financial perspective" aria-roledescription="carousel">
+  <div class="hero__sight">
+    {scenes.map((scene, index) => (
+      <div class="hero__slide" id={`scene-${index}`} data-active={index === 0} inert={index !== 0} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${scenes.length}`}>
+        <Image
+          src={scene.image}
+          widths={[540, 780, 1080, 1440, 1920]}
+          sizes="100vw"
+          alt=""
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'low'}
+          style={`--image-focus:${scene.focus}`}
+          quality={82}
+        />
+        <div class="hero__copy">
+          <p class="hero__title">{scene.title}</p>
+          <p class="hero__description">{scene.description}</p>
+        </div>
       </div>
-    </div>
-    <div class="hero__foot">
-      <a class="scroll-link" href="#approach"><span class="circle"><Icon name="down" /></span> Scroll to explore</a>
-      <!-- The editor can change the selected reading in the article frontmatter. -->
-      {selected && <a class="hero__reading" href={`/publications/${selected.id}/`}><span>Selected reading</span>{selected.data.title} <Icon name="arrow" class="diagonal" /></a>}
+    ))}
+    <div class="hero__actions">
+      <a class="action action--white" href="/contact/">Get in touch <Icon name="arrow" class="diagonal" /></a>
+      <a class="hero__method" href="#approach">See our approach <Icon name="down" /></a>
     </div>
   </div>
-</section>
+  <div class="hero__deck page-grid" hidden>
+    <div class="hero__choices" role="group" aria-label="Featured scenes">
+      {scenes.map((scene, index) => (
+        <button type="button" class="hero__choice" aria-controls={`scene-${index}`} aria-pressed={index === 0}>
+          <span class="hero__tick" aria-hidden="true"></span>
+          <span class="hero__index" aria-hidden="true">0{index + 1}</span>
+          <span class="hero__choice-label">{scene.label}</span>
+        </button>
+      ))}
+    </div>
+    <button class="hero__pause" type="button" aria-label="Pause slides"><span aria-hidden="true"></span></button>
+    <span class="visually-hidden" role="status"></span>
+  </div>
+</jae-hero>
+
+<script>
+  class JaeHero extends HTMLElement {
+    connectedCallback() {
+      const deck = this.querySelector<HTMLElement>('.hero__deck');
+      const pause = this.querySelector<HTMLButtonElement>('.hero__pause');
+      const status = this.querySelector<HTMLElement>('[role="status"]');
+      const scenes = Array.from(this.querySelectorAll<HTMLElement>('.hero__slide'));
+      const choices = Array.from(this.querySelectorAll<HTMLButtonElement>('.hero__choice'));
+      if (!deck || !pause || !status || scenes.length < 2) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const interval = 8500;
+      let active = 0;
+      let playing = !reducedMotion.matches;
+      let visible = true;
+      let timer: number | undefined;
+
+      const show = (index: number, announce = false) => {
+        active = index;
+        scenes.forEach((scene, number) => {
+          scene.dataset.active = String(number === active);
+          scene.inert = number !== active;
+        });
+        choices.forEach((choice, number) => choice.setAttribute('aria-pressed', String(number === active)));
+        if (announce) status.textContent = `${choices[active].querySelector('.hero__choice-label')?.textContent}, slide ${active + 1} of ${scenes.length}.`;
+      };
+
+      const schedule = () => {
+        window.clearTimeout(timer);
+        const running = playing && visible && !document.hidden;
+        this.dataset.running = String(running);
+        pause.dataset.paused = String(!playing);
+        pause.setAttribute('aria-label', playing ? 'Pause slides' : 'Play slides');
+        if (running) timer = window.setTimeout(() => { show((active + 1) % scenes.length); schedule(); }, interval);
+      };
+
+      const stop = () => { playing = false; schedule(); };
+      deck.hidden = false;
+      choices.forEach((choice, index) => choice.addEventListener('click', () => { stop(); show(index, true); }));
+      pause.addEventListener('click', () => { playing = !playing; schedule(); });
+      this.addEventListener('focusin', (event) => { if (event.target !== pause && playing) stop(); });
+      this.querySelector('.hero__sight')?.addEventListener('pointerenter', (event) => {
+        if (event instanceof PointerEvent && event.pointerType === 'mouse' && playing) stop();
+      });
+      reducedMotion.addEventListener('change', (event) => { if (event.matches) stop(); });
+      document.addEventListener('visibilitychange', schedule);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      }, { threshold: .2 }).observe(this);
+      schedule();
+    }
+  }
+  customElements.define('jae-hero', JaeHero);
+</script>

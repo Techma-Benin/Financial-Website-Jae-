@@ -8,7 +8,7 @@ import Faq from '../components/home/Faq.astro';
 import Invitation from '../components/home/Invitation.astro';
 import '../styles/home.css';
 ---
-<BaseLayout title="Jae O Financial | Financial planning & perspective" description="A clear view of your options when life, work and money come together. Explore financial planning, practical questions and perspectives from Jae O Financial.">
+<BaseLayout title="Jae O Financial | Financial planning and perspective" description="A clearer view of the financial decisions that shape what comes next. Explore the approach, services and publications from Jae O Financial.">
   <main id="main-content" class="home">
     <Hero />
     <Approach />
@@ -18,3 +18,21 @@ import '../styles/home.css';
     <Invitation />
   </main>
 </BaseLayout>
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reducedMotion.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.animate(
+          [{ opacity: .22, transform: 'translateY(20px) scale(1.013)' }, { opacity: 1, transform: 'none' }],
+          { duration: 580, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+        );
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: .14 });
+    document.querySelectorAll('[data-reveal]').forEach(target => {
+      if (target.getBoundingClientRect().top >= window.innerHeight) reveal.observe(target);
+    });
+  }
+</script>

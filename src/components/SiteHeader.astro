@@ -8,7 +8,7 @@ const links = [
 ];
 const isHome = Astro.url.pathname === '/';
 ---
-<header class:list={['masthead', { 'masthead--overlay': isHome }]}>
+<header class:list={['masthead', { 'masthead--home': isHome }]}>
   <div class="frame masthead__row">
     <Wordmark />
     <nav class="topnav" aria-label="Primary">
@@ -16,14 +16,14 @@ const isHome = Astro.url.pathname === '/';
     </nav>
     <div class="masthead__actions">
       <a class="client-link" href="/client-site/"><Icon name="lock" /> Client access</a>
-      <a class="nav-contact" href="/contact/">Say hello <Icon name="arrow" class="diagonal" /></a>
+      <a class="action nav-contact" href="/contact/">Get in touch <Icon name="arrow" class="diagonal" /></a>
     </div>
     <details class="mobile-nav">
       <summary aria-label="Navigation menu"><Icon name="menu" class="open-icon" /><Icon name="close" class="close-icon" /></summary>
       <nav aria-label="Mobile navigation">
-        {links.map(([href, label]) => <a href={href}>{label}<Icon name="arrow" /></a>)}
+        {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}<Icon name="arrow" /></a>)}
         <a href="/client-site/">Client access <Icon name="lock" /></a>
-        <a href="/contact/">Say hello <Icon name="arrow" class="diagonal" /></a>
+        <a href="/contact/">Get in touch <Icon name="arrow" class="diagonal" /></a>
       </nav>
     </details>
   </div>
@@ -40,6 +40,6 @@ const isHome = Astro.url.pathname === '/';
     document.addEventListener('click', (event) => {
       if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
     });
-    window.matchMedia('(min-width: 1001px)').addEventListener('change', () => { menu.open = false; });
+    window.matchMedia('(min-width: 981px)').addEventListener('change', () => { menu.open = false; });
   }
 </script>

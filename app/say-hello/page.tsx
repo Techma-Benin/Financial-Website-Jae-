@@ -1,5 +1,10 @@
-import { PageHero } from "@/components/sections/PageHero";
+import { Check, Mail, MapPin, Phone } from "lucide-react";
+import { Container } from "@/components/layout/Container";
+import { ContactForm } from "@/components/sections/ContactForm";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Headline } from "@/components/ui/Headline";
 import { contact } from "@/content/contact";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 const hero = contact.hero;
@@ -7,5 +12,48 @@ const hero = contact.hero;
 export const metadata = pageMetadata({ ...hero, path: "/say-hello" });
 
 export default function SayHelloPage() {
-  return <PageHero {...hero} />;
+  return (
+    <section className="page-hero" aria-labelledby="say-hello-title">
+      <Container className="grid gap-9 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
+        <div className="min-w-0 md:col-span-5">
+          <Eyebrow className="mb-6 text-cobalt">{hero.eyebrow}</Eyebrow>
+          <Headline
+            as="h1"
+            id="say-hello-title"
+            text={hero.headline}
+            className="display"
+          />
+          <ul className="mt-8 grid gap-4 border-t border-line pt-6" role="list">
+            {contact.reassurance.map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <Check
+                  size={20}
+                  className="mt-0.5 shrink-0 text-cobalt"
+                  aria-hidden
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 md:col-span-7">
+          <ContactForm />
+          <address className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm not-italic text-muted">
+            {(
+              [
+                [Mail, site.contact.email],
+                [Phone, site.contact.phone],
+                [MapPin, site.contact.location],
+              ] as const
+            ).map(([Icon, value]) => (
+              <span className="flex min-w-0 items-center gap-2" key={value}>
+                <Icon size={16} className="shrink-0 text-cobalt" aria-hidden />
+                <span className="break-all">{value}</span>
+              </span>
+            ))}
+          </address>
+        </div>
+      </Container>
+    </section>
+  );
 }

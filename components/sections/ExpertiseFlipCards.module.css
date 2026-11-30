@@ -1,0 +1,147 @@
+.pin {
+  padding-block: var(--section-space);
+}
+
+.cards {
+  display: grid;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  margin-top: clamp(1.5rem, 5vh, 3.25rem);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  perspective: 80rem;
+}
+
+.face {
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid color-mix(in srgb, var(--color-line) 28%, transparent);
+}
+
+.front {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-ink);
+}
+
+.front p {
+  margin-top: 0.6rem;
+  color: var(--color-line);
+}
+
+.back {
+  border-top: 0;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+
+.back p + p {
+  margin-top: 0.65rem;
+}
+
+.turnButton,
+.dots {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+[data-enhanced="true"] .pin {
+  padding-block: clamp(3.5rem, 9vh, 6.5rem);
+}
+
+[data-enhanced="true"] .manualTurn,
+[data-enhanced="true"] .scrollTurn {
+  transform-style: preserve-3d;
+}
+
+[data-enhanced="true"] .manualTurn {
+  transition: transform 0.55s var(--ease-out);
+}
+
+[data-enhanced="true"] .card[data-turned="true"] .manualTurn {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-enhanced="true"] .card[data-turned="false"]:hover .manualTurn {
+    transform: rotateY(180deg);
+  }
+}
+
+[data-enhanced="true"] .scrollTurn {
+  display: grid;
+  min-height: clamp(9rem, 21vh, 14rem);
+  transform: rotateY(var(--scroll-angle, 0deg));
+}
+
+[data-enhanced="true"] .face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 3.25rem;
+  border-radius: var(--radius-card);
+  backface-visibility: hidden;
+}
+
+[data-enhanced="true"] .back {
+  border: 1px solid var(--color-line);
+  transform: rotateY(180deg);
+}
+
+[data-enhanced="true"] .turnButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 1rem;
+  border-radius: var(--radius-card);
+  color: var(--color-cobalt-light);
+}
+
+[data-enhanced="true"] .turnButton svg {
+  box-sizing: content-box;
+  padding: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-mist);
+  color: var(--color-cobalt);
+}
+
+[data-enhanced="true"] .dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1rem, 4vh, 2.75rem);
+}
+
+.dots span {
+  width: 0.45rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+}
+
+.dots [data-active="true"] {
+  background: var(--color-line);
+}
+
+@media (min-width: 1100px) {
+  [data-enhanced="true"] .scrollTurn {
+    min-height: clamp(14rem, 32vh, 20rem);
+  }
+}

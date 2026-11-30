@@ -1,0 +1,10 @@
+.glow {
+  position: absolute;
+  inset: -40% -32% -60% 12%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 65% 61%,
+    color-mix(in srgb, var(--color-cobalt) 55%, transparent),
+    transparent 60%
+  );
+}

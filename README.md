@@ -25,7 +25,7 @@ Then ask the reviewer to check Step N with `docs/06-review-checklist.md`.
 | Step | Title | Status |
 |---|---|---|
 | 1 | Scaffold, design tokens, layout shell, all routes | Done |
-| 2 | Home page (the review link for Jae) | To do |
+| 2 | Home page (the review link for Jae) | Built · Safari verification pending |
 | 3 | Services, Who we are, Say hello | To do |
 | 4 | Insights, GH2 EDGE, legal pages, 404 | To do |
 | 5 | Client site mock-up | To do |

@@ -26,18 +26,60 @@ function ScrollSync() {
 
   useEffect(() => {
     let cancelled = false;
-    const refresh = () => {
-      if (!cancelled) ScrollTrigger.refresh();
+    let frame = 0;
+    const queueRefresh = () => {
+      if (cancelled || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        ScrollTrigger.refresh(true);
+      });
     };
-    const frame = requestAnimationFrame(refresh);
-    void document.fonts.ready.then(refresh);
-    window.addEventListener("load", refresh);
+    const refreshAfterImage = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) queueRefresh();
+    };
+    queueRefresh();
+    void document.fonts.ready.then(queueRefresh);
+    window.addEventListener("load", queueRefresh);
+    document.addEventListener("load", refreshAfterImage, true);
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
-      window.removeEventListener("load", refresh);
+      window.removeEventListener("load", queueRefresh);
+      document.removeEventListener("load", refreshAfterImage, true);
     };
   }, [pathname]);
+
+  useEffect(() => {
+    if (!lenis || pathname !== "/") return;
+    const key = "jae:home-scroll";
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      PerformanceNavigationTiming | undefined;
+    let finished = false;
+    let frame = 0;
+
+    const saveScroll = () => {
+      sessionStorage.setItem(key, String(window.scrollY));
+    };
+    const saved = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+    if (navigation?.type === "reload" && saved !== null) {
+      void document.fonts.ready.then(() => {
+        if (finished) return;
+        frame = requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          lenis.scrollTo(Number(saved), { immediate: true, force: true });
+          ScrollTrigger.update();
+        });
+      });
+    }
+
+    window.addEventListener("pagehide", saveScroll);
+    return () => {
+      finished = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pagehide", saveScroll);
+    };
+  }, [lenis, pathname]);
 
   return null;
 }

@@ -1,0 +1,17 @@
+.copy {
+  padding-top: calc(var(--header-height) + clamp(3.5rem, 5.75vw, 6rem));
+  padding-bottom: clamp(3rem, 5.5vw, 5rem);
+  text-align: center;
+}
+
+.media {
+  position: relative;
+  height: clamp(18rem, 58vw, 43rem);
+  background: var(--color-mist);
+}
+
+@media (min-width: 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .media {
+    clip-path: inset(0 20% round 2rem);
+  }
+}

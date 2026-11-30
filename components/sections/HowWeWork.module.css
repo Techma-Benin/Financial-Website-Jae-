@@ -1,0 +1,79 @@
+.diagram {
+  --marker-size: 2.75rem;
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.step:not(:last-child)::before {
+  position: absolute;
+  inset-block: 0 -1.75rem;
+  left: calc(var(--marker-size) / 2);
+  border-inline-start: 1px dashed var(--color-cobalt);
+  content: "";
+}
+
+.number {
+  position: relative;
+  display: grid;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-cobalt);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-inline-end: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .step:not(:last-child)::before {
+    display: none;
+  }
+
+  .line {
+    position: absolute;
+    inset-block-start: calc(var(--marker-size) / 2 - 2px);
+    inset-inline-start: calc(var(--marker-size) / 2);
+    display: block;
+    width: calc(100% * 2 / 3);
+    height: 4px;
+  }
+
+  .dashes {
+    fill: none;
+    stroke: var(--color-cobalt);
+    stroke-width: 1px;
+    stroke-dasharray: 4px 6px;
+  }
+}

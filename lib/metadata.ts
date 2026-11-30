@@ -5,6 +5,13 @@ export const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 );
 
+export const siteSharingImage = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: `${site.name} · ${site.tagline}`,
+};
+
 export function pageMetadata({
   headline,
   intro,
@@ -27,6 +34,7 @@ export function pageMetadata({
       type: "website",
       siteName: site.name,
       url: path,
+      images: [siteSharingImage],
     },
     ...(noindex ? { robots: { index: false, follow: false } } : {}),
   };

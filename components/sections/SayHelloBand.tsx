@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 import styles from "./SayHelloBand.module.css";
 
 export function SayHelloBand() {
@@ -39,11 +39,11 @@ export function SayHelloBand() {
 
           const moveX = gsap.quickTo(button.current, "x", {
             duration: 0.4,
-            ease: "power2.out",
+            ease: gsapEaseOut,
           });
           const moveY = gsap.quickTo(button.current, "y", {
             duration: 0.4,
-            ease: "power2.out",
+            ease: gsapEaseOut,
           });
 
           function followPointer(event: PointerEvent) {

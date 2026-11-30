@@ -41,7 +41,11 @@ export const getInsights = cache(async () => {
         options: { parseFrontmatter: true },
         components: {
           a: ({ href, ...props }) =>
-            href ? <Link href={href} {...props} /> : <a {...props} />,
+            href ? (
+              <Link prefetch={false} href={href} {...props} />
+            ) : (
+              <a {...props} />
+            ),
         },
       });
       const result = frontmatterSchema.safeParse(frontmatter);

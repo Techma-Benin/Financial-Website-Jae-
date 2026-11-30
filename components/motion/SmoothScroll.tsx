@@ -27,6 +27,23 @@ function ScrollSync() {
   useEffect(() => {
     let cancelled = false;
     let frame = 0;
+    let pinnedFocus: HTMLElement | null = null;
+    const rememberPinnedFocus = () => {
+      const active = document.activeElement;
+      pinnedFocus =
+        active instanceof HTMLElement && active.closest(".pin-spacer")
+          ? active
+          : null;
+    };
+    const restorePinnedFocus = () => {
+      if (
+        pinnedFocus?.isConnected &&
+        document.activeElement === document.body
+      ) {
+        pinnedFocus.focus({ preventScroll: true });
+      }
+      pinnedFocus = null;
+    };
     const queueRefresh = () => {
       if (cancelled || frame) return;
       frame = requestAnimationFrame(() => {
@@ -41,11 +58,15 @@ function ScrollSync() {
     void document.fonts.ready.then(queueRefresh);
     window.addEventListener("load", queueRefresh);
     document.addEventListener("load", refreshAfterImage, true);
+    ScrollTrigger.addEventListener("refreshInit", rememberPinnedFocus);
+    ScrollTrigger.addEventListener("refresh", restorePinnedFocus);
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("load", queueRefresh);
       document.removeEventListener("load", refreshAfterImage, true);
+      ScrollTrigger.removeEventListener("refreshInit", rememberPinnedFocus);
+      ScrollTrigger.removeEventListener("refresh", restorePinnedFocus);
     };
   }, [pathname]);
 

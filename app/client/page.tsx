@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 const { login } = portal;
 const inputClass =
-  "mt-2 block min-h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink";
+  "mt-2 block min-h-12 w-full rounded-xl border border-muted/80 bg-white px-4 text-base text-ink";
 
 export const metadata = pageMetadata({
   ...login,

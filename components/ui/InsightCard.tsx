@@ -17,6 +17,7 @@ export function InsightCard({
 
   return (
     <Link
+      prefetch={false}
       href={`/insights/${slug}`}
       className="group site-card site-card-link h-full overflow-hidden"
     >
@@ -31,7 +32,7 @@ export function InsightCard({
             sizes={
               featured
                 ? "(min-width: 1460px) 620px, (min-width: 768px) 46vw, 92vw"
-                : "(min-width: 1376px) 408px, (min-width: 768px) 33vw, 92vw"
+                : "(min-width: 1376px) 408px, (min-width: 768px) 30vw, 92vw"
             }
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-visible:scale-105"
           />

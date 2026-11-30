@@ -22,7 +22,7 @@ export function ValuesHeadline({ headline }: { headline: string }) {
           });
           gsap.fromTo(
             split.words,
-            { filter: "blur(8px)", opacity: 0.2 },
+            { filter: "blur(8px)", opacity: 0.65 },
             {
               filter: "blur(0px)",
               opacity: 1,

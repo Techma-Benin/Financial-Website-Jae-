@@ -3,9 +3,10 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
-import { siteUrl } from "@/lib/metadata";
+import { siteSharingImage, siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 const instrument = localFont({
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
     description: site.footerLine,
     siteName: site.name,
     type: "website",
+    images: [siteSharingImage],
   },
 };
 
@@ -53,9 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <SmoothScroll>
           <Header />
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
+          <PageTransition>{children}</PageTransition>
           <Footer />
         </SmoothScroll>
       </body>

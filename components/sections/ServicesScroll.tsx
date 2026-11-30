@@ -46,12 +46,7 @@ export function ServicesScroll() {
           );
           const distance = () =>
             Math.max(1, panels.scrollWidth - frame.clientWidth);
-          let widths: number[] = [];
           let active = 0;
-          const measure = () => {
-            widths = cards.map((card) => card.offsetWidth);
-          };
-          measure();
 
           const horizontal = gsap.to(panels, {
             x: () => -distance(),
@@ -63,7 +58,6 @@ export function ServicesScroll() {
               end: () => `+=${distance()}`,
               scrub: true,
               invalidateOnRefresh: true,
-              onRefresh: measure,
               onUpdate(trigger) {
                 const index = Math.round(trigger.progress * (cards.length - 1));
                 if (index === active) return;
@@ -94,7 +88,8 @@ export function ServicesScroll() {
             );
           });
 
-          // Keyboard focus must bring the panel into the pinned viewport.
+          let focusFrame = 0;
+          // Keep the focused panel visible after the browser's own focus scroll.
           const revealFocusedPanel = (event: FocusEvent) => {
             if (!(event.target instanceof HTMLElement)) return;
             const card = event.target.closest<HTMLElement>(
@@ -103,22 +98,32 @@ export function ServicesScroll() {
             const trigger = horizontal.scrollTrigger;
             if (!card || !trigger) return;
 
-            const left = card.offsetLeft;
-            const right = left + widths[cards.indexOf(card)];
-            const traveled = trigger.progress * distance();
-            const visibleRight = traveled + frame.clientWidth;
-            if (left >= traveled && right <= visibleRight) return;
+            cancelAnimationFrame(focusFrame);
+            focusFrame = requestAnimationFrame(() => {
+              const left = card.offsetLeft;
+              const right = left + card.offsetWidth;
+              const range = trigger.end - trigger.start;
+              const travel = distance();
+              const progress = gsap.utils.clamp(
+                0,
+                1,
+                (trigger.scroll() - trigger.start) / range,
+              );
+              const traveled = progress * travel;
+              if (left >= traveled && right <= traveled + frame.clientWidth)
+                return;
 
-            const target = left < traveled ? left : right - frame.clientWidth;
-            const progress = gsap.utils.clamp(0, 1, target / distance());
-            trigger.scroll(
-              trigger.start + (trigger.end - trigger.start) * progress,
-            );
-            ScrollTrigger.update();
+              const target = left < traveled ? left : right - frame.clientWidth;
+              trigger.scroll(
+                trigger.start + range * gsap.utils.clamp(0, 1, target / travel),
+              );
+              ScrollTrigger.update();
+            });
           };
 
           panels.addEventListener("focusin", revealFocusedPanel);
           return () => {
+            cancelAnimationFrame(focusFrame);
             panels.removeEventListener("focusin", revealFocusedPanel);
             delete root.dataset.enhanced;
             activeCount.textContent = formatCount(0);
@@ -154,6 +159,7 @@ export function ServicesScroll() {
               {services.map((service) => (
                 <li key={service.slug} data-service-panel="">
                   <Link
+                    prefetch={false}
                     href={`/services#${service.slug}`}
                     className={`${styles.card} site-card`}
                   >
@@ -164,7 +170,7 @@ export function ServicesScroll() {
                         fill
                         className="object-cover"
                         data-service-image=""
-                        sizes="(min-width: 1440px) 400px, (min-width: 768px) 30vw, 93vw"
+                        sizes="(min-width: 1376px) and (prefers-reduced-motion: reduce) 500px, (min-width: 768px) and (prefers-reduced-motion: reduce) 36vw, (min-width: 1376px) 375px, (min-width: 768px) max(15rem, 28vw), 92vw"
                       />
                     </div>
                     <div className={styles.copy}>

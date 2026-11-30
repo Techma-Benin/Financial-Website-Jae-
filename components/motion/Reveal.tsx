@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ComponentPropsWithoutRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 
 export function Reveal({
   children,
@@ -16,7 +16,7 @@ export function Reveal({
           y: 18,
           opacity: 0,
           duration: 0.7,
-          ease: "power3.out",
+          ease: gsapEaseOut,
           scrollTrigger: { trigger: ref.current, start: "top 90%", once: true },
         });
       });

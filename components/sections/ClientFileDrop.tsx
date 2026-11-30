@@ -19,7 +19,7 @@ export function ClientFileDrop() {
   return (
     <>
       <label
-        className="grid min-h-32 cursor-pointer place-items-center gap-2 rounded-card border border-dashed border-cobalt/40 bg-mist/45 px-4 py-6 text-center text-sm font-semibold text-cobalt focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-cobalt-light hover:bg-mist data-[dragging=true]:bg-mist"
+        className="grid min-h-32 cursor-pointer place-items-center gap-2 rounded-card border border-dashed border-cobalt/70 bg-mist/45 px-4 py-6 text-center text-sm font-semibold text-cobalt focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-cobalt-light hover:bg-mist data-[dragging=true]:bg-mist"
         data-dragging={dragging}
         onDragOver={(event) => {
           event.preventDefault();

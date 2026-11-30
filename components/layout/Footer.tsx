@@ -8,7 +8,11 @@ export function Footer() {
       <Container>
         <div className="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-12 md:gap-8">
           <div className="col-span-2 md:col-span-5">
-            <Link href="/" className="text-2xl font-semibold tracking-tight">
+            <Link
+              prefetch={false}
+              href="/"
+              className="text-2xl font-semibold tracking-tight"
+            >
               {site.name}
             </Link>
             <p className="mt-3 max-w-xs text-line">{site.footerLine}</p>
@@ -28,7 +32,11 @@ export function Footer() {
               <ul>
                 {group.links.map(({ href, label }) => (
                   <li key={href}>
-                    <Link href={href} className="nav-link text-sm text-line">
+                    <Link
+                      prefetch={false}
+                      href={href}
+                      className="nav-link text-sm text-line"
+                    >
                       {label}
                     </Link>
                   </li>

@@ -37,6 +37,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
             {[...site.nav, site.client].map(({ label, href }, index) => (
               <Dialog.Close asChild key={href}>
                 <Link
+                  prefetch={false}
                   href={href}
                   aria-current={pathname === href ? "page" : undefined}
                   className="mobile-nav-link nav-link border-b border-line py-3 text-2xl font-semibold"

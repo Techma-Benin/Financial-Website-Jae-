@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, SplitText, useGSAP } from "@/lib/gsap";
 
 export function HeroMotion({ children }: { children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
@@ -24,7 +24,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
           yPercent: 100,
           duration: 0.9,
           stagger: 0.06,
-          ease: "power4.out",
+          ease: gsapEaseOut,
         });
         return () => split.revert();
       });

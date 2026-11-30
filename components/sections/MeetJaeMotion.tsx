@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, SplitText, useGSAP } from "@/lib/gsap";
 
 export function MeetJaeMotion({ children }: { children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
@@ -18,7 +18,7 @@ export function MeetJaeMotion({ children }: { children: ReactNode }) {
         gsap.from(portrait, {
           clipPath: "inset(100% 0 0 0)",
           duration: 0.85,
-          ease: "power4.out",
+          ease: gsapEaseOut,
           scrollTrigger: { trigger: portrait, start: "top 88%", once: true },
         });
 
@@ -30,7 +30,7 @@ export function MeetJaeMotion({ children }: { children: ReactNode }) {
               opacity: 0,
               duration: 0.7,
               stagger: 0.1,
-              ease: "power3.out",
+              ease: gsapEaseOut,
               scrollTrigger: { trigger: quote, start: "top 88%", once: true },
             }),
         });

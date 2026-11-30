@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 
 export function StoryPortrait({ children }: { children: ReactNode }) {
   const portrait = useRef<HTMLDivElement>(null);
@@ -19,7 +19,7 @@ export function StoryPortrait({ children }: { children: ReactNode }) {
           {
             clipPath: "inset(0% 0 0 0)",
             duration: 0.85,
-            ease: "power4.out",
+            ease: gsapEaseOut,
             scrollTrigger: { trigger: image, start: "top 88%", once: true },
           },
         );

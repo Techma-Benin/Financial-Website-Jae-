@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, type MouseEvent } from "react";
 import {
   initialContactState,
   type ContactAction,
@@ -13,9 +13,9 @@ import { gh2Edge } from "@/content/gh2-edge";
 
 const { fields } = contact;
 const fieldClass =
-  "mt-2 w-full min-w-0 rounded-lg border border-muted/60 bg-paper px-3.5 py-3 text-ink focus:border-cobalt aria-invalid:border-red-800";
+  "mt-2 w-full min-w-0 rounded-lg border border-muted/80 bg-paper px-3.5 py-3 text-ink focus:border-cobalt aria-invalid:border-red-800";
 const chipClass =
-  "flex min-h-11 cursor-pointer items-center rounded-full border border-muted/60 bg-paper px-3.5 py-2 text-sm font-semibold leading-tight text-ink peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt-light";
+  "flex min-h-11 cursor-pointer items-center rounded-full border border-muted/80 bg-paper px-3.5 py-2 text-sm font-semibold leading-tight text-ink peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt-light";
 
 const textFields = [
   {
@@ -49,6 +49,14 @@ const fieldIds = {
   message: "contact-message",
   consent: "contact-consent",
 } satisfies Record<keyof typeof fields, string>;
+
+function focusField(event: MouseEvent<HTMLAnchorElement>) {
+  const field = document.getElementById(event.currentTarget.hash.slice(1));
+  if (!field) return;
+  event.preventDefault();
+  field.focus({ preventScroll: true });
+  field.scrollIntoView({ block: "center" });
+}
 
 export function ContactForm({
   submitAction,
@@ -100,6 +108,8 @@ export function ContactForm({
                   <li key={field}>
                     <Link
                       href={`#${fieldIds[field as keyof typeof fieldIds]}`}
+                      prefetch={false}
+                      onClick={focusField}
                       className="underline underline-offset-2"
                     >
                       {messages[0]}
@@ -159,6 +169,7 @@ export function ContactForm({
             <>
               <fieldset
                 id={fieldIds.topics}
+                tabIndex={-1}
                 className="min-w-0"
                 aria-describedby={
                   errors?.topics ? "contact-topics-error" : undefined

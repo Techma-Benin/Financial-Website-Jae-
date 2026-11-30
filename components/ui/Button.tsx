@@ -30,7 +30,7 @@ export function ButtonLink({
   ...props
 }: LinkButtonProps) {
   return (
-    <Link className={style(variant, className)} {...props}>
+    <Link prefetch={false} className={style(variant, className)} {...props}>
       {children}
       {arrow && <ArrowRight size={17} aria-hidden />}
     </Link>

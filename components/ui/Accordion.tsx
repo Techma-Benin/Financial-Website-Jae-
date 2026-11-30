@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type ReactNode } from "react";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { easeOut } from "@/lib/easing";
 
 export type AccordionItem = {
   id: string;
@@ -66,7 +67,7 @@ export function Accordion({
                   exit={reduce ? undefined : { height: 0, opacity: 0 }}
                   transition={{
                     duration: reduce ? 0 : 0.4,
-                    ease: [0.22, 1, 0.36, 1],
+                    ease: easeOut,
                   }}
                 >
                   <div className="max-w-3xl pb-6 pr-8 text-muted">

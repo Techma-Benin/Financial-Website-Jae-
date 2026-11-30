@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { easeOut } from "@/lib/easing";
 import { services, servicesHero } from "@/content/services";
 import styles from "./ServiceList.module.css";
 
@@ -65,17 +66,10 @@ export function ServiceList() {
                 <h2>
                   <RadixAccordion.Trigger
                     className={`accordion-trigger ${styles.trigger}`}
-                    aria-labelledby={`${service.slug}-title`}
-                    aria-describedby={`${service.slug}-summary`}
                   >
                     <span className={styles.copy}>
-                      <span className="subheading" id={`${service.slug}-title`}>
-                        {service.title}
-                      </span>
-                      <span
-                        className="text-base font-normal text-muted"
-                        id={`${service.slug}-summary`}
-                      >
+                      <span className="subheading">{service.title}</span>
+                      <span className="text-base font-normal text-muted">
                         {service.short}
                       </span>
                     </span>
@@ -106,7 +100,7 @@ export function ServiceList() {
                       exit={animate ? { height: 0, opacity: 0 } : undefined}
                       transition={{
                         duration: animate ? 0.4 : 0,
-                        ease: [0.22, 1, 0.36, 1],
+                        ease: easeOut,
                       }}
                     >
                       <dl className={styles.details}>

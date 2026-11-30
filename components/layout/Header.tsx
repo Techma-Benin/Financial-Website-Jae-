@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { site } from "@/content/site";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "./Container";
 import { MobileMenu } from "./MobileMenu";
@@ -33,7 +33,7 @@ export function Header() {
             gsap.from(header, {
               translate: "0 -100%",
               duration: 0.6,
-              ease: "power3.out",
+              ease: gsapEaseOut,
               clearProps: "translate",
             });
           }
@@ -61,6 +61,7 @@ export function Header() {
     >
       <Container className="flex min-h-[var(--header-height)] items-center justify-between gap-3">
         <Link
+          prefetch={false}
           href="/"
           className="shrink-0 py-2 text-xl font-semibold leading-none tracking-tight sm:text-2xl"
         >
@@ -72,6 +73,7 @@ export function Header() {
         >
           {site.nav.map(({ label, href }) => (
             <Link
+              prefetch={false}
               href={href}
               key={href}
               aria-current={
@@ -87,6 +89,7 @@ export function Header() {
         </nav>
         <div className="hidden shrink-0 items-center gap-4 text-sm font-semibold lg:flex xl:gap-6">
           <Link
+            prefetch={false}
             href={site.client.href}
             className="nav-link"
             aria-current={pathname.startsWith("/client") ? "page" : undefined}

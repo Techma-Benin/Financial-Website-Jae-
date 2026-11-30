@@ -29,7 +29,7 @@ Then ask the reviewer to check Step N with `docs/06-review-checklist.md`.
 | 3 | Services, Who we are, Say hello | Done |
 | 4 | Insights, GH2 EDGE, legal pages, 404 | Done |
 | 5 | Client site mock-up | Done |
-| 6 | Motion polish, accessibility, performance | To do |
+| 6 | Motion polish, accessibility, performance | Done |
 | 7 | Deploy a preview link | To do |
 
 Agents update this table when they finish a step.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 import styles from "./TeamDiagram.module.css";
 
 const specialistPositions = [
@@ -35,7 +35,7 @@ export function TeamDiagram({
           {
             strokeDashoffset: 0,
             duration: 0.72,
-            ease: "power3.out",
+            ease: gsapEaseOut,
             stagger: 0.09,
             scrollTrigger: { trigger: figure, start: "top 86%", once: true },
           },

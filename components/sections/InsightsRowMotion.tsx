@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 
 export function InsightsRowMotion({ children }: { children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
@@ -22,7 +22,7 @@ export function InsightsRowMotion({ children }: { children: ReactNode }) {
             opacity: 0,
             duration: 0.65,
             stagger: 0.1,
-            ease: "power3.out",
+            ease: gsapEaseOut,
             scrollTrigger: { trigger: cards[0], start: "top 89%", once: true },
           });
         },

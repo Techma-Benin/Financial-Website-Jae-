@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 import styles from "./HowWeWork.module.css";
 
 export function HowWeWork() {
@@ -39,7 +39,7 @@ export function HowWeWork() {
           steps.current?.querySelectorAll("li").forEach((step, index) => {
             timeline.from(
               step,
-              { opacity: 0, y: 12, duration: 0.25, ease: "power2.out" },
+              { opacity: 0, y: 12, duration: 0.25, ease: gsapEaseOut },
               index / (process.steps.length - 1),
             );
           });

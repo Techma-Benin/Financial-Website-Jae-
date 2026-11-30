@@ -15,11 +15,17 @@ export type AccordionItem = {
 
 type AccordionProps = {
   items: readonly AccordionItem[];
+  headingAs?: "h2" | "h3";
   value?: string;
   onValueChange?: (value: string) => void;
 };
 
-export function Accordion({ items, value, onValueChange }: AccordionProps) {
+export function Accordion({
+  items,
+  headingAs: Heading = "h3",
+  value,
+  onValueChange,
+}: AccordionProps) {
   const [localValue, setLocalValue] = useState("");
   const open = value ?? localValue;
   const reduce = useReducedMotion();
@@ -39,7 +45,7 @@ export function Accordion({ items, value, onValueChange }: AccordionProps) {
           className="border-t border-line"
         >
           <RadixAccordion.Header asChild>
-            <h3>
+            <Heading>
               <RadixAccordion.Trigger className="accordion-trigger flex min-h-16 w-full items-center justify-between gap-5 py-4 text-left text-lg font-semibold">
                 {title}
                 <Plus
@@ -48,7 +54,7 @@ export function Accordion({ items, value, onValueChange }: AccordionProps) {
                   aria-hidden
                 />
               </RadixAccordion.Trigger>
-            </h3>
+            </Heading>
           </RadixAccordion.Header>
           <AnimatePresence initial={false}>
             {open === id && (

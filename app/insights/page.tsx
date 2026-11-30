@@ -1,11 +1,18 @@
+import { InsightsExplorer } from "@/components/sections/InsightsExplorer";
 import { PageHero } from "@/components/sections/PageHero";
 import { insightsHero } from "@/content/insights";
+import { getInsights } from "@/lib/insights";
 import { pageMetadata } from "@/lib/metadata";
 
-const hero = insightsHero;
+export const metadata = pageMetadata({ ...insightsHero, path: "/insights" });
 
-export const metadata = pageMetadata({ ...hero, path: "/insights" });
+export default async function InsightsPage() {
+  const articles = await getInsights();
 
-export default function InsightsPage() {
-  return <PageHero {...hero} />;
+  return (
+    <>
+      <PageHero {...insightsHero} />
+      <InsightsExplorer articles={articles.map(({ metadata }) => metadata)} />
+    </>
+  );
 }

@@ -6,6 +6,7 @@ import { Headline } from "@/components/ui/Headline";
 import { contact } from "@/content/contact";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { submitContact } from "./actions";
 
 const hero = contact.hero;
 
@@ -37,7 +38,7 @@ export default function SayHelloPage() {
           </ul>
         </div>
         <div className="min-w-0 md:col-span-7">
-          <ContactForm />
+          <ContactForm submitAction={submitContact.bind(null, "contact")} />
           <address className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm not-italic text-muted">
             {(
               [

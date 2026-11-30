@@ -14,6 +14,13 @@ export type ContactState = {
   errors?: Partial<Record<keyof ContactValues, string[]>>;
 };
 
+export type ContactMode = "contact" | "gh2-edge";
+
+export type ContactAction = (
+  previous: ContactState,
+  form: FormData,
+) => Promise<ContactState>;
+
 export const initialContactState: ContactState = {
   status: "idle",
   attempt: 0,

@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
-import { submitContact } from "@/app/say-hello/actions";
-import { initialContactState } from "@/app/say-hello/form-state";
+import {
+  initialContactState,
+  type ContactAction,
+  type ContactMode,
+} from "@/app/say-hello/form-state";
 import { Button } from "@/components/ui/Button";
 import { contact } from "@/content/contact";
+import { gh2Edge } from "@/content/gh2-edge";
 
 const { fields } = contact;
 const fieldClass =
@@ -46,11 +50,18 @@ const fieldIds = {
   consent: "contact-consent",
 } satisfies Record<keyof typeof fields, string>;
 
-export function ContactForm() {
+export function ContactForm({
+  submitAction,
+  mode = "contact",
+}: {
+  submitAction: ContactAction;
+  mode?: ContactMode;
+}) {
+  const notify = mode === "gh2-edge";
   const [state, action, pending] = useActionState(
-    submitContact,
+    submitAction,
     initialContactState,
-    "/say-hello",
+    notify ? "/gh2-edge" : "/say-hello",
   );
   const feedback = useRef<HTMLDivElement>(null);
   const { status, attempt, values, errors } = state;
@@ -68,7 +79,7 @@ export function ContactForm() {
       id="contact-form"
       action={action}
       noValidate
-      aria-label={contact.hero.eyebrow}
+      aria-label={notify ? gh2Edge.button : contact.hero.eyebrow}
       aria-busy={pending || undefined}
       className="rounded-card border border-line bg-mist p-5 sm:p-8"
     >
@@ -103,7 +114,7 @@ export function ContactForm() {
       {!success && (
         <div key={attempt} className="grid gap-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            {textFields.map(
+            {(notify ? textFields.slice(0, 2) : textFields).map(
               ({ name, type, autocomplete, required, maxLength }) => {
                 const id = fieldIds[name];
                 return (
@@ -144,96 +155,103 @@ export function ContactForm() {
               },
             )}
           </div>
-          <fieldset
-            id={fieldIds.topics}
-            className="min-w-0"
-            aria-describedby={
-              errors?.topics ? "contact-topics-error" : undefined
-            }
-          >
-            <legend className="mb-2 font-semibold">{fields.topics}</legend>
-            <div className="flex flex-wrap gap-2">
-              {contact.topics.map((topic) => (
-                <label key={topic} className="relative">
-                  <input
-                    type="checkbox"
-                    name="topics"
-                    value={topic}
-                    defaultChecked={values?.topics.includes(topic)}
-                    className="peer sr-only"
-                  />
-                  <span className={chipClass}>{topic}</span>
-                </label>
-              ))}
-            </div>
-            {errors?.topics?.[0] && (
-              <p
-                id="contact-topics-error"
-                className="mt-1 text-sm text-red-900"
-              >
-                {errors.topics[0]}
-              </p>
-            )}
-          </fieldset>
-          <div>
-            <label htmlFor={fieldIds.message} className="font-semibold">
-              {fields.message}
-              <span aria-hidden="true">*</span>
-            </label>
-            <textarea
-              id={fieldIds.message}
-              name="message"
-              rows={4}
-              required
-              maxLength={4000}
-              defaultValue={values?.message}
-              aria-invalid={errors?.message ? true : undefined}
-              aria-describedby={
-                errors?.message ? "contact-message-error" : undefined
-              }
-              className={`${fieldClass} block resize-y`}
-            />
-            {errors?.message?.[0] && (
-              <span
-                id="contact-message-error"
-                className="mt-1 block text-sm text-red-900"
-              >
-                {errors.message[0]}
-              </span>
-            )}
-          </div>
-          <div>
-            <label
-              htmlFor={fieldIds.consent}
-              className="flex min-h-11 cursor-pointer items-center gap-3"
-            >
-              <input
-                id={fieldIds.consent}
-                name="consent"
-                type="checkbox"
-                value="yes"
-                required
-                defaultChecked={values?.consent}
-                aria-invalid={errors?.consent ? true : undefined}
+          {!notify && (
+            <>
+              <fieldset
+                id={fieldIds.topics}
+                className="min-w-0"
                 aria-describedby={
-                  errors?.consent ? "contact-consent-error" : undefined
+                  errors?.topics ? "contact-topics-error" : undefined
                 }
-                className="size-5 shrink-0 accent-cobalt"
-              />
-              <span>{fields.consent}</span>
-            </label>
-            {errors?.consent?.[0] && (
-              <p id="contact-consent-error" className="text-sm text-red-900">
-                {errors.consent[0]}
-              </p>
-            )}
-          </div>
+              >
+                <legend className="mb-2 font-semibold">{fields.topics}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {contact.topics.map((topic) => (
+                    <label key={topic} className="relative">
+                      <input
+                        type="checkbox"
+                        name="topics"
+                        value={topic}
+                        defaultChecked={values?.topics.includes(topic)}
+                        className="peer sr-only"
+                      />
+                      <span className={chipClass}>{topic}</span>
+                    </label>
+                  ))}
+                </div>
+                {errors?.topics?.[0] && (
+                  <p
+                    id="contact-topics-error"
+                    className="mt-1 text-sm text-red-900"
+                  >
+                    {errors.topics[0]}
+                  </p>
+                )}
+              </fieldset>
+              <div>
+                <label htmlFor={fieldIds.message} className="font-semibold">
+                  {fields.message}
+                  <span aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id={fieldIds.message}
+                  name="message"
+                  rows={4}
+                  required
+                  maxLength={4000}
+                  defaultValue={values?.message}
+                  aria-invalid={errors?.message ? true : undefined}
+                  aria-describedby={
+                    errors?.message ? "contact-message-error" : undefined
+                  }
+                  className={`${fieldClass} block resize-y`}
+                />
+                {errors?.message?.[0] && (
+                  <span
+                    id="contact-message-error"
+                    className="mt-1 block text-sm text-red-900"
+                  >
+                    {errors.message[0]}
+                  </span>
+                )}
+              </div>
+              <div>
+                <label
+                  htmlFor={fieldIds.consent}
+                  className="flex min-h-11 cursor-pointer items-center gap-3"
+                >
+                  <input
+                    id={fieldIds.consent}
+                    name="consent"
+                    type="checkbox"
+                    value="yes"
+                    required
+                    defaultChecked={values?.consent}
+                    aria-invalid={errors?.consent ? true : undefined}
+                    aria-describedby={
+                      errors?.consent ? "contact-consent-error" : undefined
+                    }
+                    className="size-5 shrink-0 accent-cobalt"
+                  />
+                  <span>{fields.consent}</span>
+                </label>
+                {errors?.consent?.[0] && (
+                  <p
+                    id="contact-consent-error"
+                    className="text-sm text-red-900"
+                  >
+                    {errors.consent[0]}
+                  </p>
+                )}
+              </div>
+            </>
+          )}
           <Button
             type="submit"
             disabled={pending}
             className="justify-self-start disabled:opacity-60"
           >
-            {contact.button}
+            {notify ? gh2Edge.button : contact.button}
           </Button>
         </div>
       )}

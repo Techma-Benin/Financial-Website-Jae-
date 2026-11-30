@@ -56,6 +56,7 @@ export function Header() {
   return (
     <header
       ref={ref}
+      data-contrast={pathname === "/gh2-edge" ? "light" : undefined}
       className="site-header fixed inset-x-0 top-0 z-40 border-b border-transparent"
     >
       <Container className="flex min-h-[var(--header-height)] items-center justify-between gap-3">

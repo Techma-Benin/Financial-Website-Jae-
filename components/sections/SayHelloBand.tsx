@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Headline } from "@/components/ui/Headline";
+import { HazeSurface } from "@/components/ui/HazeSurface";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
 
@@ -14,8 +15,7 @@ export function SayHelloBand() {
       className="bg-paper py-6 sm:py-10"
     >
       <Container>
-        <div className="mesh rounded-[2rem] px-6 py-24 text-center sm:py-32">
-          <div className="mesh-shade" aria-hidden="true" />
+        <HazeSurface className="rounded-[2rem] px-6 py-24 text-center sm:py-32">
           <Headline
             as="h2"
             id="say-hello-heading"
@@ -28,7 +28,7 @@ export function SayHelloBand() {
           <ButtonLink href={site.hello.href} variant="light" className="mt-9">
             {band.button}
           </ButtonLink>
-        </div>
+        </HazeSurface>
       </Container>
     </section>
   );

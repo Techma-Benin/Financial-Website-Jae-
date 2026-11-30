@@ -5,6 +5,8 @@ import {
   ScrollText,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
+import { Parallax } from "@/components/motion/Parallax";
 import type { CSSProperties, ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { InView } from "@/components/motion/InView";
@@ -67,7 +69,7 @@ function TaxMock() {
           <div key={year} className="flex flex-1 flex-col items-center gap-2">
             <div className="flex w-full flex-1 items-end">
               <div
-                className={`reveal-col w-full rounded-t-md ${index === 4 ? "bg-[#4fd1c0]" : "bg-white/25"}`}
+                className={`reveal-col w-full rounded-t-md ${index === 4 ? "bg-accent" : "bg-white/25"}`}
                 style={{ height: `${Math.round(height * 1.2)}px`, ...d(0.1 * index) }}
               />
             </div>
@@ -173,6 +175,8 @@ const mocks: { label: string; Icon: LucideIcon; mock: ReactNode }[] = [
   { label: "Coordination", Icon: Network, mock: <TeamMock /> },
 ];
 
+const images = ["planning", "city", "consultation", "work-table"];
+
 export function ExpertiseCards() {
   return (
     <section
@@ -180,52 +184,50 @@ export function ExpertiseCards() {
       aria-labelledby="expertise-heading"
       className="section-space bg-paper"
     >
-      <Container>
-        <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <Eyebrow className="mb-4 text-cobalt">{eyebrow}</Eyebrow>
+      <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <Eyebrow className="mb-5 text-cobalt">{eyebrow}</Eyebrow>
             <Headline
               as="h2"
               id="expertise-heading"
-              className="heading max-w-[18ch]"
+              className="heading max-w-[14ch]"
               text={headline}
             />
+            <p className="body-large mt-6 max-w-md text-muted">{intro}</p>
           </div>
-          <p className="body-large text-muted md:col-span-5">{intro}</p>
         </div>
 
-        <ul role="list" className="mt-14 grid gap-5 md:grid-cols-2">
-          {cards.map((card, index) => {
-            const { label, Icon, mock } = mocks[index];
-            return (
-              <li
-                key={card.number}
-                className="overflow-hidden rounded-[1.75rem] border border-line bg-white"
-              >
-                <div className="flex items-center gap-2.5 bg-mist/60 px-6 py-4 text-sm font-medium">
-                  <span className="grid size-7 place-items-center rounded-lg bg-ink text-white">
-                    <Icon size={15} aria-hidden />
-                  </span>
-                  {label}
-                </div>
-                <InView className="bg-[#0b1226] px-6 py-8 sm:px-10">
-                  <div className="mx-auto flex min-h-64 items-center justify-center text-white">
-                    {mock}
-                  </div>
-                </InView>
-                <div className="p-6 sm:p-8">
+        <ul role="list" className="grid gap-16 lg:col-span-7 lg:gap-24">
+          {cards.map((card, index) => (
+            <li key={card.number}>
+              <InView className="relative isolate flex aspect-[16/11] items-center justify-center overflow-hidden rounded-[2rem] bg-night p-6 text-white">
+                <Parallax className="absolute inset-0 -z-20" amount={7}>
+                  <Image
+                    src={`/images/${images[index]}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className="object-cover"
+                  />
+                </Parallax>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_32_30/0.78),rgb(6_32_30/0.9))]"
+                />
+                <div className="flex w-full justify-center">{mocks[index].mock}</div>
+              </InView>
+              <div className="mt-7 grid gap-3 sm:grid-cols-[3.5rem_1fr]">
+                <span className="font-heading text-2xl text-cobalt">
+                  {card.number.padStart(2, "0")}
+                </span>
+                <div>
                   <h3 className="subheading">{card.frontTitle}</h3>
-                  <p className="mt-2 text-muted">{card.frontLine}</p>
-                  <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed">
-                    <span className="mr-2 font-medium text-cobalt">
-                      Behind the scenes
-                    </span>
-                    <span className="text-muted">{card.backText}</span>
-                  </p>
+                  <p className="mt-2 max-w-md text-muted">{card.frontLine}</p>
                 </div>
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ul>
       </Container>
     </section>

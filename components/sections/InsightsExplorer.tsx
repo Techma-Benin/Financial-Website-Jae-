@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { InsightCard } from "@/components/ui/InsightCard";
-import { categories, featuredInsightSlug } from "@/content/insights";
+import { categories } from "@/content/insights";
 import type { InsightMetadata } from "@/lib/insights";
 
 const filters = ["All", ...categories] as const;
@@ -17,8 +17,7 @@ export function InsightsExplorer({
   const matching = articles.filter(
     ({ category }) => filter === "All" || category === filter,
   );
-  const featured = matching.find(({ slug }) => slug === featuredInsightSlug);
-  const remaining = matching.filter(({ slug }) => slug !== featured?.slug);
+  const remaining = matching;
 
   return (
     <section className="bg-mist py-12 md:py-16" aria-label="Browse insights">
@@ -41,11 +40,10 @@ export function InsightsExplorer({
           ))}
         </div>
 
-        {featured && <InsightCard article={featured} featured heading="h2" />}
         {remaining.length > 0 && (
           <ul
             role="list"
-            className={`grid gap-5 md:grid-cols-3 lg:gap-6 ${featured ? "mt-5 lg:mt-6" : ""}`}
+            className="grid gap-5 md:grid-cols-3 lg:gap-6"
           >
             {remaining.map((article) => (
               <li key={article.slug}>

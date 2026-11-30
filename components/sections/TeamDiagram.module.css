@@ -6,8 +6,8 @@
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 2rem;
   background:
-    radial-gradient(60% 60% at 50% 52%, rgb(36 71 192 / 0.4), transparent 70%),
-    #0b1226;
+    radial-gradient(60% 60% at 50% 52%, rgb(10 138 126 / 0.45), transparent 70%),
+    #06201e;
   color: white;
 }
 

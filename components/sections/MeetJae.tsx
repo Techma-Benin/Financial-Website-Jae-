@@ -22,7 +22,7 @@ export function MeetJae() {
           <p className="mt-6 max-w-prose text-muted">{meet.intro}</p>
 
           <blockquote
-            className="mt-8 border-l-2 border-cobalt pl-5 font-serif text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.15] italic"
+            className="mt-8 border-l-2 border-cobalt pl-5 font-heading text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.2]"
             data-meet-quote
           >
             {meet.quote}

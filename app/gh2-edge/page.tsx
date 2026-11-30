@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { HazeSurface } from "@/components/ui/HazeSurface";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
@@ -20,9 +22,6 @@ export default function Gh2EdgePage() {
           <ButtonLink href="#join" variant="light">
             {gh2Edge.button}
           </ButtonLink>
-          <ButtonLink href="#how-it-works" variant="glass">
-            See how it works
-          </ButtonLink>
         </div>
         <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-4">
           {stats.map(({ value, label }) => (
@@ -37,56 +36,103 @@ export default function Gh2EdgePage() {
       </PageHero>
 
       <section id="how-it-works" className="section-space bg-paper">
-        <Container>
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 className="heading md:col-span-7">{steps.heading}</h2>
-            <p className="body-large text-muted md:col-span-5">{steps.intro}</p>
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <Eyebrow className="mb-4 text-cobalt">The program</Eyebrow>
+              <h2 className="heading">{steps.heading}</h2>
+              <p className="body-large mt-6 max-w-md text-muted">{steps.intro}</p>
+            </div>
           </div>
-          <ol role="list" className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <ol role="list" className="lg:col-span-7">
             {steps.items.map(({ title, when, text }, index) => (
               <li
                 key={title}
-                className="flex flex-col rounded-[1.5rem] border border-line bg-white p-6"
+                className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-line py-9 first:border-t-0 first:pt-0 sm:grid-cols-[5rem_1fr]"
               >
-                <span className="text-sm text-muted">
-                  {String(index + 1).padStart(2, "0")} · {when}
+                <span className="font-heading text-5xl leading-none tracking-tight text-cobalt sm:text-6xl">
+                  {index + 1}
                 </span>
-                <h3 className="subheading mt-8">{title}</h3>
-                <p className="mt-3 text-muted">{text}</p>
+                <div>
+                  <p className="text-sm font-medium uppercase tracking-[0.12em] text-muted">
+                    {when}
+                  </p>
+                  <h3 className="subheading mt-2">{title}</h3>
+                  <p className="mt-3 max-w-lg text-muted">{text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </Container>
       </section>
 
-      <section className="section-space bg-mist">
+      <section className="section-space bg-night text-white">
         <Container>
-          <h2 className="heading max-w-[14ch]">{included.heading}</h2>
-          <ul role="list" className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-            {included.items.map(({ title, text }) => (
-              <li key={title} className="bg-paper p-7 sm:p-9">
-                <h3 className="subheading">{title}</h3>
-                <p className="mt-3 text-muted">{text}</p>
-              </li>
-            ))}
+          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <h2 className="heading md:col-span-7">{included.heading}</h2>
+            <p className="max-w-md text-white/65 md:col-span-5">
+              Everything is delivered by your lead adviser, in plain language.
+            </p>
+          </div>
+          <ul role="list" data-stagger className="mt-14 grid gap-4 md:grid-cols-6">
+            {included.items.map(({ title, text }, index) => {
+              const span = [
+                "md:col-span-4",
+                "md:col-span-2",
+                "md:col-span-2",
+                "md:col-span-4",
+                "md:col-span-3",
+                "md:col-span-3",
+              ][index];
+              const tone =
+                index === 0
+                  ? "bg-white text-ink"
+                  : index === 3
+                    ? "bg-cobalt text-white"
+                    : "bg-white/[0.06] text-white";
+              const muted = index === 0 ? "text-muted" : "text-white/70";
+              return (
+                <li
+                  key={title}
+                  className={`flex min-h-56 flex-col justify-between rounded-[1.75rem] p-7 sm:p-9 ${span} ${tone}`}
+                >
+                  <span className={`text-sm ${muted}`}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="subheading max-w-[18ch]">{title}</h3>
+                    <p className={`mt-3 max-w-md ${muted}`}>{text}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </section>
 
       <section className="section-space bg-paper">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow className="mb-4 text-cobalt">Audience</Eyebrow>
-            <h2 className="heading">{audience.heading}</h2>
+        <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:col-span-5">
+            <Image
+              src="/images/work-table.webp"
+              alt="Two advisers reviewing a plan at a table"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
           </div>
-          <ul role="list" className="grid gap-4 lg:col-span-7">
-            {audience.items.map(({ title, text }) => (
-              <li key={title} className="rounded-[1.5rem] border border-line bg-white p-7">
-                <h3 className="subheading">{title}</h3>
-                <p className="mt-2 text-muted">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="lg:col-span-7">
+            <Eyebrow className="mb-4 text-cobalt">Audience</Eyebrow>
+            <h2 className="heading max-w-[16ch]">{audience.heading}</h2>
+            <ul role="list" data-stagger className="mt-12 grid gap-9">
+              {audience.items.map(({ title, text }) => (
+                <li key={title} className="max-w-xl">
+                  <h3 className="subheading">{title}</h3>
+                  <p className="mt-2 text-muted">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
@@ -98,8 +144,7 @@ export default function Gh2EdgePage() {
             <Accordion items={topics} headingAs="h3" />
           </div>
           <div id="join" className="min-w-0 scroll-mt-28 lg:col-span-6">
-            <div className="mesh rounded-[2rem] p-7 sm:p-10">
-              <div className="mesh-shade" aria-hidden="true" />
+            <HazeSurface className="rounded-[2rem] p-7 sm:p-10">
               <h2 className="subheading text-[clamp(1.75rem,3vw,2.25rem)]">
                 {form.heading}
               </h2>
@@ -110,7 +155,7 @@ export default function Gh2EdgePage() {
                   submitAction={submitContact.bind(null, "gh2-edge")}
                 />
               </div>
-            </div>
+            </HazeSurface>
           </div>
         </Container>
       </section>

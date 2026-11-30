@@ -126,6 +126,24 @@ export const services = [
 ];
 
 export const serviceFees = {
+  eyebrow: "Fees",
+  models: [
+    {
+      figure: "Flat",
+      label: "Planning clients",
+      text: "One annual fee, agreed in writing before we start. It covers your plan, your reviews and every call in between.",
+    },
+    {
+      figure: "0.85%",
+      label: "Investment clients",
+      text: "A simple percentage of assets, declining as your balance grows, instead of the planning fee.",
+    },
+    {
+      figure: "$0",
+      label: "Commissions",
+      text: "We never earn commissions or referral fees on anything we recommend. Our advice has one paymaster: you.",
+    },
+  ],
   heading: "How we're paid",
   text: "Fees are agreed in writing before we start, so you always know what you pay and why. Planning clients pay a flat annual fee. Clients who also use our investment management pay a simple, declining percentage of assets instead. We never earn commissions on the products we recommend.",
 };

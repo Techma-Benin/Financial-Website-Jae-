@@ -18,9 +18,7 @@ export default function ServicesPage() {
     <>
       <PageHero {...servicesHero} image="planning" />
       <ServiceList />
-      <div className="pt-20 md:pt-28">
-        <ServiceFees />
-      </div>
+      <ServiceFees />
       <Faq items={serviceQuestions} />
       <SayHelloBand />
     </>

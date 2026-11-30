@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,6 +11,22 @@ import { MobileMenu } from "./MobileMenu";
 export function Header() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+
+  const moveTo = useCallback((link: HTMLElement | null) => {
+    setPill(link ? { left: link.offsetLeft, width: link.offsetWidth } : null);
+  }, []);
+  const settle = useCallback(() => {
+    moveTo(navRef.current?.querySelector<HTMLElement>('[aria-current="page"]') ?? null);
+  }, [moveTo]);
+  useLayoutEffect(() => {
+    settle();
+  }, [pathname, settle]);
+  useEffect(() => {
+    window.addEventListener("resize", settle);
+    return () => window.removeEventListener("resize", settle);
+  }, [settle]);
 
   useGSAP(
     () => {
@@ -55,18 +71,29 @@ export function Header() {
       ref={ref}
       className="site-header fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5"
     >
-      <div className="mx-auto flex min-h-14 max-w-[86rem] items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white/80 py-1.5 pl-5 pr-2 text-ink shadow-[0_8px_30px_rgb(10_16_40/0.08)] backdrop-blur-xl">
+      <div className="mx-auto flex min-h-14 max-w-[86rem] items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white/80 py-1.5 pl-5 pr-2 text-ink shadow-[0_8px_30px_rgb(6_32_30/0.08)] backdrop-blur-xl">
         <Link
           prefetch={false}
           href="/"
-          className="shrink-0 py-2 text-xl font-semibold leading-none tracking-tight"
+          className="font-heading shrink-0 py-2 text-2xl font-semibold leading-none tracking-tight"
         >
           {site.name}
         </Link>
         <nav
+          ref={navRef}
           aria-label="Main navigation"
-          className="hidden items-center gap-1 text-[0.95rem] font-medium lg:flex"
+          onMouseLeave={settle}
+          className="relative hidden items-center gap-1 text-[0.95rem] font-medium lg:flex"
         >
+          <span
+            aria-hidden="true"
+            className="nav-pill"
+            style={{
+              left: pill?.left ?? 0,
+              width: pill?.width ?? 0,
+              opacity: pill ? 1 : 0,
+            }}
+          />
           {site.nav.map(({ label, href }) => (
             <Link
               prefetch={false}
@@ -77,6 +104,9 @@ export function Header() {
                   ? "page"
                   : undefined
               }
+              onMouseEnter={(event) => moveTo(event.currentTarget)}
+              onFocus={(event) => moveTo(event.currentTarget)}
+              onBlur={settle}
               className="nav-link whitespace-nowrap"
             >
               {label}

@@ -1,34 +1,15 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import "@fontsource-variable/source-serif-4/index.css";
+import "@fontsource-variable/inter/index.css";
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 import { siteSharingImage, siteUrl } from "@/lib/metadata";
 import "./globals.css";
-
-const instrument = localFont({
-  src: "./fonts/instrument-sans.woff2",
-  variable: "--font-instrument",
-  display: "swap",
-  weight: "400 700",
-});
-
-const newsreader = localFont({
-  src: [
-    { path: "./fonts/newsreader.woff2", style: "normal", weight: "200 800" },
-    {
-      path: "./fonts/newsreader-italic.woff2",
-      style: "italic",
-      weight: "200 800",
-    },
-  ],
-  variable: "--font-newsreader",
-  display: "swap",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -45,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${instrument.variable} ${newsreader.variable}`}>
+    <html lang="en">
       <body>
         <a
           href="#main-content"
@@ -54,8 +35,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <SmoothScroll>
+          <ScrollAnimations />
           <Header />
-          <PageTransition>{children}</PageTransition>
+          <div className="relative z-10 rounded-b-[2rem] bg-paper">
+            <PageTransition>{children}</PageTransition>
+          </div>
           <Footer />
         </SmoothScroll>
       </body>

@@ -55,7 +55,7 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(6_10_24/0.9)_0%,rgb(6_10_24/0.66)_48%,rgb(6_10_24/0.3)_100%),linear-gradient(0deg,rgb(6_10_24/0.88)_0%,transparent_46%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_20_19/0.9)_0%,rgb(4_20_19/0.66)_48%,rgb(4_20_19/0.3)_100%),linear-gradient(0deg,rgb(4_20_19/0.88)_0%,transparent_46%)]"
       />
       <Container className="flex min-h-[100svh] flex-col justify-between gap-14 pb-8 pt-36 sm:pt-44">
         <div className="max-w-[52rem]">

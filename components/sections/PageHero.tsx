@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
+import { HazeSurface } from "@/components/ui/HazeSurface";
 
 export type PageHeroProps = {
   headline: string;
@@ -23,13 +24,12 @@ export function PageHero({
   className = "",
 }: PageHeroProps) {
   return (
-    <section className={`mesh ${className}`}>
-      <div className="mesh-shade" aria-hidden="true" />
+    <HazeSurface as="section" className={className}>
       <Container className="grid items-end gap-10 pb-16 pt-40 sm:pb-24 sm:pt-48 lg:grid-cols-12 lg:gap-14">
         <div className={image ? "lg:col-span-7" : "lg:col-span-9"}>
           {eyebrow && (
             <Eyebrow className="mb-6 inline-flex items-center gap-2 text-white/70">
-              <span className="size-1.5 rounded-full bg-[#4fd1c0]" aria-hidden />
+              <span className="size-1.5 rounded-full bg-accent" aria-hidden />
               {eyebrow}
             </Eyebrow>
           )}
@@ -54,6 +54,6 @@ export function PageHero({
           </div>
         )}
       </Container>
-    </section>
+    </HazeSurface>
   );
 }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -7,6 +8,8 @@ export type PageHeroProps = {
   headline: string;
   eyebrow?: string;
   intro?: string;
+  /** Name of a photo in /public/images shown as a card beside the text. */
+  image?: string;
   children?: ReactNode;
   className?: string;
 };
@@ -15,18 +18,41 @@ export function PageHero({
   eyebrow,
   headline,
   intro,
+  image,
   children,
   className = "",
 }: PageHeroProps) {
   return (
-    <section className={`page-hero ${className}`}>
-      <Container>
-        <div className="section-heading">
-          {eyebrow && <Eyebrow className="mb-6">{eyebrow}</Eyebrow>}
+    <section className={`mesh ${className}`}>
+      <div className="mesh-shade" aria-hidden="true" />
+      <Container className="grid items-end gap-10 pb-16 pt-40 sm:pb-24 sm:pt-48 lg:grid-cols-12 lg:gap-14">
+        <div className={image ? "lg:col-span-7" : "lg:col-span-9"}>
+          {eyebrow && (
+            <Eyebrow className="mb-6 inline-flex items-center gap-2 text-white/70">
+              <span className="size-1.5 rounded-full bg-[#4fd1c0]" aria-hidden />
+              {eyebrow}
+            </Eyebrow>
+          )}
           <Headline as="h1" text={headline} className="display" />
-          {intro && <p className="body-large mt-6 max-w-2xl">{intro}</p>}
+          {intro && (
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
+              {intro}
+            </p>
+          )}
           {children}
         </div>
+        {image && (
+          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-white/15 shadow-2xl lg:col-span-5 lg:block">
+            <Image
+              src={`/images/${image}.webp`}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 0px"
+              className="object-cover"
+            />
+          </div>
+        )}
       </Container>
     </section>
   );

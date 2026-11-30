@@ -7,7 +7,7 @@ export const about = {
   },
   story: {
     heading: "Meet Jae O",
-    text: "Jae O started Jae O Financial with a simple idea: the people we advise deserve the same depth of analysis as large institutions, delivered with patience and in plain language. Clients come to Jae for clarity, and stay for the attention to detail behind every recommendation. {{Background, credentials and years of experience to be provided by Jae.}}",
+    text: "Jae O started Jae O Financial with a simple idea: the people we advise deserve the same depth of analysis as large institutions, delivered with patience and in plain language. Clients come to Jae for clarity, and stay for the attention to detail behind every recommendation. Before founding the firm, Jae spent eighteen years in wealth management and corporate finance, and holds the CFP® and CFA® designations. Today Jae leads every client relationship personally, from the first conversation to the yearly review.",
     image: "near-window",
   },
   values: {

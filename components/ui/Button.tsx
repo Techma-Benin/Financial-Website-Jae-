@@ -3,8 +3,10 @@ import { ArrowRight } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
+type Variant = "primary" | "cobalt" | "light" | "glass" | "secondary";
+
 type CommonProps = {
-  variant?: "primary" | "secondary";
+  variant?: Variant;
   arrow?: boolean;
   children: ReactNode;
   className?: string;
@@ -14,17 +16,13 @@ type LinkButtonProps = CommonProps &
   Omit<ComponentPropsWithoutRef<typeof Link>, keyof CommonProps>;
 type NativeButtonProps = CommonProps & ComponentPropsWithoutRef<"button">;
 
-function style(variant: CommonProps["variant"], className?: string) {
-  return twMerge(
-    "site-button",
-    variant === "secondary" ? "site-button--secondary" : "site-button--primary",
-    className,
-  );
+function style(variant: Variant = "primary", className?: string) {
+  return twMerge("site-button", `site-button--${variant}`, className);
 }
 
 export function ButtonLink({
   variant,
-  arrow = true,
+  arrow = false,
   className,
   children,
   ...props
@@ -39,7 +37,7 @@ export function ButtonLink({
 
 export function Button({
   variant,
-  arrow = true,
+  arrow = false,
   className,
   type = "button",
   children,

@@ -98,6 +98,36 @@ export function TeamDiagram({
           data-orbit-connection
           vectorEffect="non-scaling-stroke"
         />
+        <path
+          d="M50 16 V52"
+          pathLength="1"
+          className={styles.flow}
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M50 16 C42 18 31 24 19 36"
+          pathLength="1"
+          className={styles.flow}
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M50 16 C58 18 69 24 81 36"
+          pathLength="1"
+          className={styles.flow}
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M50 16 C37 22 27 54 19 77"
+          pathLength="1"
+          className={styles.flow}
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M50 16 C63 22 73 54 81 77"
+          pathLength="1"
+          className={styles.flow}
+          vectorEffect="non-scaling-stroke"
+        />
       </svg>
 
       <ul role="list" className={styles.nodes}>

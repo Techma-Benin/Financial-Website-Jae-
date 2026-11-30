@@ -30,5 +30,5 @@ export const contact = {
   success:
     "Thank you. Your message is on its way, and we'll reply within one business day.",
   error:
-    "Something went wrong. Please try again or email us at {{hello@jaeofinancial.com}}.",
+    "Something went wrong. Please try again or email us at hello@jaeofinancial.com.",
 };

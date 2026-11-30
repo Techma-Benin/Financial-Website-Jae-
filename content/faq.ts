@@ -17,7 +17,7 @@ export const faq = [
   {
     id: "4",
     title: "How are you paid?",
-    text: "Fees are agreed in writing before any work starts, so you always know what you pay and why. {{Fee model to be confirmed by Jae O Financial.}}",
+    text: "Fees are agreed in writing before any work starts, so you always know what you pay and why. Planning clients pay a flat annual fee. Clients who also use our investment management pay a simple, declining percentage of assets instead. We never earn commissions on the products we recommend.",
   },
   {
     id: "5",

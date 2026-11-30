@@ -13,7 +13,7 @@ export const metadata = pageMetadata({ ...hero, path: "/who-we-are" });
 export default function WhoWeArePage() {
   return (
     <>
-      <PageHero {...hero} />
+      <PageHero {...hero} image="near-window" />
       <JaeStory />
       <Values />
       <TeamOrbit />

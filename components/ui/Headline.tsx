@@ -5,13 +5,7 @@ type HeadlineProps = Omit<ComponentPropsWithoutRef<"h1">, "children"> & {
   text: string;
 };
 
+/** Content files may still mark an accent word with *asterisks*; it renders as plain text. */
 export function Headline({ as: Tag = "h2", text, ...props }: HeadlineProps) {
-  const [before, accent, after] = text.split("*");
-  return (
-    <Tag {...props}>
-      {before}
-      {accent && <em>{accent}</em>}
-      {after}
-    </Tag>
-  );
+  return <Tag {...props}>{text.replaceAll("*", "")}</Tag>;
 }

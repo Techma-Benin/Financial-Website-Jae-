@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
@@ -10,45 +10,34 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import styles from "./ServicesScroll.module.css";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 const { eyebrow, headline, intro, link } = home.services;
-
-function formatCount(index: number) {
-  return String(index + 1).padStart(2, "0");
-}
+const featured = services.slice(0, 5);
 
 export function ServicesScroll() {
   const section = useRef<HTMLElement>(null);
   const pinned = useRef<HTMLDivElement>(null);
-  const viewport = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
-      const root = section.current;
       const pin = pinned.current;
-      const frame = viewport.current;
+      const frame = wrap.current;
       const panels = track.current;
-      const activeCount = counter.current;
-      if (!root || !pin || !frame || !panels || !activeCount) return;
+      if (!pin || !frame || !panels) return;
 
       const media = gsap.matchMedia();
       media.add(
-        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
-          root.dataset.enhanced = "true";
-
-          const cards = Array.from(
-            panels.querySelectorAll<HTMLElement>("[data-service-panel]"),
-          );
+          // The page scrolls exactly as far as the cards move, so it never
+          // feels like a long locked section.
           const distance = () =>
-            Math.max(1, panels.scrollWidth - frame.clientWidth);
-          let active = 0;
-
-          const horizontal = gsap.to(panels, {
+            Math.max(0, panels.scrollWidth - window.innerWidth);
+          gsap.set(frame, { overflowX: "hidden" });
+          gsap.to(panels, {
             x: () => -distance(),
             ease: "none",
             scrollTrigger: {
@@ -56,78 +45,11 @@ export function ServicesScroll() {
               pin: true,
               start: "top top",
               end: () => `+=${distance()}`,
-              scrub: true,
+              scrub: 0.5,
               invalidateOnRefresh: true,
-              onUpdate(trigger) {
-                const index = Math.round(trigger.progress * (cards.length - 1));
-                if (index === active) return;
-                activeCount.textContent = formatCount(index);
-                active = index;
-              },
+              anticipatePin: 1,
             },
           });
-
-          cards.forEach((card) => {
-            const image = card.querySelector("[data-service-image]");
-            if (!image) return;
-            gsap.fromTo(
-              image,
-              { scale: 1.15 },
-              {
-                scale: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: card,
-                  containerAnimation: horizontal,
-                  start: "left right",
-                  end: "right right",
-                  scrub: true,
-                  invalidateOnRefresh: true,
-                },
-              },
-            );
-          });
-
-          let focusFrame = 0;
-          // Keep the focused panel visible after the browser's own focus scroll.
-          const revealFocusedPanel = (event: FocusEvent) => {
-            if (!(event.target instanceof HTMLElement)) return;
-            const card = event.target.closest<HTMLElement>(
-              "[data-service-panel]",
-            );
-            const trigger = horizontal.scrollTrigger;
-            if (!card || !trigger) return;
-
-            cancelAnimationFrame(focusFrame);
-            focusFrame = requestAnimationFrame(() => {
-              const left = card.offsetLeft;
-              const right = left + card.offsetWidth;
-              const range = trigger.end - trigger.start;
-              const travel = distance();
-              const progress = gsap.utils.clamp(
-                0,
-                1,
-                (trigger.scroll() - trigger.start) / range,
-              );
-              const traveled = progress * travel;
-              if (left >= traveled && right <= traveled + frame.clientWidth)
-                return;
-
-              const target = left < traveled ? left : right - frame.clientWidth;
-              trigger.scroll(
-                trigger.start + range * gsap.utils.clamp(0, 1, target / travel),
-              );
-              ScrollTrigger.update();
-            });
-          };
-
-          panels.addEventListener("focusin", revealFocusedPanel);
-          return () => {
-            cancelAnimationFrame(focusFrame);
-            panels.removeEventListener("focusin", revealFocusedPanel);
-            delete root.dataset.enhanced;
-            activeCount.textContent = formatCount(0);
-          };
         },
       );
       return () => media.revert();
@@ -140,69 +62,92 @@ export function ServicesScroll() {
       ref={section}
       id="services"
       aria-labelledby="services-heading"
-      className="bg-paper"
+      className="bg-mist"
     >
-      <div ref={pinned} className={styles.pin}>
-        <Container>
-          <div className="section-heading">
-            <Eyebrow className="mb-5 text-cobalt">{eyebrow}</Eyebrow>
+      <div
+        ref={pinned}
+        className="flex flex-col justify-center gap-10 py-20 lg:min-h-screen lg:py-24"
+      >
+        <Container className="grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <Eyebrow className="mb-4 text-cobalt">{eyebrow}</Eyebrow>
             <Headline
               as="h2"
               id="services-heading"
-              className="heading"
+              className="heading max-w-[16ch]"
               text={headline}
             />
-            <p className="body-large mt-5 max-w-xl text-muted">{intro}</p>
           </div>
-          <div ref={viewport} className={styles.viewport}>
-            <ul ref={track} className={styles.track} role="list">
-              {services.map((service) => (
-                <li key={service.slug} data-service-panel="">
-                  <Link
-                    prefetch={false}
-                    href={`/services#${service.slug}`}
-                    className={`${styles.card} site-card`}
-                  >
-                    <div className={styles.imageFrame}>
-                      <Image
-                        alt=""
-                        src={`/images/${service.image}.webp`}
-                        fill
-                        className="object-cover"
-                        data-service-image=""
-                        sizes="(min-width: 1376px) and (prefers-reduced-motion: reduce) 500px, (min-width: 768px) and (prefers-reduced-motion: reduce) 36vw, (min-width: 1376px) 375px, (min-width: 768px) max(15rem, 28vw), 92vw"
-                      />
-                    </div>
-                    <div className={styles.copy}>
-                      <div className="min-w-0">
-                        <h3 className="subheading">{service.title}</h3>
-                        <p className="mt-2 text-muted">{service.short}</p>
-                      </div>
-                      <ArrowUpRight
-                        className={styles.arrow}
-                        aria-hidden="true"
-                        size={20}
-                        strokeWidth={1.6}
-                      />
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={styles.bottom}>
-            <p className={styles.counter} aria-hidden="true">
-              <span ref={counter}>{formatCount(0)}</span>
-              <span className="text-muted">
-                {" "}
-                / {formatCount(services.length - 1)}
-              </span>
-            </p>
-            <ButtonLink variant="secondary" href="/services">
+          <div className="md:col-span-5">
+            <p className="body-large text-muted">{intro}</p>
+            <ButtonLink href="/services" variant="primary" className="mt-6">
               {link}
             </ButtonLink>
           </div>
         </Container>
+
+        <div
+          ref={wrap}
+          data-lenis-prevent-wheel
+          className="overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <ul
+            ref={track}
+            role="list"
+            className="flex w-max gap-4 pl-[max(var(--gutter),calc((100vw-86rem)/2+var(--gutter)))] pr-[var(--gutter)]"
+          >
+            {featured.map((service, index) => (
+              <li key={service.slug}>
+                <Link
+                  prefetch={false}
+                  href={`/services#${service.slug}`}
+                  className="group relative isolate flex h-[min(62vh,29rem)] min-h-[23rem] w-[min(25rem,82vw)] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night p-7 text-white"
+                >
+                  <Image
+                    src={`/images/${service.image}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 400px, 82vw"
+                    className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(6_10_24/0.92)_0%,rgb(6_10_24/0.55)_45%,transparent_75%)]"
+                  />
+                  <span className="absolute left-7 top-7 text-sm text-white/80">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="absolute right-6 top-6 grid size-10 place-items-center rounded-full bg-white/15 backdrop-blur transition-colors duration-300 group-hover:bg-white group-hover:text-ink">
+                    <ArrowUpRight size={18} aria-hidden />
+                  </span>
+                  <span className="text-2xl font-medium leading-tight">
+                    {service.title}
+                  </span>
+                  <span className="mt-2 text-white/75">{service.short}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                prefetch={false}
+                href="/services"
+                className="group flex h-[min(62vh,29rem)] min-h-[23rem] w-[min(20rem,82vw)] flex-col justify-between rounded-[1.75rem] border border-line bg-white p-7 transition-colors duration-300 hover:bg-ink hover:text-white"
+              >
+                <span className="text-sm text-muted transition-colors group-hover:text-white/70">
+                  And more
+                </span>
+                <span>
+                  <span className="block text-2xl font-medium leading-tight">
+                    Insurance, equity pay, business owners
+                  </span>
+                  <span className="mt-6 inline-flex items-center gap-2 font-medium">
+                    All services <ArrowRight size={18} aria-hidden />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );

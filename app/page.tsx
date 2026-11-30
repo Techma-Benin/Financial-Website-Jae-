@@ -1,4 +1,4 @@
-import { ExpertiseFlipCards } from "@/components/sections/ExpertiseFlipCards";
+import { ExpertiseCards } from "@/components/sections/ExpertiseCards";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { HowWeWork } from "@/components/sections/HowWeWork";
@@ -13,7 +13,7 @@ export const metadata = pageMetadata({ ...home.hero, path: "/" });
 
 const sections = [
   ["hero", Hero],
-  ["expertise", ExpertiseFlipCards],
+  ["expertise", ExpertiseCards],
   ["services", ServicesScroll],
   ["how-we-work", HowWeWork],
   ["meet-jae", MeetJae],

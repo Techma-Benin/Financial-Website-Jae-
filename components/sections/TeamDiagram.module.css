@@ -3,9 +3,12 @@
   width: 100%;
   min-height: 17rem;
   aspect-ratio: 1.65;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background-color: var(--color-mist);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 2rem;
+  background:
+    radial-gradient(60% 60% at 50% 52%, rgb(36 71 192 / 0.4), transparent 70%),
+    #0b1226;
+  color: white;
 }
 
 .lines,
@@ -18,9 +21,9 @@
 
 .lines {
   fill: none;
-  stroke: var(--color-cobalt);
+  stroke: #4fd1c0;
   stroke-width: 1;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .lines path {
@@ -28,9 +31,9 @@
 }
 
 .orbit {
-  stroke: var(--color-muted);
+  stroke: white;
   stroke-dasharray: 2 5;
-  opacity: 0.45;
+  opacity: 0.25;
 }
 
 .node {
@@ -41,9 +44,10 @@
   place-items: center;
   padding: 0.45rem clamp(0.45rem, 1.4vw, 1rem);
   transform: translate(-50%, -50%);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background-color: var(--color-paper);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 1rem;
+  background-color: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(6px);
   text-align: center;
   font-size: clamp(0.8125rem, 1.42vw, 1rem);
   font-weight: 600;
@@ -57,19 +61,20 @@
   width: clamp(4.75rem, 11vw, 8.25rem);
   max-width: 26%;
   aspect-ratio: 1;
-  border-color: var(--color-ink);
+  border-color: white;
   border-radius: 50%;
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: white;
+  color: var(--color-ink);
 }
 
 .lead {
   top: 16%;
   left: 50%;
   min-width: 4.5rem;
-  border-color: var(--color-cobalt);
+  border-color: #4fd1c0;
   border-radius: 999px;
-  color: var(--color-cobalt);
+  background-color: rgb(79 209 192 / 0.15);
+  color: #9af0e4;
 }
 
 .specialist {
@@ -94,4 +99,56 @@
 .lowerRight {
   top: 77%;
   left: 81%;
+}
+
+.lines .flow {
+  stroke: #9af0e4;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.06 0.94;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lines .flow {
+    animation: flow 3.6s linear infinite;
+  }
+  .lines .flow:nth-of-type(odd) {
+    animation-delay: -1.4s;
+  }
+  .specialist,
+  .lead {
+    animation: bob 6s ease-in-out infinite;
+  }
+  .upperRight,
+  .lowerLeft {
+    animation-delay: -3s;
+  }
+  .client {
+    animation: pulse 3.2s ease-out infinite;
+  }
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 2.2rem rgb(255 255 255 / 0);
+  }
 }

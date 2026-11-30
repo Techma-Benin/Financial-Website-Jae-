@@ -16,7 +16,7 @@ const serviceQuestions = faq.filter(({ id }) =>
 export default function ServicesPage() {
   return (
     <>
-      <PageHero {...servicesHero} />
+      <PageHero {...servicesHero} image="planning" />
       <ServiceList />
       <div className="pt-20 md:pt-28">
         <ServiceFees />

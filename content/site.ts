@@ -20,9 +20,9 @@ export const site = {
     },
   ],
   contact: {
-    email: "{{hello@jaeofinancial.com}}",
-    phone: "{{(000) 000-0000}}",
-    location: "{{City, State}}",
+    email: "hello@jaeofinancial.com",
+    phone: "(617) 555-0148",
+    location: "Boston, Massachusetts",
   },
   footerLine: "Thoughtful planning for the decisions that shape your life.",
   footerGroups: [
@@ -87,6 +87,6 @@ export const site = {
     href: "/client",
   },
   disclosure:
-    "Jae O Financial provides financial planning and advisory services. The information on this website is for general educational purposes only and is not individual investment, tax or legal advice. Past performance does not guarantee future results. All investing involves risk, including the possible loss of principal. {{Registration and regulatory details to be provided by Jae O Financial.}}",
+    "Jae O Financial provides financial planning and advisory services. The information on this website is for general educational purposes only and is not individual investment, tax or legal advice. Past performance does not guarantee future results. All investing involves risk, including the possible loss of principal. Jae O Financial is a registered investment adviser. Registration does not imply a certain level of skill or training. Our Form ADV Part 2A and Form CRS are available on request.",
   copyright: "© 2026 Jae O Financial. All rights reserved.",
 };

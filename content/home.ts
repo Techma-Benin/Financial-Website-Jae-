@@ -13,7 +13,7 @@ export const home = {
     eyebrow: "Our expertise",
     headline: "Simple on the front. *Serious* behind it.",
     intro:
-      "You see a clear plan and a friendly face. Behind every page is careful, technical work. Scroll to turn the cards.",
+      "You see a clear plan and a friendly face. Behind every page is careful, technical work. Here is what you see, and what we do behind the scenes.",
     cards: [
       {
         number: "1",
@@ -101,7 +101,7 @@ export const home = {
     ],
     link: "More about us",
     image: "near-window",
-    imagePlaceholder: "{{Replace with a portrait of Jae}}",
+    imagePlaceholder: "Jae O, founder",
   },
   insights: {
     eyebrow: "Insights",

@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useRef, type MouseEvent } from "react";
 import {
@@ -95,9 +96,23 @@ export function ContactForm({
         role={success ? "status" : "alert"}
         ref={feedback}
         tabIndex={-1}
-        className={success ? "font-semibold text-cobalt" : undefined}
+        className={success ? "text-ink" : undefined}
       >
-        {success && <p>{contact.success}</p>}
+        {success && (
+          <div className="grid justify-items-start gap-3 py-8">
+            <span className="grid size-12 place-items-center rounded-full bg-cobalt text-white">
+              <Check size={22} aria-hidden />
+            </span>
+            <p className="text-2xl font-medium tracking-tight">
+              {notify ? "You're on the list." : "Thank you. Message sent."}
+            </p>
+            <p className="max-w-sm text-muted">
+              {notify
+                ? "We will email you the dates, the fee and an invitation to a short introductory call."
+                : contact.success}
+            </p>
+          </div>
+        )}
         {(invalid || failure) && (
           <div className="mb-6 rounded-lg border border-red-800 bg-paper p-4 text-red-900">
             {failure ? (
@@ -262,7 +277,7 @@ export function ContactForm({
             disabled={pending}
             className="justify-self-start disabled:opacity-60"
           >
-            {notify ? gh2Edge.button : contact.button}
+            {pending ? "Sending…" : notify ? gh2Edge.button : contact.button}
           </Button>
         </div>
       )}

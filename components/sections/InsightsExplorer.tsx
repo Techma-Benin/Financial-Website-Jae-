@@ -33,7 +33,7 @@ export function InsightsExplorer({
               key={category}
               aria-pressed={filter === category}
               onClick={() => setFilter(category)}
-              className="min-h-11 rounded-full border border-muted/80 bg-paper px-4 text-sm font-semibold text-ink transition-colors duration-400 ease-out hover:border-cobalt aria-pressed:border-cobalt aria-pressed:bg-cobalt aria-pressed:text-white"
+              className="min-h-11 rounded-full border border-muted/80 bg-paper px-4 text-sm font-semibold text-ink transition-colors duration-400 ease-out hover:border-turquoise aria-pressed:border-turquoise aria-pressed:bg-turquoise aria-pressed:text-white"
             >
               {category}
             </button>

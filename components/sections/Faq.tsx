@@ -20,7 +20,7 @@ export function Faq({ items = homeQuestions }: FaqProps) {
     >
       <Container className="grid gap-8 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
-          <Eyebrow className="mb-4 text-cobalt">{home.faq.eyebrow}</Eyebrow>
+          <Eyebrow className="mb-4 text-gold-ink">{home.faq.eyebrow}</Eyebrow>
           <Headline
             id="faq-title"
             className="heading max-w-[11ch]"
@@ -28,7 +28,7 @@ export function Faq({ items = homeQuestions }: FaqProps) {
           />
         </div>
         <div className="min-w-0 md:col-span-7">
-          <Accordion items={items} />
+          <Accordion items={items} previewOnHover />
         </div>
       </Container>
     </section>

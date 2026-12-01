@@ -74,14 +74,14 @@ export function ServiceList() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="grid min-w-0 flex-1 gap-1">
-                      <span className="subheading transition-colors group-hover:text-cobalt">
+                      <span className="subheading transition-colors group-hover:text-turquoise">
                         {service.title}
                       </span>
                       <span className="text-base font-normal text-muted">
                         {service.short}
                       </span>
                     </span>
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink/[0.06] transition-colors duration-300 group-hover:bg-ink group-hover:text-white">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink/[0.06] transition-colors duration-300 group-hover:bg-gold group-focus-visible:bg-gold group-data-[state=open]:bg-gold">
                       <Plus className="accordion-icon" size={20} aria-hidden />
                     </span>
                   </RadixAccordion.Trigger>
@@ -108,7 +108,7 @@ export function ServiceList() {
                       </div>
                       <dl className="grid gap-6 pb-8 pl-0 sm:grid-cols-3 sm:pl-[3.25rem]">
                         <div className="sm:col-span-3">
-                          <dt className="eyebrow mb-3 text-cobalt">Covers</dt>
+                          <dt className="eyebrow mb-3 text-turquoise">Covers</dt>
                           <dd>
                             <ul className="flex flex-wrap gap-2">
                               {service.covers.map((detail) => (
@@ -123,11 +123,11 @@ export function ServiceList() {
                           </dd>
                         </div>
                         <div className="sm:col-span-1">
-                          <dt className="eyebrow mb-2 text-cobalt">For</dt>
+                          <dt className="eyebrow mb-2 text-turquoise">For</dt>
                           <dd className="text-muted">{service.forWho}</dd>
                         </div>
                         <div className="sm:col-span-2">
-                          <dt className="eyebrow mb-2 text-cobalt">You get</dt>
+                          <dt className="eyebrow mb-2 text-turquoise">You get</dt>
                           <dd className="text-muted">{service.youGet}</dd>
                         </div>
                       </dl>

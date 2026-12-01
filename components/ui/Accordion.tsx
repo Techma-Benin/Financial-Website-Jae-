@@ -19,6 +19,7 @@ type AccordionProps = {
   headingAs?: "h2" | "h3";
   value?: string;
   onValueChange?: (value: string) => void;
+  previewOnHover?: boolean;
 };
 
 export function Accordion({
@@ -26,16 +27,26 @@ export function Accordion({
   headingAs: Heading = "h3",
   value,
   onValueChange,
+  previewOnHover = false,
 }: AccordionProps) {
   const [localValue, setLocalValue] = useState("");
-  const open = value ?? localValue;
+  const [hoveredValue, setHoveredValue] = useState("");
+  const selectedValue = value ?? localValue;
+  const open = hoveredValue || selectedValue;
   const reduce = useReducedMotion();
   return (
     <RadixAccordion.Root
       type="single"
       collapsible
       value={open}
-      onValueChange={onValueChange ?? setLocalValue}
+      onValueChange={(next) => {
+        // Activating a preview keeps it open after the pointer leaves.
+        const selection =
+          !next && hoveredValue !== selectedValue ? hoveredValue : next;
+        setHoveredValue("");
+        (onValueChange ?? setLocalValue)(selection);
+      }}
+      onPointerLeave={previewOnHover ? () => setHoveredValue("") : undefined}
       className="border-b border-line"
     >
       {items.map(({ id, title, text, content }) => (
@@ -47,13 +58,26 @@ export function Accordion({
         >
           <RadixAccordion.Header asChild>
             <Heading>
-              <RadixAccordion.Trigger className="accordion-trigger flex min-h-16 w-full items-center justify-between gap-5 py-4 text-left text-lg font-semibold">
+              <RadixAccordion.Trigger
+                className="accordion-trigger group flex min-h-16 w-full items-center justify-between gap-5 py-4 text-left text-lg font-semibold"
+                // Panel animation can move a different trigger under a still pointer.
+                onPointerMove={
+                  previewOnHover
+                    ? (event) => {
+                        if (
+                          event.pointerType === "mouse" &&
+                          event.buttons === 0
+                        ) {
+                          setHoveredValue(id);
+                        }
+                      }
+                    : undefined
+                }
+              >
                 {title}
-                <Plus
-                  className="accordion-icon shrink-0"
-                  size={22}
-                  aria-hidden
-                />
+                <span className="grid size-8 shrink-0 place-items-center rounded-full transition-colors group-hover:bg-gold group-focus-visible:bg-gold group-data-[state=open]:bg-gold">
+                  <Plus className="accordion-icon" size={22} aria-hidden />
+                </span>
               </RadixAccordion.Trigger>
             </Heading>
           </RadixAccordion.Header>

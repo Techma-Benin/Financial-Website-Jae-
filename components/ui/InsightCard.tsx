@@ -1,7 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { InsightMetadata } from "@/lib/insights";
 
 export function InsightCard({
@@ -13,7 +11,7 @@ export function InsightCard({
   featured?: boolean;
   heading: "h2" | "h3";
 }) {
-  const { slug, title, category, excerpt, image } = article;
+  const { slug, title, image } = article;
 
   return (
     <Link
@@ -37,32 +35,15 @@ export function InsightCard({
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-visible:scale-105"
           />
         </div>
-        <div
+        <Heading
           className={
-            featured ? "self-center p-6 md:p-10 lg:p-14" : "p-5 md:p-6"
+            featured
+              ? "heading self-center p-6 md:p-10 lg:p-14"
+              : "subheading p-5 md:p-6"
           }
         >
-          <Eyebrow className="mb-3 text-cobalt">{category}</Eyebrow>
-          <div className="flex items-start justify-between gap-3">
-            <Heading className={featured ? "heading" : "subheading"}>
-              {title}
-            </Heading>
-            <ArrowUpRight
-              aria-hidden
-              size={21}
-              className="mt-0.5 shrink-0 text-cobalt"
-            />
-          </div>
-          <p
-            className={
-              featured
-                ? "mt-4 text-muted"
-                : "mt-3 text-sm leading-relaxed text-muted"
-            }
-          >
-            {excerpt}
-          </p>
-        </div>
+          {title}
+        </Heading>
       </div>
     </Link>
   );

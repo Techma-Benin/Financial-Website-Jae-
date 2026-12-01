@@ -107,8 +107,8 @@ export function ParticleWordmark({
       ctx.font = `500 100px ${fontFamily}`;
       const measured = ctx.measureText(text).width || 1;
       const fontSize = (100 * width * 1.0) / measured;
-      // Shorter than the font box, so the tail of the J is cut by the bottom edge.
-      height = Math.ceil(fontSize * 0.9);
+      // Ends on the baseline, so the tail of the J is cut by the bottom edge.
+      height = Math.ceil(fontSize * 0.745);
       wrap.style.height = `${height}px`;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
@@ -123,6 +123,7 @@ export function ParticleWordmark({
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
       ctx.fillText(text, width / 2, fontSize * 0.74);
+      // The baseline sits on the very bottom edge: nothing descends below it.
       const text2d = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
       // The picture, cover-fitted to the canvas, for colour lookups.

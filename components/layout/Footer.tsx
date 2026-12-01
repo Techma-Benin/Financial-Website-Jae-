@@ -8,7 +8,7 @@ const linkClass =
 
 export function Footer() {
   return (
-    <footer data-grain-exclude className="pb-16 pt-20 text-ink md:pt-28">
+    <footer className="pb-16 pt-20 text-ink md:pt-28">
       <Container>
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">

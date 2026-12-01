@@ -56,10 +56,6 @@ html {
   background-image: var(--grain);
   background-size: 220px 220px;
 }
-.grain-night {
-  background-image: var(--grain-light);
-  background-size: 220px 220px;
-}
 .grain-card {
   position: relative;
   isolation: isolate;
@@ -76,12 +72,20 @@ html {
 .grain-card--dark::before {
   background-image: var(--grain-light);
 }
+/* Full-width sections on the page's paper colour let the shell's white (and the
+   cursor grain over it) show through. Sections with their own colour stay solid. */
+[data-page-shell] section.bg-paper,
+[data-page-shell] section.bg-paper-clear {
+  background-color: transparent;
+}
 .grain-hover {
   --gx: -999px;
   --gy: -999px;
+  /* Lives inside the page shell, under all content (z -1) and above only the
+     shell's own white background, so text, buttons and pictures stay clean. */
   position: fixed;
   inset: 0;
-  z-index: 15;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
   /* Fades out slowly and continuously once the mouse rests. */
@@ -110,27 +114,6 @@ html {
 .grain-hover[data-on="true"] {
   opacity: 1;
   transition-duration: 0.35s;
-}
-@property --ga {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-[data-gold] {
-  background-image:
-    radial-gradient(
-      circle 170px at var(--mx) var(--my),
-      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 100%), transparent) 0%,
-      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 100%), transparent) 35%,
-      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 70%), transparent) 55%,
-      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 30%), transparent) 78%,
-      transparent 100%
-    ),
-    linear-gradient(currentColor, currentColor);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: --ga 0.6s ease-out;
 }
 @media (hover: none) {
   .grain-hover {

@@ -43,7 +43,7 @@ export function FooterWordmarkMotion() {
   );
 
   return (
-    <div data-grain-exclude className="static z-0 -mt-8 flex min-h-[clamp(12rem,28vh,22rem)] items-end grain-night overflow-hidden bg-night pt-8 leading-[0] text-white md:sticky md:bottom-0 motion-reduce:static">
+    <div className="static z-0 -mt-8 flex min-h-[clamp(12rem,28vh,22rem)] items-end overflow-hidden bg-night pt-8 leading-[0] text-white md:sticky md:bottom-0 motion-reduce:static">
       <div ref={wordmark} className="w-full px-[2.5vw]">
         <ParticleWordmark text={site.name} />
       </div>

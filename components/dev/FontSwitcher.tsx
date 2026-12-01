@@ -67,9 +67,9 @@ const tags: Font[] = [
 ];
 
 const groups = [
-  { key: "heading", label: "Titles", variable: "--f-heading", list: headings },
-  { key: "body", label: "Body text", variable: "--f-body", list: bodies },
-  { key: "tag", label: "Tags (handwriting)", variable: "--f-tag", list: tags },
+  { key: "heading", label: "Titles", variable: "--f-heading", theme: "--font-heading", list: headings },
+  { key: "body", label: "Body text", variable: "--f-body", theme: "--font-sans", list: bodies },
+  { key: "tag", label: "Tags (handwriting)", variable: "--f-tag", theme: "--font-tag", list: tags },
 ] as const;
 
 type Key = (typeof groups)[number]["key"];
@@ -95,6 +95,8 @@ function apply(choice: Choice) {
     const font = group.list[choice[group.key]];
     load(font);
     root.style.setProperty(group.variable, font.stack);
+    // Tailwind copies the value into its own variable, so set that one too.
+    root.style.setProperty(group.theme, font.stack);
   }
   // Fonts arrive a moment later; let canvas text redraw once they are ready.
   const settle = () => window.dispatchEvent(new Event("site-fonts-changed"));
@@ -105,6 +107,7 @@ function apply(choice: Choice) {
 export function FontSwitcher() {
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState<Choice>(initial);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     try {
@@ -128,6 +131,12 @@ export function FontSwitcher() {
   const update = useCallback((next: Choice) => {
     setChoice(next);
     apply(next);
+    // Show a loading note until the new fonts have arrived (or 3 seconds pass).
+    setLoading(true);
+    const wanted = groups.map((g) => document.fonts.load(`16px ${g.list[next[g.key]].stack}`));
+    void Promise.race([Promise.all(wanted), new Promise((resolve) => setTimeout(resolve, 3000))]).then(() =>
+      setLoading(false),
+    );
     try {
       localStorage.setItem(STORAGE, JSON.stringify(next));
     } catch {
@@ -165,7 +174,10 @@ export function FontSwitcher() {
       className="fixed bottom-4 left-4 z-[90] w-[min(21rem,calc(100vw-2rem))] rounded-2xl bg-ink p-4 text-sm text-white shadow-2xl ring-1 ring-white/15"
     >
       <div className="mb-3 flex items-center justify-between">
-        <p className="font-medium">Font switcher</p>
+        <p className="font-medium">
+          Font switcher{" "}
+          {loading && <span className="ml-1 text-xs font-normal text-white/60">loading…</span>}
+        </p>
         <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid size-8 place-items-center rounded-full hover:bg-white/10">
           <X size={16} aria-hidden />
         </button>

@@ -4,11 +4,11 @@ import { site } from "@/content/site";
 import { Container } from "./Container";
 
 const linkClass =
-  "-mx-3 inline-flex min-h-10 items-center rounded-full px-3 text-[0.95rem] text-white/65 transition-colors duration-300 hover:bg-white/10 hover:text-white";
+  "-mx-3 inline-flex min-h-10 items-center rounded-full px-3 text-[0.95rem] text-muted transition-colors duration-300 hover:bg-ink/[0.06] hover:text-ink";
 
 export function Footer() {
   return (
-    <footer className="sticky bottom-0 z-0 overflow-hidden bg-night pt-20 text-white md:pt-28">
+    <footer data-grain-exclude className="pb-16 pt-20 text-ink md:pt-28">
       <Container>
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -19,28 +19,28 @@ export function Footer() {
             >
               {site.name}
             </Link>
-            <p className="mt-4 max-w-xs text-white/65">{site.footerLine}</p>
-            <ul className="mt-7 grid gap-3 text-[0.95rem] text-white/65">
+            <p className="mt-4 max-w-xs text-muted">{site.footerLine}</p>
+            <ul className="mt-7 grid gap-3 text-[0.95rem] text-muted">
               <li className="flex items-center gap-3">
-                <Mail size={17} aria-hidden className="text-white" />
+                <Mail size={17} aria-hidden className="text-ink" />
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="transition-colors hover:text-white"
+                  className="transition-colors hover:text-ink"
                 >
                   {site.contact.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={17} aria-hidden className="text-white" />
+                <Phone size={17} aria-hidden className="text-ink" />
                 <a
                   href={`tel:${site.contact.phone.replace(/[^\d]/g, "")}`}
-                  className="transition-colors hover:text-white"
+                  className="transition-colors hover:text-ink"
                 >
                   {site.contact.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <MapPin size={17} aria-hidden className="text-white" />
+                <MapPin size={17} aria-hidden className="text-ink" />
                 {site.contact.location}
               </li>
             </ul>
@@ -63,17 +63,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/15 pt-6 text-xs leading-relaxed text-white/50">
+        <div className="mt-14 border-t border-ink/15 pt-6 text-xs leading-relaxed text-ink/50">
           <p className="max-w-4xl">{site.disclosure}</p>
           <p className="mt-4">{site.copyright}</p>
         </div>
 
-        <p
-          aria-hidden="true"
-          className="mt-10 select-none whitespace-nowrap text-center text-[clamp(3rem,11.6vw,12rem)] font-heading font-medium leading-[0.8] tracking-[-0.04em] text-white [margin-bottom:-0.08em]"
-        >
-          {site.name}
-        </p>
       </Container>
     </footer>
   );

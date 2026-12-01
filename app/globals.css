@@ -84,11 +84,53 @@ html {
   z-index: 15;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.9s ease;
+  /* Fades out slowly and continuously once the mouse rests. */
+  transition: opacity 1.6s cubic-bezier(0.33, 0, 0.2, 1);
   background: var(--grain-strong) 0 0 / 220px 220px;
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(circle 250px at var(--gx) var(--gy), #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
-  mask-image: radial-gradient(circle 250px at var(--gx) var(--gy), #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  /* Many soft stops (a smooth bell curve) so no edge can be seen. */
+  --soft: radial-gradient(
+    circle 340px at var(--gx) var(--gy),
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.78) 10%,
+    rgba(0, 0, 0, 0.66) 20%,
+    rgba(0, 0, 0, 0.5) 32%,
+    rgba(0, 0, 0, 0.34) 44%,
+    rgba(0, 0, 0, 0.2) 56%,
+    rgba(0, 0, 0, 0.1) 68%,
+    rgba(0, 0, 0, 0.04) 80%,
+    rgba(0, 0, 0, 0.018) 87%,
+    rgba(0, 0, 0, 0.007) 93%,
+    rgba(0, 0, 0, 0.002) 97%,
+    transparent 100%
+  );
+  -webkit-mask-image: var(--soft);
+  mask-image: var(--soft);
+}
+.grain-hover[data-on="true"] {
+  opacity: 1;
+  transition-duration: 0.35s;
+}
+@property --ga {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+[data-gold] {
+  background-image:
+    radial-gradient(
+      circle 170px at var(--mx) var(--my),
+      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 100%), transparent) 0%,
+      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 100%), transparent) 35%,
+      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 70%), transparent) 55%,
+      color-mix(in srgb, var(--color-gold) calc(var(--ga) * 30%), transparent) 78%,
+      transparent 100%
+    ),
+    linear-gradient(currentColor, currentColor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: --ga 0.6s ease-out;
 }
 @media (hover: none) {
   .grain-hover {

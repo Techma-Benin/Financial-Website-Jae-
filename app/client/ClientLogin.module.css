@@ -1,0 +1,125 @@
+.section {
+  padding-block: calc(var(--header-height) + clamp(1.25rem, 4vw, 3.75rem))
+    clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.composition {
+  --photo-reveal: clamp(10rem, 46vw, 15rem);
+  display: grid;
+  width: min(104rem, calc(100% - 2 * clamp(1rem, 3vw, 3rem)));
+  margin-inline: auto;
+  grid-template-rows: var(--photo-reveal) auto 0.75rem;
+}
+
+.scene {
+  position: relative;
+  grid-area: 1 / 1 / 4 / 2;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--color-night);
+}
+
+.scene::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 8%,
+    rgb(6 32 30 / 35%) 45%
+  );
+  content: "";
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keep detail behind the form soft even when the browser skips backdrop compositing. */
+.defocus {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(
+    transparent calc(var(--photo-reveal) - 1rem),
+    black var(--photo-reveal)
+  );
+}
+
+.defocus .photo {
+  filter: blur(14px);
+}
+
+.panel {
+  z-index: 1;
+  grid-area: 2 / 1 / 3 / 2;
+  min-width: 0;
+  margin-inline: 0.5rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border-radius: 1.5rem;
+  background: rgb(6 32 30 / 58%);
+  box-shadow: 0 16px 40px rgb(6 32 30 / 18%);
+  color: white;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.panel:focus-within {
+  background: rgb(6 32 30 / 72%);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.submit {
+  justify-content: space-between;
+  min-height: 3rem;
+}
+
+.submit:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+@media (min-width: 48rem) {
+  .composition {
+    min-height: clamp(39rem, 44vw, 48rem);
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 32vw, 31rem) clamp(
+        1.75rem,
+        4vw,
+        4rem
+      );
+    grid-template-rows: minmax(1.5rem, 1fr) auto minmax(1.5rem, 1fr);
+  }
+
+  .scene {
+    grid-area: 1 / 1 / 4 / 4;
+    border-radius: 2rem;
+  }
+
+  .scene::after {
+    background: linear-gradient(
+      to right,
+      transparent 45%,
+      rgb(6 32 30 / 40%) 78%
+    );
+  }
+
+  .photo {
+    object-position: center 49%;
+  }
+
+  .defocus {
+    display: none;
+  }
+
+  .panel {
+    grid-area: 2 / 2 / 3 / 3;
+    margin-inline: 0;
+    border-radius: 2rem;
+  }
+}

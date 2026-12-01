@@ -15,10 +15,10 @@ export const metadata = pageMetadata({ ...hero, path: "/say-hello" });
 
 export default function SayHelloPage() {
   return (
-    <HazeSurface as="section" className="min-h-screen" >
+    <HazeSurface as="section" className="min-h-screen">
       <Container className="grid gap-9 pb-20 pt-40 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
         <div className="min-w-0 md:col-span-5">
-          <Eyebrow className="mb-6 text-white/70">{hero.eyebrow}</Eyebrow>
+          <Eyebrow className="mb-6 text-gold-light">{hero.eyebrow}</Eyebrow>
           <Headline
             as="h1"
             id="say-hello-title"
@@ -39,9 +39,7 @@ export default function SayHelloPage() {
           </ul>
         </div>
         <div className="min-w-0 md:col-span-7">
-          <div className="rounded-[2rem] bg-white p-2 text-ink shadow-2xl">
-            <ContactForm submitAction={submitContact.bind(null, "contact")} />
-          </div>
+          <ContactForm submitAction={submitContact.bind(null, "contact")} />
           <address className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm not-italic text-white/75">
             {(
               [

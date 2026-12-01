@@ -14,9 +14,9 @@ import { gh2Edge } from "@/content/gh2-edge";
 
 const { fields } = contact;
 const fieldClass =
-  "mt-2 w-full min-w-0 rounded-lg border border-muted/80 bg-paper px-3.5 py-3 text-ink focus:border-cobalt aria-invalid:border-red-800";
+  "mt-2 w-full min-w-0 rounded-lg border-0 bg-white/30 px-3.5 py-3 text-ink aria-invalid:bg-red-100/55";
 const chipClass =
-  "flex min-h-11 cursor-pointer items-center rounded-full border border-muted/80 bg-paper px-3.5 py-2 text-sm font-semibold leading-tight text-ink peer-checked:border-cobalt peer-checked:bg-cobalt peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt-light";
+  "flex min-h-11 cursor-pointer items-center rounded-full border border-muted/80 bg-paper px-3.5 py-2 text-sm font-semibold leading-tight text-ink transition-colors peer-checked:border-gold-ink peer-checked:bg-gold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-ink";
 
 const textFields = [
   {
@@ -90,17 +90,16 @@ export function ContactForm({
       noValidate
       aria-label={notify ? gh2Edge.button : contact.hero.eyebrow}
       aria-busy={pending || undefined}
-      className="rounded-card border border-line bg-mist p-5 sm:p-8"
+      className="rounded-card bg-paper/56 p-5 text-ink backdrop-blur-xl transition-colors duration-300 focus-within:bg-paper/72 has-[[aria-invalid=true]]:bg-paper/85 sm:p-8"
     >
       <div
         role={success ? "status" : "alert"}
         ref={feedback}
         tabIndex={-1}
-        className={success ? "text-ink" : undefined}
       >
         {success && (
           <div className="grid justify-items-start gap-3 py-8">
-            <span className="grid size-12 place-items-center rounded-full bg-cobalt text-white">
+            <span className="grid size-12 place-items-center rounded-full bg-turquoise text-white">
               <Check size={22} aria-hidden />
             </span>
             <p className="text-2xl font-medium tracking-tight">
@@ -257,7 +256,7 @@ export function ContactForm({
                     aria-describedby={
                       errors?.consent ? "contact-consent-error" : undefined
                     }
-                    className="size-5 shrink-0 accent-cobalt"
+                    className="size-5 shrink-0 accent-gold"
                   />
                   <span>{fields.consent}</span>
                 </label>
@@ -275,6 +274,8 @@ export function ContactForm({
           <Button
             type="submit"
             disabled={pending}
+            variant="gold"
+            arrow
             className="justify-self-start disabled:opacity-60"
           >
             {pending ? "Sending…" : notify ? gh2Edge.button : contact.button}

@@ -8,9 +8,7 @@ export const portal = {
     password: "Password",
     submit: "Sign in",
     forgot: "Forgot password?",
-    image: "work-table",
-    imageText:
-      "Your plan, your documents and your invoices, all in one secure place.",
+    image: "client-adviser",
   },
   dashboard: {
     headline: "Good morning, Alex.",

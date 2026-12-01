@@ -1,12 +1,12 @@
-import Image from "next/image";
-import { Container } from "@/components/layout/Container";
+import { getImageProps } from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { portal } from "@/content/portal";
 import { pageMetadata } from "@/lib/metadata";
+import styles from "./ClientLogin.module.css";
 
 const { login } = portal;
 const inputClass =
-  "mt-2 block min-h-12 w-full rounded-xl border border-muted/80 bg-white px-4 text-base text-ink";
+  "mt-2 block min-h-12 w-full rounded-xl border border-white/40 bg-white/8 px-4 text-base text-white focus-visible:border-gold focus-visible:outline-gold";
 
 export const metadata = pageMetadata({
   ...login,
@@ -15,20 +15,59 @@ export const metadata = pageMetadata({
 });
 
 export default function ClientPage() {
+  const imageOptions = {
+    alt: "",
+    fill: true,
+    quality: 90,
+    loading: "eager",
+    fetchPriority: "high",
+    className: styles.photo,
+  } as const;
+  const { props: desktopPhoto } = getImageProps({
+    ...imageOptions,
+    src: `/images/${login.image}.webp`,
+    sizes: "(min-width: 1760px) 1664px, 94vw",
+  });
+  const { props: mobilePhoto } = getImageProps({
+    ...imageOptions,
+    src: `/images/${login.image}-mobile.webp`,
+    sizes: "94vw",
+  });
+  const photo = (
+    <picture>
+      <source
+        media="(width < 48rem)"
+        srcSet={mobilePhoto.srcSet}
+        sizes={mobilePhoto.sizes}
+      />
+      <img {...desktopPhoto} alt="" />
+    </picture>
+  );
+
   return (
-    <section className="page-hero" aria-labelledby="client-login-title">
-      <Container className="grid items-center gap-12 md:grid-cols-12 lg:gap-16">
-        <div className="min-w-0 md:col-span-5">
-          <p className="mb-6 inline-flex rounded-full border border-line bg-mist px-3 py-1.5 text-sm font-semibold text-cobalt">
+    <section className={styles.section} aria-labelledby="client-login-title">
+      <div className={styles.composition}>
+        <div className={styles.scene}>
+          {photo}
+          <div className={styles.defocus} aria-hidden="true">
+            {photo}
+          </div>
+        </div>
+        <div className={styles.panel}>
+          <p className="mb-5 flex items-center gap-2 text-sm font-medium text-gold-light">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-gold"
+            />
             {portal.badge}
           </p>
-          <h1 id="client-login-title" className="heading">
+          <h1 id="client-login-title" className={styles.title}>
             {login.headline}
           </h1>
-          <p className="mt-4 max-w-md text-pretty text-lg text-muted">
+          <p className="mt-3 max-w-[32ch] text-pretty text-white/90">
             {login.intro}
           </p>
-          <div className="mt-8 grid max-w-md gap-5">
+          <div className="mt-7 grid gap-4">
             <div>
               <label htmlFor="preview-email" className="text-sm font-semibold">
                 {login.email}
@@ -57,34 +96,22 @@ export default function ClientPage() {
             </div>
             <ButtonLink
               href="/client/dashboard"
-              prefetch={false}
-              className="w-full justify-between"
+              variant="gold"
+              arrow
+              className={styles.submit}
             >
               {login.submit}
             </ButtonLink>
             <button
               type="button"
               disabled
-              className="min-h-11 w-fit cursor-not-allowed text-sm font-semibold text-muted opacity-70"
+              className="min-h-11 w-fit cursor-not-allowed text-sm font-medium text-white/55"
             >
               {login.forgot}
             </button>
           </div>
         </div>
-        <figure className="overflow-hidden rounded-card border border-line bg-mist md:col-span-7">
-          <Image
-            src={`/images/${login.image}.webp`}
-            alt="Three people meeting around a work table."
-            width={1125}
-            height={750}
-            sizes="(max-width: 767px) 92vw, (max-width: 1376px) 53vw, 710px"
-            className="h-auto w-full"
-          />
-          <figcaption className="subheading max-w-xl p-6 md:p-8">
-            {login.imageText}
-          </figcaption>
-        </figure>
-      </Container>
+      </div>
     </section>
   );
 }

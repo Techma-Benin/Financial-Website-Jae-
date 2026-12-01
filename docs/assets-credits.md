@@ -11,4 +11,8 @@ The eight photos below are from the previous build. Original credits are in `doc
 - `work-table.webp` — [Pexels](https://www.pexels.com/photo/6248968/)
 - `street-conversation.webp` — [Pexels](https://www.pexels.com/photo/4963375/)
 
+Client login photo
+
+- `client-adviser.webp` and `client-adviser-mobile.webp` — [RDNE Stock project, Pexels](https://www.pexels.com/photo/an-agent-showing-documents-to-his-client-7821671/)
+
 The previous build also supplied Instrument Sans, Newsreader and the Majesticons SVGs. See [Instrument Sans](licenses/instrument-sans.txt), [Newsreader](licenses/newsreader.txt) and [Majesticons](licenses/majesticons.txt) for the licenses.

@@ -232,7 +232,7 @@ Visible badge on both pages: **Preview: for review only**. `noindex`.
 - Headline: Welcome back.
 - Sub: Sign in to view your documents, upload files and pay invoices securely.
 - Fields: Email · Password · "Sign in" button (goes to `/client/dashboard`, no real auth) · "Forgot password?" (disabled)
-- Side panel: photo `work-table` + "Your plan, your documents and your invoices, all in one secure place."
+- Backdrop photo: `client-adviser`.
 
 **`/client/dashboard` (mock data)**
 - Greeting: Good morning, Alex.

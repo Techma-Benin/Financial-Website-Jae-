@@ -72,7 +72,7 @@ export function Hero() {
             {hero.intro}
           </p>
           <div className="rise mt-9 flex flex-wrap gap-3" style={delay(0.24)}>
-            <ButtonLink href={site.hello.href} variant="light">
+            <ButtonLink href={site.hello.href} variant="gold">
               {hero.primary}
             </ButtonLink>
             <ButtonLink href="#services" variant="glass">
@@ -87,12 +87,12 @@ export function Hero() {
               <Link
                 prefetch={false}
                 href={href}
-                className="group flex h-full min-h-28 flex-col justify-between rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md transition-colors duration-300 hover:bg-white hover:text-ink"
+                className="group flex h-full min-h-28 flex-col justify-between rounded-2xl bg-white/15 p-4 backdrop-blur-md transition-colors duration-300 hover:bg-paper/78 hover:text-ink focus-visible:bg-paper/78 focus-visible:text-ink"
               >
                 <Icon size={22} strokeWidth={1.6} aria-hidden />
                 <span>
                   <span className="block font-medium">{title}</span>
-                  <span className="block text-sm text-white/65 transition-colors group-hover:text-muted">
+                  <span className="block text-sm text-white/80 transition-colors group-hover:text-ink/80 group-focus-visible:text-ink/80">
                     {line}
                   </span>
                 </span>

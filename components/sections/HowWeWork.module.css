@@ -22,7 +22,7 @@
   position: absolute;
   inset-block: 0 -1.75rem;
   left: calc(var(--marker-size) / 2);
-  border-inline-start: 1px dashed var(--color-cobalt);
+  border-inline-start: 1px dashed var(--color-turquoise);
   content: "";
 }
 
@@ -32,10 +32,9 @@
   width: var(--marker-size);
   height: var(--marker-size);
   place-items: center;
-  border: 1px solid var(--color-line);
   border-radius: 50%;
-  background: var(--color-paper);
-  color: var(--color-cobalt);
+  background: var(--color-gold);
+  color: var(--color-ink);
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -72,7 +71,7 @@
 
   .dashes {
     fill: none;
-    stroke: var(--color-cobalt);
+    stroke: var(--color-turquoise);
     stroke-width: 1px;
     stroke-dasharray: 4px 6px;
   }

@@ -13,7 +13,7 @@ export function MeetJae() {
     <MeetJaeMotion>
       <Container className="grid items-start gap-x-6 gap-y-10 md:grid-cols-12 lg:gap-x-8">
         <div className="min-w-0 md:col-span-6 md:col-start-7 md:row-start-1">
-          <Eyebrow className="mb-5 text-cobalt">{meet.eyebrow}</Eyebrow>
+          <Eyebrow className="mb-5 text-gold-ink">{meet.eyebrow}</Eyebrow>
           <Headline
             id="meet-jae-heading"
             text={meet.headline}
@@ -22,7 +22,7 @@ export function MeetJae() {
           <p className="mt-6 max-w-prose text-muted">{meet.intro}</p>
 
           <blockquote
-            className="mt-8 border-l-2 border-cobalt pl-5 font-heading text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.2]"
+            className="mt-8 border-l-3 border-gold pl-5 font-heading text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.2]"
             data-meet-quote
           >
             {meet.quote}

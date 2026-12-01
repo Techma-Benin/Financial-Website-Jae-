@@ -25,7 +25,7 @@ export function SayHelloBand() {
           <p className="mx-auto mt-6 max-w-md text-lg text-white/75">
             {band.text}
           </p>
-          <ButtonLink href={site.hello.href} variant="light" className="mt-9">
+          <ButtonLink href={site.hello.href} variant="gold" className="mt-9">
             {band.button}
           </ButtonLink>
         </HazeSurface>

@@ -2,10 +2,12 @@ import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
-import { InsightCard } from "@/components/ui/InsightCard";
+import Image from "next/image";
+import Link from "next/link";
 import { home } from "@/content/home";
 import { getInsights } from "@/lib/insights";
 import { InsightsRowMotion } from "./InsightsRowMotion";
+import styles from "./InsightsRow.module.css";
 
 export async function InsightsRow() {
   const { insights } = home;
@@ -16,7 +18,7 @@ export async function InsightsRow() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
           <div>
-            <Eyebrow className="mb-5 text-cobalt">{insights.eyebrow}</Eyebrow>
+            <Eyebrow className="mb-5 text-gold-ink">{insights.eyebrow}</Eyebrow>
             <Headline
               id="insights-heading"
               text={insights.headline}
@@ -28,19 +30,28 @@ export async function InsightsRow() {
             {insights.link}
           </ButtonLink>
         </div>
-
-        <ul
-          role="list"
-          className="mt-12 grid gap-5 md:grid-cols-3 lg:gap-6"
-          data-insights-cards
-        >
-          {articles.map(({ metadata }) => (
-            <li key={metadata.slug}>
-              <InsightCard article={metadata} heading="h3" />
-            </li>
-          ))}
-        </ul>
       </Container>
+
+      <ul role="list" className={styles.cards} data-insights-cards>
+        {articles.map(({ metadata: { slug, title, image } }) => (
+          <li key={slug} className={styles.card}>
+            <Link
+              prefetch={false}
+              href={`/insights/${slug}`}
+              className={styles.link}
+            >
+              <Image
+                src={`/images/${image}.webp`}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 55vw, 90vw"
+                className="object-cover"
+              />
+              <h3 className={`subheading ${styles.title}`}>{title}</h3>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </InsightsRowMotion>
   );
 }

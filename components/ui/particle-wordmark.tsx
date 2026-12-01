@@ -39,7 +39,7 @@ export function ParticleWordmark({
   radius = 130,
   hold = 0.7,
   fade = 2.2,
-  fontFamily = '"Source Serif 4 Variable", Georgia, serif',
+  fontFamily: fontFamilyProp,
 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -51,6 +51,10 @@ export function ParticleWordmark({
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
+    const heading = () =>
+      getComputedStyle(document.documentElement).getPropertyValue("--f-heading").trim() ||
+      "Georgia, serif";
+    let fontFamily = fontFamilyProp ?? heading();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let dots: Dot[] = [];
     let spots: Spot[] = [];
@@ -188,6 +192,13 @@ export function ParticleWordmark({
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
 
+    // The font switcher announces changes so the dots can be redrawn.
+    const onFonts = () => {
+      fontFamily = fontFamilyProp ?? heading();
+      start();
+    };
+    window.addEventListener("site-fonts-changed", onFonts);
+
     const observer = new ResizeObserver(() => {
       if (Math.abs(wrap.clientWidth - width) > 1) start();
     });
@@ -195,12 +206,13 @@ export function ParticleWordmark({
 
     return () => {
       disposed = true;
+      window.removeEventListener("site-fonts-changed", onFonts);
       observer.disconnect();
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
       cancelAnimationFrame(raf);
     };
-  }, [text, image, dotSize, gap, radius, hold, fade, fontFamily]);
+  }, [text, image, dotSize, gap, radius, hold, fade, fontFamilyProp]);
 
   return (
     <div ref={wrapRef} aria-hidden="true" className={`w-full select-none overflow-hidden ${className}`}>

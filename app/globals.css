@@ -8,20 +8,30 @@
   --color-mist: #e9f4f2;
   --color-line: #d0e2df;
   --color-muted: #4a5c5a;
-  --color-cobalt: #0a8a7e; /* turquoise */
-  --color-cobalt-light: #19c2b0;
-  --color-accent: #f0a23b; /* amber, the contrast colour */
+  --color-turquoise: #00766b;
+  --color-turquoise-deep: #00594f;
+  --color-turquoise-light: #56d8c7;
+  --color-gold: #ffae47;
+  --color-gold-orange: #ff8933;
+  --color-gold-light: #ffdb84;
+  --color-gold-soft: #ffebb9;
+  --color-gold-ink: #865000;
   --color-night: #06201e;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-card: 1.25rem;
 }
 
-@theme inline {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+@theme {
+  --font-sans: var(--f-body);
+  --font-heading: var(--f-heading);
+  --font-tag: var(--f-tag);
 }
 
 :root {
+  /* Set by next/font in app/layout.tsx. */
+  --f-body: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --f-heading: var(--font-young-serif), Georgia, serif;
+  --f-tag: var(--font-sunrise), "Segoe Script", cursive;
   --section-space: clamp(6rem, 12vw, 10rem);
   --gutter: clamp(1.25rem, 4.6vw, 5.5rem);
   --header-height: 4.5rem;
@@ -41,7 +51,7 @@ main {
   min-height: 45vh;
 }
 :focus-visible {
-  outline: 2px solid var(--color-cobalt-light);
+  outline: 2px solid var(--color-turquoise);
   outline-offset: 4px;
 }
 ::selection {
@@ -91,10 +101,10 @@ button:not(:disabled) {
   text-wrap: pretty;
 }
 .eyebrow {
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 600;
+  font-family: var(--f-tag);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  font-weight: 500;
 }
 .site-skip {
   position: fixed;
@@ -123,31 +133,20 @@ button:not(:disabled) {
   padding: 0.6rem 1.3rem;
   font-weight: 500;
   line-height: 1.2;
-  transition:
-    background-color 0.3s var(--ease-out),
-    color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
 }
-.site-button--primary {
-  background: var(--color-ink);
+.site-button--primary,
+.site-button--turquoise {
+  background: var(--color-turquoise);
   color: white;
 }
-.site-button--primary:hover {
-  background: var(--color-cobalt);
-}
-.site-button--cobalt {
-  background: var(--color-cobalt);
-  color: white;
-}
-.site-button--cobalt:hover {
-  background: #086a61;
+.site-button--gold {
+  --button-interaction-fill: white;
+  background: var(--color-gold);
+  color: var(--color-ink);
 }
 .site-button--light {
   background: white;
   color: var(--color-ink);
-}
-.site-button--light:hover {
-  background: var(--color-mist);
 }
 .site-button--glass {
   background: rgb(255 255 255 / 0.14);
@@ -155,22 +154,22 @@ button:not(:disabled) {
   border-color: rgb(255 255 255 / 0.18);
   backdrop-filter: blur(12px);
 }
-.site-button--glass:hover {
-  background: rgb(255 255 255 / 0.26);
-}
 .site-button--secondary {
   color: inherit;
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
-.site-button--secondary:hover {
-  background: color-mix(in srgb, currentColor 16%, transparent);
+.site-button:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: var(--button-interaction-fill, var(--color-gold));
+  color: var(--color-ink);
 }
 .site-button svg {
   flex: none;
-  transition: transform 0.4s var(--ease-out);
+  transition: transform 0.18s var(--ease-out);
 }
-.site-button:hover svg {
-  transform: translateX(3px);
+@media (prefers-reduced-motion: no-preference) {
+  .site-button:not(:disabled):is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
 }
 .site-card {
   border: 1px solid var(--color-line);
@@ -213,8 +212,12 @@ button:not(:disabled) {
   transition:
     left 0.45s var(--ease-out),
     width 0.45s var(--ease-out),
-    opacity 0.25s var(--ease-out);
+    opacity 0.25s var(--ease-out),
+    background-color 0.3s var(--ease-out);
   pointer-events: none;
+}
+nav:has(> .nav-link:is(:hover, :focus-visible)) > .nav-pill {
+  background: var(--color-gold-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -225,8 +228,7 @@ button:not(:disabled) {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .site-header[data-hidden="true"]:not(:focus-within),
-  .site-button:hover svg {
+  .site-header[data-hidden="true"]:not(:focus-within) {
     transform: none;
   }
 }

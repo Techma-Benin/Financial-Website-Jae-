@@ -39,7 +39,7 @@ export function GrainHover() {
       ty = event.clientY;
       el.style.opacity = "1";
       window.clearTimeout(idle);
-      idle = window.setTimeout(() => (el.style.opacity = "0"), 900);
+      idle = window.setTimeout(() => (el.style.opacity = "0"), 1800);
       if (!raf) raf = requestAnimationFrame(frame);
     };
     const onLeave = () => {

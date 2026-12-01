@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { GrainHover } from "@/components/motion/GrainHover";
 import { FooterWordmarkMotion } from "@/components/motion/FooterWordmarkMotion";
 import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Footer />
           </div>
           <FooterWordmarkMotion />
+          <GrainHover />
           
         </SmoothScroll>
       </body>

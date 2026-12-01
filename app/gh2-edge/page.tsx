@@ -3,6 +3,7 @@ import { HazeSurface } from "@/components/ui/HazeSurface";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
+import { ProgramTimeline } from "@/components/sections/ProgramTimeline";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -10,7 +11,7 @@ import { gh2Edge } from "@/content/gh2-edge";
 import { pageMetadata } from "@/lib/metadata";
 import { submitContact } from "../say-hello/actions";
 
-const { hero, stats, steps, included, audience, topics, form } = gh2Edge;
+const { hero, stats, included, audience, topics, form } = gh2Edge;
 
 export const metadata = pageMetadata({ ...hero, path: "/gh2-edge" });
 
@@ -19,7 +20,7 @@ export default function Gh2EdgePage() {
     <>
       <PageHero {...hero} image="consultation">
         <div className="mt-9 flex flex-wrap gap-3">
-          <ButtonLink href="#join" variant="light">
+          <ButtonLink href="#join" variant="gold" arrow>
             {gh2Edge.button}
           </ButtonLink>
         </div>
@@ -35,36 +36,7 @@ export default function Gh2EdgePage() {
         </dl>
       </PageHero>
 
-      <section id="how-it-works" className="section-space bg-paper">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <Eyebrow className="mb-4 text-cobalt">The program</Eyebrow>
-              <h2 className="heading">{steps.heading}</h2>
-              <p className="body-large mt-6 max-w-md text-muted">{steps.intro}</p>
-            </div>
-          </div>
-          <ol role="list" className="lg:col-span-7">
-            {steps.items.map(({ title, when, text }, index) => (
-              <li
-                key={title}
-                className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-line py-9 first:border-t-0 first:pt-0 sm:grid-cols-[5rem_1fr]"
-              >
-                <span className="font-heading text-5xl leading-none tracking-tight text-cobalt sm:text-6xl">
-                  {index + 1}
-                </span>
-                <div>
-                  <p className="text-sm font-medium uppercase tracking-[0.12em] text-muted">
-                    {when}
-                  </p>
-                  <h3 className="subheading mt-2">{title}</h3>
-                  <p className="mt-3 max-w-lg text-muted">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <ProgramTimeline />
 
       <section className="section-space bg-night text-white">
         <Container>
@@ -86,17 +58,24 @@ export default function Gh2EdgePage() {
               ][index];
               const tone =
                 index === 0
-                  ? "bg-white text-ink"
+                  ? "bg-mist text-ink"
                   : index === 3
-                    ? "bg-cobalt text-white"
-                    : "bg-white/[0.06] text-white";
-              const muted = index === 0 ? "text-muted" : "text-white/70";
+                    ? "bg-linear-to-br from-gold-soft to-gold-light text-ink"
+                    : "bg-turquoise-light/22 text-white";
+              const muted =
+                index === 0 || index === 3 ? "text-ink/85" : "text-white/90";
+              const numberTone =
+                index === 0
+                  ? "text-turquoise-deep"
+                  : index === 3
+                    ? "text-gold-ink"
+                    : "text-turquoise-light";
               return (
                 <li
                   key={title}
-                  className={`flex min-h-56 flex-col justify-between rounded-[1.75rem] p-7 sm:p-9 ${span} ${tone}`}
+                  className={`grain-card ${index === 0 || index === 3 ? "" : "grain-card--dark"} flex min-h-56 flex-col justify-between rounded-[1.75rem] p-7 sm:p-9 ${span} ${tone}`}
                 >
-                  <span className={`text-sm ${muted}`}>
+                  <span className={`text-sm font-medium ${numberTone}`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -122,7 +101,7 @@ export default function Gh2EdgePage() {
             />
           </div>
           <div className="lg:col-span-7">
-            <Eyebrow className="mb-4 text-cobalt">Audience</Eyebrow>
+            <Eyebrow className="mb-4 text-gold-ink">Audience</Eyebrow>
             <h2 className="heading max-w-[16ch]">{audience.heading}</h2>
             <ul role="list" data-stagger className="mt-12 grid gap-9">
               {audience.items.map(({ title, text }) => (
@@ -139,9 +118,9 @@ export default function Gh2EdgePage() {
       <section className="section-space bg-mist">
         <Container className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-6">
-            <Eyebrow className="mb-4 text-cobalt">Questions</Eyebrow>
+            <Eyebrow className="mb-4 text-gold-ink">Questions</Eyebrow>
             <h2 className="heading mb-8">Before you join</h2>
-            <Accordion items={topics} headingAs="h3" />
+            <Accordion items={topics} headingAs="h3" previewOnHover />
           </div>
           <div id="join" className="min-w-0 scroll-mt-28 lg:col-span-6">
             <HazeSurface className="rounded-[2rem] p-7 sm:p-10">

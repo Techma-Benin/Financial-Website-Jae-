@@ -55,10 +55,10 @@ export function HowWeWork() {
       ref={section}
       id="how-we-work"
       aria-labelledby="how-we-work-title"
-      className="section-space bg-mist"
+      className="section-space grain bg-mist"
     >
       <Container>
-        <Eyebrow className="mb-4 text-cobalt">{process.eyebrow}</Eyebrow>
+        <Eyebrow className="mb-4 text-gold-ink">{process.eyebrow}</Eyebrow>
         <Headline
           id="how-we-work-title"
           className="heading"

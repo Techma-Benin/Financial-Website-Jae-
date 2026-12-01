@@ -9,7 +9,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const { eyebrow, headline, intro } = home.services;
 const featured = services.slice(0, 5);
@@ -27,20 +27,29 @@ export function ServicesScroll() {
       const row = scroller.current;
       if (!row) return;
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const max = () => row.scrollWidth - row.clientWidth;
-        let last = 0;
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: section.current,
-            start: "top bottom",
-            end: "bottom top",
-            onUpdate: (self) => {
-              // Drift with the page: a fraction of the scroll becomes sideways travel.
-              const delta = self.progress - last;
-              last = self.progress;
-              row.scrollLeft = Math.min(max(), Math.max(0, row.scrollLeft + delta * max() * 1.6));
-            },
+      media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        let lastProgress = 0;
+        let pendingTravel = 0;
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top bottom",
+          end: "bottom top",
+          onRefresh: ({ progress }) => {
+            lastProgress = progress;
+            pendingTravel = 0;
+          },
+          onUpdate: ({ progress }) => {
+            const overflow = row.scrollWidth - row.clientWidth;
+            const travel = Math.min(overflow * 0.15, 120);
+            pendingTravel += (progress - lastProgress) * travel;
+            lastProgress = progress;
+
+            // Keep subpixel travel for later and preserve the user's scroll position.
+            const step = Math.trunc(pendingTravel);
+            if (step) {
+              row.scrollLeft += step;
+              pendingTravel -= step;
+            }
           },
         });
       });
@@ -60,15 +69,15 @@ export function ServicesScroll() {
       ref={section}
       id="services"
       aria-labelledby="services-heading"
-      className="overflow-hidden bg-mist py-[var(--section-space)]"
+      className="grain overflow-hidden bg-mist py-[var(--section-space)]"
     >
       <Container className="flex flex-wrap items-end justify-between gap-8">
-        <div className="max-w-2xl">
-          <Eyebrow className="mb-5 text-cobalt">{eyebrow}</Eyebrow>
+        <div className="max-w-2xl md:max-w-4xl">
+          <Eyebrow className="mb-5 text-gold-ink">{eyebrow}</Eyebrow>
           <Headline
             as="h2"
             id="services-heading"
-            className="heading max-w-[16ch]"
+            className="heading max-w-[16ch] md:max-w-[28ch] [&_.split-line-mask]:-mb-[0.16em] [&_.split-line-mask]:pb-[0.16em]"
             text={headline}
           />
           <p className="body-large mt-5 max-w-lg text-muted">{intro}</p>
@@ -78,7 +87,7 @@ export function ServicesScroll() {
             type="button"
             onClick={() => nudge(-1)}
             aria-label="Previous services"
-            className="grid size-12 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-cobalt"
+            className="grid size-12 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-gold hover:text-ink focus-visible:bg-gold focus-visible:text-ink"
           >
             <ArrowLeft size={20} aria-hidden />
           </button>
@@ -86,7 +95,7 @@ export function ServicesScroll() {
             type="button"
             onClick={() => nudge(1)}
             aria-label="Next services"
-            className="grid size-12 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-cobalt"
+            className="grid size-12 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-gold hover:text-ink focus-visible:bg-gold focus-visible:text-ink"
           >
             <ArrowRight size={20} aria-hidden />
           </button>
@@ -96,14 +105,14 @@ export function ServicesScroll() {
       <ul
         ref={scroller}
         role="list"
-        className="mt-12 flex gap-4 overflow-x-auto px-[max(var(--gutter),calc((100vw-86rem)/2+var(--gutter)))] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-12 flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {featured.map((service, index) => (
           <li key={service.slug} className="shrink-0">
             <Link
               prefetch={false}
               href={`/services#${service.slug}`}
-              className="group relative isolate flex h-[min(60vh,28rem)] min-h-[22rem] w-[min(24rem,80vw)] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night p-7 text-white"
+              className="group relative isolate flex h-[min(60vh,28rem)] min-h-[22rem] w-[min(24rem,80vw)] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night p-7 text-white focus-visible:-outline-offset-4"
             >
               <Image
                 src={`/images/${service.image}.webp`}
@@ -119,7 +128,7 @@ export function ServicesScroll() {
               <span className="absolute left-7 top-7 text-sm text-white/80">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="absolute right-6 top-6 grid size-10 place-items-center rounded-full bg-white/15 backdrop-blur transition-colors duration-300 group-hover:bg-white group-hover:text-ink">
+              <span className="absolute right-6 top-6 grid size-10 place-items-center rounded-full bg-white/15 backdrop-blur transition-colors duration-300 group-hover:bg-gold group-hover:text-ink group-focus-visible:bg-gold group-focus-visible:text-ink">
                 <ArrowUpRight size={18} aria-hidden />
               </span>
               <span className="font-heading text-[1.75rem] leading-tight">
@@ -132,7 +141,7 @@ export function ServicesScroll() {
           <Link
             prefetch={false}
             href="/services"
-            className="group flex h-[min(60vh,28rem)] min-h-[22rem] w-[min(18rem,80vw)] flex-col justify-end rounded-[1.75rem] bg-ink p-7 text-white transition-colors duration-300 hover:bg-cobalt"
+            className="group flex h-[min(60vh,28rem)] min-h-[22rem] w-[min(18rem,80vw)] flex-col justify-end rounded-[1.75rem] bg-ink p-7 text-white transition-colors duration-300 hover:bg-turquoise focus-visible:-outline-offset-4"
           >
             <span className="font-heading text-[1.75rem] leading-tight">
               See every service

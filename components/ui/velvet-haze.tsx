@@ -542,10 +542,10 @@ export default function VelvetHaze({
     <section
       ref={rootRef}
       className={
-        "relative w-full overflow-hidden " + (interactive ? "cursor-crosshair touch-pan-y " : "") + className
+        "relative w-full overflow-hidden " + (interactive ? "touch-pan-y " : "") + className
       }
       style={{ height, background: P.inkColor }}
-      aria-label="A soft silver and violet light leak on grainy black film"
+      aria-hidden="true"
     >
       {failed ? (
         // No WebGL2: a still picture of the same light beats a black box.

@@ -28,8 +28,8 @@ export function PageHero({
       <Container className="grid items-end gap-10 pb-16 pt-40 sm:pb-24 sm:pt-48 lg:grid-cols-12 lg:gap-14">
         <div className={image ? "lg:col-span-7" : "lg:col-span-9"}>
           {eyebrow && (
-            <Eyebrow className="mb-6 inline-flex items-center gap-2 text-white/70">
-              <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+            <Eyebrow className="mb-6 inline-flex items-center gap-2 text-gold-light">
+              <span className="size-1.5 rounded-full bg-gold" aria-hidden />
               {eyebrow}
             </Eyebrow>
           )}

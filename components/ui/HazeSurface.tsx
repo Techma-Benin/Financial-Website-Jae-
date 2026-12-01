@@ -5,14 +5,14 @@ import VelvetHaze, { type HazeParams } from "@/components/ui/velvet-haze";
 const calm: Partial<HazeParams> = {
   exposure: 0.58,
   bloom: 0.9,
-  ember: 0.5,
+  ember: 0.72,
   vignette: 0.6,
   grain: 0.075,
-  // Turquoise light with an amber ember: the site's two colours.
+  // Turquoise light and gold glow for shared hero and callout backgrounds.
   inkColor: "#0a1211",
   shadowColor: "#030807",
-  emberColor: "#c98a3c",
-  violetColor: "#14b3a2",
+  emberColor: "#ffae47",
+  violetColor: "#22a997",
   lavenderColor: "#8fd6cc",
   silverColor: "#a9ddd3",
 };

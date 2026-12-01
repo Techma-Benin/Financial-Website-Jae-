@@ -42,7 +42,7 @@
 }
 
 .prose a {
-  color: var(--color-cobalt);
+  color: var(--color-turquoise);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;

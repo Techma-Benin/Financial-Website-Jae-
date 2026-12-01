@@ -39,8 +39,8 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                 <Link
                   prefetch={false}
                   href={href}
-                  aria-current={pathname === href ? "page" : undefined}
-                  className="mobile-nav-link nav-link border-b border-line py-3 text-2xl font-semibold"
+                  aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}
+                  className="mobile-nav-link nav-link border-b border-line py-3 text-2xl font-semibold transition-colors hover:bg-gold-soft focus-visible:bg-gold-soft aria-[current=page]:bg-gold-soft"
                   style={{ animationDelay: `${index * 45}ms` }}
                 >
                   {label}

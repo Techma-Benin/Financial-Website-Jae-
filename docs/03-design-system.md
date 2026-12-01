@@ -13,8 +13,12 @@ Define in `app/globals.css` with Tailwind 4 `@theme`.
 | `--color-mist` | `#eef2fd` | Soft panels |
 | `--color-line` | `#d5dbeb` | Rules, card borders |
 | `--color-muted` | `#4e586e` | Secondary text |
-| `--color-cobalt` | `#2447c0` | Primary accent, buttons, links |
-| `--color-cobalt-light` | `#466af0` | Focus ring, hover |
+| `--color-turquoise` | `#00766b` | Primary actions, links and focus |
+| `--color-turquoise-light` | `#56d8c7` | Turquoise details on dark surfaces |
+| `--color-gold` | `#ffae47` | Dark-panel actions, data highlights, and interactive accents |
+| `--color-gold-ink` | `#865000` | Text on light surfaces |
+| `--color-gold-light` | `#ffdb84` | Text on dark surfaces and the GH2 EDGE feature-card gradient |
+| `--color-gold-soft` | `#ffebb9` | Navigation feedback and the light end of the feature-card gradient |
 | `--color-night` | `#0b1226` | Dark sections (Expertise, footer) |
 | `--font-sans` | Instrument Sans | UI and headings |
 | `--font-serif` | Newsreader (+ italic) | One accent word per headline, quotes |
@@ -44,10 +48,10 @@ Pattern for headlines: mostly sans, one key word in Newsreader italic (e.g. "Cle
 ## Components
 
 - **Header:** fixed, transparent over the hero, turns to `paper` with blur and a bottom line after 40 px of scroll. Hides on scroll down, shows on scroll up. Logo left; links centre; `Client login` text link + `Say hello` button right. Mobile: full-screen menu (Radix Dialog), links stagger in.
-- **Buttons:** primary = cobalt fill, white text, pill, arrow icon that slides 4 px on hover; secondary = ink outline.
+- **Buttons:** on hover and keyboard focus, gold buttons switch to white and turquoise, white, glass, and secondary buttons switch to gold. Arrow icons move 4 px when motion is enabled.
 - **Cards:** `paper` on `mist` or white on `paper`, 1 px `line` border, radius card, hover lift `translateY(-4px)` + shadow.
 - **"+" Accordion:** full-width rows separated by 1 px lines; title left, a `+` icon right that rotates to `×`; content height animates with Motion; only one open at a time per list. Keyboard and screen-reader accessible (Radix Accordion).
-- **Footer:** dark. Columns: firm + short line + contact; Explore (nav); Legal (Privacy, Disclosures, Terms); a full-width disclosure paragraph; © line.
+- **Footer:** firm, contact, navigation and disclosures on paper. The oversized white wordmark appears on the dark panel below.
 
 ## Imagery
 
@@ -69,7 +73,7 @@ All built with GSAP ScrollTrigger or Motion. All have the reduced-motion fallbac
 | M6 | Meet Jae | Portrait reveal | Portrait clip-path `inset(100% 0 0 0)` → `inset(0)` on enter; quote in serif italic fades in line by line. [Static] |
 | M7 | Insights | Card stagger + hover | Cards rise with 0.1 s stagger on enter; hover lifts and zooms image 1.05. [Static, hover kept] |
 | M8 | FAQ | "+" accordion | Height animation with Motion, icon rotates 45°. [Instant open] |
-| M9 | Say hello band | Magnetic button + gradient drift | The button follows the cursor slightly (max 8 px); a soft cobalt radial gradient drifts slowly in the background. [Static] |
+| M9 | Say hello band | Magnetic button + gradient drift | The button follows the cursor slightly (max 8 px); a soft turquoise and gold glow drifts slowly in the background. [Static] |
 | M10 | Services page | Hover list | Each service row: on hover, a photo slides in on the right and the row background fills; click opens "+" details. [No photo slide] |
 | M11 | Who we are | Focus text reveal | The values headline goes from `blur(8px)` + 20 % opacity to sharp, word by word, with scroll. [Sharp] |
 | M12 | Page transitions | Fade | Content fades/rises 12 px on route change (Motion). [None] |

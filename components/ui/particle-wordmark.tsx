@@ -34,8 +34,8 @@ export function ParticleWordmark({
   text,
   image,
   className = "",
-  dotSize = 1.9,
-  gap = 5,
+  dotSize = 1.05,
+  gap = 3.4,
   radius = 130,
   hold = 0.7,
   fade = 2.2,
@@ -106,8 +106,9 @@ export function ParticleWordmark({
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.font = `500 100px ${fontFamily}`;
       const measured = ctx.measureText(text).width || 1;
-      const fontSize = (100 * width * 0.98) / measured;
-      height = Math.ceil(fontSize * 1.05);
+      const fontSize = (100 * width * 1.0) / measured;
+      // Shorter than the font box, so the tail of the J is cut by the bottom edge.
+      height = Math.ceil(fontSize * 0.9);
       wrap.style.height = `${height}px`;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
@@ -121,7 +122,7 @@ export function ParticleWordmark({
       ctx.font = `500 ${fontSize}px ${fontFamily}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      ctx.fillText(text, width / 2, fontSize * 0.82);
+      ctx.fillText(text, width / 2, fontSize * 0.74);
       const text2d = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
       // The picture, cover-fitted to the canvas, for colour lookups.
@@ -201,7 +202,7 @@ export function ParticleWordmark({
   }, [text, image, dotSize, gap, radius, hold, fade, fontFamily]);
 
   return (
-    <div ref={wrapRef} aria-hidden="true" className={`w-full select-none ${className}`}>
+    <div ref={wrapRef} aria-hidden="true" className={`w-full select-none overflow-hidden ${className}`}>
       <canvas ref={canvasRef} className="block" />
     </div>
   );

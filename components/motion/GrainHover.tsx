@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import styles from "./GrainHover.module.css";
 
-/**
- * A very soft patch of grain that follows the pointer over the light parts of
- * the page. It fades in while the mouse moves and starts fading out the moment
- * the mouse stops. It sits behind all page content, and is clipped away from
- * the floating header and from the dark wordmark strip at the very bottom.
- */
+function clipAroundNavbar(navbar: HTMLElement | null, radius: number) {
+  const bounds = navbar?.getBoundingClientRect();
+  const { innerWidth, innerHeight } = window;
+  if (!bounds || bounds.bottom <= 0 || bounds.top >= innerHeight) return "none";
+
+  const { left, top, right, bottom, width, height } = bounds;
+  const r = Math.min(radius, width / 2, height / 2);
+  const viewport = `M 0 0 H ${innerWidth} V ${innerHeight} H 0 Z`;
+  const cutout = `M ${left + r} ${top} H ${right - r} A ${r} ${r} 0 0 1 ${right} ${top + r} V ${bottom - r} A ${r} ${r} 0 0 1 ${right - r} ${bottom} H ${left + r} A ${r} ${r} 0 0 1 ${left} ${bottom - r} V ${top + r} A ${r} ${r} 0 0 1 ${left + r} ${top} Z`;
+  return `path(evenodd, "${viewport} ${cutout}")`;
+}
+
+/** Follows the pointer with decorative grain behind the page content. */
 export function GrainHover() {
   const layer = useRef<HTMLDivElement>(null);
 
@@ -16,29 +24,40 @@ export function GrainHover() {
     if (!el) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const shell = el.parentElement;
+    const navbar = document.querySelector<HTMLElement>("[data-site-navbar]");
+    const navbarRadius = navbar ? Number.parseFloat(getComputedStyle(navbar).borderTopLeftRadius) || 0 : 0;
     let x = -999;
     let y = -999;
     let tx = x;
     let ty = y;
+    let trailX = 0;
+    let trailY = 0;
     let raf = 0;
     let stop = 0;
+    let trackEdgesUntil = 0;
 
-    const shell = document.querySelector("[data-page-shell]");
-    const clip = () => {
-      // No patch under the floating header, and none over the dark wordmark
-      // strip that shows below the page shell at the very end of the page.
-      const header = document.querySelector("header")?.getBoundingClientRect();
-      const top = header ? Math.max(0, header.bottom) : 0;
-      const bottom = shell ? Math.min(window.innerHeight, Math.max(top, shell.getBoundingClientRect().bottom)) : window.innerHeight;
-      el.style.clipPath = `inset(${top}px 0 ${window.innerHeight - bottom}px 0)`;
-    };
-    const frame = () => {
-      x += (tx - x) * 0.14;
-      y += (ty - y) * 0.14;
+    const frame = (now: number) => {
+      const dx = tx - x;
+      const dy = ty - y;
+      const distance = Math.hypot(dx, dy);
+      x += dx * 0.14;
+      y += dy * 0.14;
+      const trailScale = Math.min(1, 115 / Math.max(distance, 1));
+      trailX += (-dx * trailScale - trailX) * 0.22;
+      trailY += (-dy * trailScale - trailY) * 0.22;
+      const trailDistance = Math.hypot(trailX, trailY);
+      const bottom = Math.min(window.innerHeight, Math.max(0, shell?.getBoundingClientRect().bottom ?? window.innerHeight));
       el.style.setProperty("--gx", `${x}px`);
       el.style.setProperty("--gy", `${y}px`);
-      clip();
-      raf = Math.hypot(tx - x, ty - y) > 0.5 ? requestAnimationFrame(frame) : 0;
+      el.style.setProperty("--grain-shell-bottom", `${bottom}px`);
+      el.style.setProperty("--grain-trail-x", `${trailX}px`);
+      el.style.setProperty("--grain-trail-y", `${trailY}px`);
+      el.style.setProperty("--grain-trail-strength", String(Math.min(trailDistance / 115, 1) * 0.28));
+      el.style.clipPath = clipAroundNavbar(navbar, navbarRadius);
+      raf = distance > 0.5 || trailDistance > 1 || now < trackEdgesUntil
+        ? requestAnimationFrame(frame)
+        : 0;
     };
     const fadeOut = () => {
       el.dataset.on = "false";
@@ -52,8 +71,9 @@ export function GrainHover() {
       tx = event.clientX;
       ty = event.clientY;
       el.dataset.on = "true";
+      // Keep the navbar cutout aligned during the full 1.6s fade.
+      trackEdgesUntil = performance.now() + 1800;
       window.clearTimeout(stop);
-      // As soon as the pointer rests (a beat of 140ms), start the slow fade.
       stop = window.setTimeout(fadeOut, 140);
       if (!raf) raf = requestAnimationFrame(frame);
     };
@@ -64,8 +84,18 @@ export function GrainHover() {
       document.documentElement.removeEventListener("pointerleave", fadeOut);
       cancelAnimationFrame(raf);
       window.clearTimeout(stop);
+      fadeOut();
+      el.style.removeProperty("clip-path");
+      el.style.removeProperty("--gx");
+      el.style.removeProperty("--gy");
+      el.style.removeProperty("--grain-shell-bottom");
+      el.style.removeProperty("--grain-trail-x");
+      el.style.removeProperty("--grain-trail-y");
+      el.style.removeProperty("--grain-trail-strength");
     };
   }, []);
 
-  return <div ref={layer} aria-hidden="true" className="grain-hover" data-on="false" />;
+  return (
+    <div ref={layer} className={styles.layer} aria-hidden="true" data-on="false" />
+  );
 }

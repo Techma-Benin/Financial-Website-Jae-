@@ -83,12 +83,18 @@ function ScrollSync() {
     };
     const saved = sessionStorage.getItem(key);
     sessionStorage.removeItem(key);
-    if (navigation?.type === "reload" && saved !== null) {
+    const opensFooter = window.location.hash === "#footer-signature";
+    const destination = opensFooter
+      ? "bottom"
+      : navigation?.type === "reload" && saved !== null
+        ? Number(saved)
+        : null;
+    if (destination !== null) {
       void document.fonts.ready.then(() => {
         if (finished) return;
         frame = requestAnimationFrame(() => {
           ScrollTrigger.refresh();
-          lenis.scrollTo(Number(saved), { immediate: true, force: true });
+          lenis.scrollTo(destination, { immediate: true, force: true });
           ScrollTrigger.update();
         });
       });

@@ -5,13 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { Container } from "@/components/layout/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-const { eyebrow, headline, intro } = home.services;
+const { headline, intro } = home.services;
 const featured = services.slice(0, 5);
 
 /**
@@ -73,7 +72,6 @@ export function ServicesScroll() {
     >
       <Container className="flex flex-wrap items-end justify-between gap-8">
         <div className="max-w-2xl md:max-w-4xl">
-          <Eyebrow className="mb-5 text-gold-ink">{eyebrow}</Eyebrow>
           <Headline
             as="h2"
             id="services-heading"

@@ -2,7 +2,6 @@
 
 import { useId, useRef } from "react";
 import { Container } from "@/components/layout/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
@@ -58,7 +57,6 @@ export function HowWeWork() {
       className="section-space grain bg-mist"
     >
       <Container>
-        <Eyebrow className="mb-4 text-gold-ink">{process.eyebrow}</Eyebrow>
         <Headline
           id="how-we-work-title"
           className="heading"

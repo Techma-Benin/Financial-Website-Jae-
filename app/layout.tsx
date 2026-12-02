@@ -5,7 +5,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { GrainHover } from "@/components/motion/GrainHover";
-import { FooterWordmarkMotion } from "@/components/motion/FooterWordmarkMotion";
 import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
@@ -45,10 +44,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div data-page-shell className="relative z-10 rounded-b-[2rem] bg-paper">
             <GrainHover />
             <PageTransition>{children}</PageTransition>
-            <Footer />
           </div>
-          <FooterWordmarkMotion />
-          
+          <Footer />
         </SmoothScroll>
       </body>
     </html>

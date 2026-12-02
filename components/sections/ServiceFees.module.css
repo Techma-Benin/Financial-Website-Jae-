@@ -4,11 +4,6 @@
   color: var(--color-paper);
 }
 
-.eyebrow {
-  margin-bottom: 0.625rem;
-  color: var(--color-gold-light);
-}
-
 .summary {
   max-width: 43ch;
   margin-top: 1rem;
@@ -69,16 +64,6 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
     column-gap: 1.5rem;
-  }
-
-  .title {
-    position: relative;
-  }
-
-  .eyebrow {
-    position: absolute;
-    inset-block-end: calc(100% + 0.625rem);
-    margin: 0;
   }
 
   .summary {

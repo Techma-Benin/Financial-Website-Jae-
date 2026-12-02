@@ -108,7 +108,7 @@ export function ServiceList() {
                       </div>
                       <dl className="grid gap-6 pb-8 pl-0 sm:grid-cols-3 sm:pl-[3.25rem]">
                         <div className="sm:col-span-3">
-                          <dt className="eyebrow mb-3 text-turquoise">Covers</dt>
+                          <dt className="eyebrow mb-3 text-gold-ink">Covers</dt>
                           <dd>
                             <ul className="flex flex-wrap gap-2">
                               {service.covers.map((detail) => (
@@ -123,11 +123,11 @@ export function ServiceList() {
                           </dd>
                         </div>
                         <div className="sm:col-span-1">
-                          <dt className="eyebrow mb-2 text-turquoise">For</dt>
+                          <dt className="eyebrow mb-2 text-gold-ink">For</dt>
                           <dd className="text-muted">{service.forWho}</dd>
                         </div>
                         <div className="sm:col-span-2">
-                          <dt className="eyebrow mb-2 text-turquoise">You get</dt>
+                          <dt className="eyebrow mb-2 text-gold-ink">You get</dt>
                           <dd className="text-muted">{service.youGet}</dd>
                         </div>
                       </dl>

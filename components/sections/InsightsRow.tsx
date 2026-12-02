@@ -1,6 +1,5 @@
 import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,7 +17,6 @@ export async function InsightsRow() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
           <div>
-            <Eyebrow className="mb-5 text-gold-ink">{insights.eyebrow}</Eyebrow>
             <Headline
               id="insights-heading"
               text={insights.headline}
@@ -44,7 +42,7 @@ export async function InsightsRow() {
                 src={`/images/${image}.webp`}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 55vw, 90vw"
+                sizes="(min-width: 768px) and (hover: hover) and (pointer: fine) 55vw, (min-width: 768px) 60vw, 90vw"
                 className="object-cover"
               />
               <h3 className={`subheading ${styles.title}`}>{title}</h3>

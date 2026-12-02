@@ -43,6 +43,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="home-heading"
+      data-home-hero
       className="relative isolate overflow-hidden bg-night text-white"
     >
       <Image

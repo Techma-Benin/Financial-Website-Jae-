@@ -6,7 +6,6 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ProgramTimeline } from "@/components/sections/ProgramTimeline";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { gh2Edge } from "@/content/gh2-edge";
 import { pageMetadata } from "@/lib/metadata";
 import { submitContact } from "../say-hello/actions";
@@ -101,7 +100,6 @@ export default function Gh2EdgePage() {
             />
           </div>
           <div className="lg:col-span-7">
-            <Eyebrow className="mb-4 text-gold-ink">Audience</Eyebrow>
             <h2 className="heading max-w-[16ch]">{audience.heading}</h2>
             <ul role="list" data-stagger className="mt-12 grid gap-9">
               {audience.items.map(({ title, text }) => (
@@ -118,7 +116,6 @@ export default function Gh2EdgePage() {
       <section className="section-space bg-mist">
         <Container className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-6">
-            <Eyebrow className="mb-4 text-gold-ink">Questions</Eyebrow>
             <h2 className="heading mb-8">Before you join</h2>
             <Accordion items={topics} headingAs="h3" previewOnHover />
           </div>

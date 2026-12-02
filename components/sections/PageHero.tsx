@@ -1,13 +1,11 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { HazeSurface } from "@/components/ui/HazeSurface";
 
 export type PageHeroProps = {
   headline: string;
-  eyebrow?: string;
   intro?: string;
   /** Name of a photo in /public/images shown as a card beside the text. */
   image?: string;
@@ -16,7 +14,6 @@ export type PageHeroProps = {
 };
 
 export function PageHero({
-  eyebrow,
   headline,
   intro,
   image,
@@ -25,17 +22,13 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <HazeSurface as="section" className={className}>
-      <Container className="grid items-end gap-10 pb-16 pt-40 sm:pb-24 sm:pt-48 lg:grid-cols-12 lg:gap-14">
-        <div className={image ? "lg:col-span-7" : "lg:col-span-9"}>
-          {eyebrow && (
-            <Eyebrow className="mb-6 inline-flex items-center gap-2 text-gold-light">
-              <span className="size-1.5 rounded-full bg-gold" aria-hidden />
-              {eyebrow}
-            </Eyebrow>
-          )}
-          <Headline as="h1" text={headline} className="display" />
+      <Container
+        className={`grid items-end gap-10 pb-16 pt-40 sm:pb-24 sm:pt-48 ${image ? "lg:grid-cols-12 lg:gap-14" : ""}`}
+      >
+        <div className={image ? "lg:col-span-7" : undefined}>
+          <Headline as="h1" text={headline} className="display text-wrap!" />
           {intro && (
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
+            <p className="mt-7 text-lg leading-relaxed text-white/75 sm:text-xl">
               {intro}
             </p>
           )}

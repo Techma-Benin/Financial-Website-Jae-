@@ -13,11 +13,10 @@ import { Parallax } from "@/components/motion/Parallax";
 import type { CSSProperties, ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { InView } from "@/components/motion/InView";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 
-const { eyebrow, headline, intro, cards } = home.expertise;
+const { headline, intro, cards } = home.expertise;
 
 const d = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 
@@ -199,7 +198,6 @@ export function ExpertiseCards() {
       <Container className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <Eyebrow className="mb-5 text-gold-ink">{eyebrow}</Eyebrow>
             <Headline
               as="h2"
               id="expertise-heading"

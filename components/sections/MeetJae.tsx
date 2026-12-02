@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 import { MeetJaeMotion } from "./MeetJaeMotion";
@@ -13,7 +12,6 @@ export function MeetJae() {
     <MeetJaeMotion>
       <Container className="grid items-start gap-x-6 gap-y-10 md:grid-cols-12 lg:gap-x-8">
         <div className="min-w-0 md:col-span-6 md:col-start-7 md:row-start-1">
-          <Eyebrow className="mb-5 text-gold-ink">{meet.eyebrow}</Eyebrow>
           <Headline
             id="meet-jae-heading"
             text={meet.headline}

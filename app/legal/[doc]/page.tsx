@@ -38,7 +38,7 @@ export default async function LegalPage({ params }: PageProps) {
             className="border-t border-line pt-5 md:sticky md:top-24"
             aria-labelledby="legal-contents"
           >
-            <h2 id="legal-contents" className="eyebrow text-turquoise">
+            <h2 id="legal-contents" className="eyebrow text-gold-ink">
               Table of contents
             </h2>
             <ul className="mt-2">

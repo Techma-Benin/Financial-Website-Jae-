@@ -66,8 +66,10 @@ export default async function ArticlePage({ params }: PageProps) {
   return (
     <>
       <article>
-        <PageHero headline={title} intro={excerpt} eyebrow={category}>
-          <p className="mt-6 flex flex-wrap items-center gap-x-3 text-sm text-muted">
+        <PageHero headline={title} intro={excerpt}>
+          <p className="mt-6 flex flex-wrap items-center gap-x-3 text-sm text-white/75">
+            <span>{category}</span>
+            <span aria-hidden>·</span>
             <time dateTime={date}>{formatDate.format(new Date(date))}</time>
             <span aria-hidden>·</span>
             <span>{readingTime} min read</span>

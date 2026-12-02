@@ -1,5 +1,4 @@
 import { Container } from "@/components/layout/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { serviceFees } from "@/content/services";
 import styles from "./ServiceFees.module.css";
 
@@ -12,12 +11,9 @@ export function ServiceFees() {
     >
       <Container>
         <div className={styles.intro}>
-          <div className={styles.title}>
-            <Eyebrow className={styles.eyebrow}>{serviceFees.eyebrow}</Eyebrow>
-            <h2 className="heading" id="services-fees-title">
-              {serviceFees.heading}
-            </h2>
-          </div>
+          <h2 className="heading" id="services-fees-title">
+            {serviceFees.heading}
+          </h2>
           <p className={styles.summary}>{serviceFees.text}</p>
         </div>
         <ul role="list" className={styles.models}>

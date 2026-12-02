@@ -2,7 +2,6 @@ import { Check, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { HazeSurface } from "@/components/ui/HazeSurface";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { contact } from "@/content/contact";
 import { site } from "@/content/site";
@@ -18,12 +17,11 @@ export default function SayHelloPage() {
     <HazeSurface as="section" className="min-h-screen">
       <Container className="grid gap-9 pb-20 pt-40 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
         <div className="min-w-0 md:col-span-5">
-          <Eyebrow className="mb-6 text-gold-light">{hero.eyebrow}</Eyebrow>
           <Headline
             as="h1"
             id="say-hello-title"
             text={hero.headline}
-            className="display"
+            className="display text-wrap!"
           />
           <ul className="mt-8 grid gap-4 border-t border-white/20 pt-6" role="list">
             {contact.reassurance.map((item) => (

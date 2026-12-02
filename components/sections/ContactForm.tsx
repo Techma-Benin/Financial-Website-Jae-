@@ -13,10 +13,9 @@ import { contact } from "@/content/contact";
 import { gh2Edge } from "@/content/gh2-edge";
 
 const { fields } = contact;
-const fieldClass =
-  "mt-2 w-full min-w-0 rounded-lg border-0 bg-white/30 px-3.5 py-3 text-ink aria-invalid:bg-red-100/55";
-const chipClass =
-  "flex min-h-11 cursor-pointer items-center rounded-full border border-muted/80 bg-paper px-3.5 py-2 text-sm font-semibold leading-tight text-ink transition-colors peer-checked:border-gold-ink peer-checked:bg-gold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-ink";
+const fieldBackground = "bg-white/30";
+const fieldClass = `mt-2 w-full min-w-0 rounded-lg border-0 ${fieldBackground} px-3.5 py-3 text-ink aria-invalid:bg-red-100/55`;
+const chipClass = `flex min-h-11 cursor-pointer items-center rounded-full border border-ink/20 ${fieldBackground} px-3.5 py-2 text-sm font-semibold leading-tight text-ink transition-colors peer-checked:border-gold-ink peer-checked:bg-gold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-ink`;
 
 const textFields = [
   {

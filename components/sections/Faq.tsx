@@ -1,6 +1,5 @@
 import { Container } from "@/components/layout/Container";
 import { Accordion, type AccordionItem } from "@/components/ui/Accordion";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { faq } from "@/content/faq";
 import { home } from "@/content/home";
@@ -20,7 +19,6 @@ export function Faq({ items = homeQuestions }: FaqProps) {
     >
       <Container className="grid gap-8 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
-          <Eyebrow className="mb-4 text-gold-ink">{home.faq.eyebrow}</Eyebrow>
           <Headline
             id="faq-title"
             className="heading max-w-[11ch]"

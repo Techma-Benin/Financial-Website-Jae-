@@ -39,17 +39,9 @@
 html {
   scroll-padding-top: calc(var(--header-height) + 1rem);
 }
-/*
- * Grain. The page background stays pure white. Grain appears (1) as a soft
- * patch under the mouse (.grain-hover, see GrainHover.tsx), (2) on the tinted
- * sections that use .grain, and (3) inside cards that use .grain-card.
- * To change the strength, edit the last number in the feColorMatrix of
- * --grain / --grain-light below ("0 0 0 0.32 0"): 0.16 = subtle,
- * 0.32 = current, 0.5 = strong. --grain-strong is the mouse patch.
- */
+/* Static grain for tinted sections and cards. GrainHover handles the cursor texture. */
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0 0.12 0 0 0 0.32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.36 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .grain {
@@ -72,53 +64,10 @@ html {
 .grain-card--dark::before {
   background-image: var(--grain-light);
 }
-/* Full-width sections on the page's paper colour let the shell's white (and the
-   cursor grain over it) show through. Sections with their own colour stay solid. */
+/* Paper sections share the page shell's background and cursor grain. */
 [data-page-shell] section.bg-paper,
 [data-page-shell] section.bg-paper-clear {
   background-color: transparent;
-}
-.grain-hover {
-  --gx: -999px;
-  --gy: -999px;
-  /* Lives inside the page shell, under all content (z -1) and above only the
-     shell's own white background, so text, buttons and pictures stay clean. */
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  /* Fades out slowly and continuously once the mouse rests. */
-  transition: opacity 1.6s cubic-bezier(0.33, 0, 0.2, 1);
-  background: var(--grain-strong) 0 0 / 220px 220px;
-  mix-blend-mode: multiply;
-  /* Many soft stops (a smooth bell curve) so no edge can be seen. */
-  --soft: radial-gradient(
-    circle 340px at var(--gx) var(--gy),
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.78) 10%,
-    rgba(0, 0, 0, 0.66) 20%,
-    rgba(0, 0, 0, 0.5) 32%,
-    rgba(0, 0, 0, 0.34) 44%,
-    rgba(0, 0, 0, 0.2) 56%,
-    rgba(0, 0, 0, 0.1) 68%,
-    rgba(0, 0, 0, 0.04) 80%,
-    rgba(0, 0, 0, 0.018) 87%,
-    rgba(0, 0, 0, 0.007) 93%,
-    rgba(0, 0, 0, 0.002) 97%,
-    transparent 100%
-  );
-  -webkit-mask-image: var(--soft);
-  mask-image: var(--soft);
-}
-.grain-hover[data-on="true"] {
-  opacity: 1;
-  transition-duration: 0.35s;
-}
-@media (hover: none) {
-  .grain-hover {
-    display: none;
-  }
 }
 body {
   background-color: var(--color-paper);
@@ -135,7 +84,7 @@ main {
   outline-offset: 4px;
 }
 ::selection {
-  background: var(--color-mist);
+  background: var(--color-gold-soft);
   color: var(--color-ink);
 }
 button:not(:disabled) {

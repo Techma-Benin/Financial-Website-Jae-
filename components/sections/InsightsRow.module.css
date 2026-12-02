@@ -52,6 +52,12 @@
 }
 
 @media (min-width: 48rem) {
+  .card {
+    flex-basis: 60%;
+  }
+}
+
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
   .cards {
     margin-inline: clamp(1.25rem, 2.4vw, 3rem);
     padding: 1rem 0;
@@ -63,54 +69,59 @@
     min-width: 0;
     min-height: clamp(20rem, 27vw, 31rem);
   }
-}
 
-@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  .title {
+    max-width: none;
+  }
+
   .link::after,
   .title {
     opacity: 0;
   }
 
-  .card:is(:hover, :focus-within) .link::after,
-  .card:is(:hover, :focus-within) .title {
-    opacity: 1;
-  }
-}
+  @media (prefers-reduced-motion: no-preference) {
+    .cards {
+      --expand-duration: 520ms;
+    }
 
-@media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cards {
-    --reveal-duration: 520ms;
-  }
+    .card {
+      transition: flex-grow var(--expand-duration) var(--ease-out);
+    }
 
-  .card {
-    transition: flex-grow var(--reveal-duration) var(--ease-out);
-  }
+    .link {
+      transition: inset-block var(--expand-duration) var(--ease-out);
+    }
 
-  .link {
-    transition: inset-block var(--reveal-duration) var(--ease-out);
-  }
+    .link::after {
+      transition: opacity var(--expand-duration) var(--ease-out);
+    }
 
-  .link::after {
-    transition: opacity var(--reveal-duration) var(--ease-out);
-  }
-
-  .title {
-    transform: translateY(0.4rem);
-    transition:
-      opacity var(--reveal-duration) var(--ease-out),
-      transform var(--reveal-duration) var(--ease-out);
+    .title {
+      transform: translateY(0.4rem);
+    }
   }
 
-  .card:is(:hover, :focus-within) .title {
-    transform: translateY(0);
-  }
+  .card:hover,
+  .cards:not(:has(> .card:hover)) .card:focus-within {
+    .link::after,
+    .title {
+      opacity: 1;
+    }
 
-  .card:is(:hover, :focus-within) {
-    flex-grow: 2.2;
-    z-index: 1;
-  }
+    @media (prefers-reduced-motion: no-preference) {
+      flex-grow: 2.2;
+      z-index: 1;
 
-  .card:is(:hover, :focus-within) .link {
-    inset-block: -0.625rem;
+      .link {
+        inset-block: -0.625rem;
+      }
+
+      .title {
+        transform: translateY(0);
+        transition:
+          opacity 180ms var(--ease-out) var(--expand-duration),
+          transform 180ms var(--ease-out) var(--expand-duration);
+      }
+    }
   }
 }

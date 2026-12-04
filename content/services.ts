@@ -2,7 +2,7 @@ export const servicesHero = {
   eyebrow: "Services",
   headline: "Services built around *one plan*: yours.",
   intro:
-    "Most people don't need more products. They need someone to connect the pieces. Pick the area that matters most today; we'll make sure it fits with everything else.",
+    "Most people don't need more products. They need someone to connect the pieces. These are the areas GH² Investments plans to cover once it launches; no services are offered today.",
 };
 
 export const services = [
@@ -44,9 +44,8 @@ export const services = [
     covers: [
       "retirement date scenarios",
       "income planning",
-      "withdrawal order",
-      "Social Security / pension timing",
-      "healthcare costs",
+      "withdrawal order and required withdrawals (RMDs)",
+      "early-withdrawal rules (72(t))",
     ],
     forWho: "people within 15 years of retirement, or already retired.",
     youGet: "a retirement income plan you can actually live on.",
@@ -59,8 +58,8 @@ export const services = [
     covers: [
       "multi-year tax projections",
       "timing of income and deductions",
-      "account location",
-      "charitable giving strategies",
+      "Roth conversions",
+      "federal and state taxes",
       "coordination with your accountant",
     ],
     forWho: "anyone whose tax bill feels bigger than it should be.",
@@ -82,46 +81,18 @@ export const services = [
     youGet: "an estate map and a checklist your family can follow.",
   },
   {
-    title: "Insurance & risk",
-    slug: "insurance-risk",
+    title: "Social Security & Medicare",
+    slug: "social-security-medicare",
     image: "street-conversation",
-    short: "So one bad event doesn't undo the plan.",
+    short: "When to claim, and how health coverage and premiums fit in.",
     covers: [
-      "life and disability coverage",
-      "long-term care",
-      "liability and property review",
-      "employer benefits",
+      "Social Security claiming timing",
+      "ACA credits before Medicare",
+      "Medicare premiums and IRMAA",
+      "coordination with taxes",
     ],
-    forWho: "households who rely on one or two incomes.",
-    youGet: "an independent coverage review, without a sales pitch.",
-  },
-  {
-    title: "Equity compensation",
-    slug: "equity-compensation",
-    image: "hero-office",
-    short: "Stock options, RSUs and company shares, handled with a plan.",
-    covers: [
-      "vesting schedules",
-      "exercise and sale timing",
-      "concentration risk",
-      "tax impact",
-    ],
-    forWho: "employees and executives paid partly in company stock.",
-    youGet: "a vesting and sale strategy tied to your goals.",
-  },
-  {
-    title: "Business owners",
-    slug: "business-owners",
-    image: "consultation",
-    short: "Link the business and the household in one strategy.",
-    covers: [
-      "owner compensation",
-      "retirement plans for you and your team",
-      "succession and exit planning",
-      "business and personal tax coordination",
-    ],
-    forWho: "founders and owners of private companies.",
-    youGet: "a plan where business decisions and family goals line up.",
+    forWho: "people approaching or in retirement.",
+    youGet: "a clear view of how these choices affect each other.",
   },
 ];
 
@@ -129,21 +100,21 @@ export const serviceFees = {
   eyebrow: "Fees",
   models: [
     {
-      figure: "Flat",
-      label: "Planning clients",
-      text: "One annual fee, agreed in writing before we start. It covers your plan, your reviews and every call in between.",
+      figure: "Written",
+      label: "Before you commit",
+      text: "Services, responsibilities and fees are reviewed with you in writing before any engagement.",
     },
     {
-      figure: "0.85%",
-      label: "Investment clients",
-      text: "A simple percentage of assets, declining as your balance grows, instead of the planning fee.",
+      figure: "Clear",
+      label: "Conflicts disclosed",
+      text: "Potential conflicts of interest, custody and affiliations are explained up front.",
     },
     {
-      figure: "$0",
-      label: "Commissions",
-      text: "We never earn commissions or referral fees on anything we recommend. Our advice has one paymaster: you.",
+      figure: "Draft",
+      label: "Pending review",
+      text: "Fee terms are not final. They will be set and reviewed by counsel and compliance before launch.",
     },
   ],
-  heading: "How we're paid",
-  text: "Fees are agreed in writing before we start, so you always know what you pay and why. Planning clients pay a flat annual fee. Clients who also use our investment management pay a simple, declining percentage of assets instead. We never earn commissions on the products we recommend.",
+  heading: "How fees will work",
+  text: "GH² Investments is not yet active, so no fee schedule exists today. Before any engagement, fees, conflicts of interest and services will be disclosed in writing, including Form ADV and Form CRS where required.",
 };

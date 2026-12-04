@@ -1,114 +1,102 @@
 export const gh2Edge = {
   hero: {
-    eyebrow: "GH2 EDGE",
-    headline: "Planning with an edge.",
+    eyebrow: "GH² EDGE",
+    headline: "See how one choice can affect the rest.",
     intro:
-      "A twelve-month advanced planning program for founders, executives and high earners who want sharper decisions on tax, equity and wealth, with Jae and a specialist team beside them.",
+      "Retirement choices can affect one another. When you claim Social Security, take money from savings, or choose health coverage, it may also affect taxes and Medicare costs. GH² EDGE is a proposed concept for looking at them together.",
   },
   stats: [
-    { value: "12", label: "months of structured planning" },
-    { value: "4", label: "quarterly strategy sessions" },
-    { value: "1", label: "lead adviser, personally" },
-    { value: "24h", label: "reply to every question" },
+    { value: "7", label: "linked decisions" },
+    { value: "1", label: "full picture" },
+    { value: "0", label: "decisions made in isolation" },
+    { value: "Concept", label: "not an active service" },
   ],
   steps: {
-    heading: "How the program runs",
+    heading: "How it works",
     intro:
-      "Four phases across the year, each with a clear deliverable, so you always know what is done and what comes next.",
+      "Five steps, with disclosures and agreement before anything else.",
     items: [
       {
-        title: "Discover",
-        when: "Weeks 1–2",
-        text: "We map your income, equity, business interests, tax position and goals, and agree on the three decisions that matter most this year.",
+        title: "Introductory conversation",
+        when: "Step 1",
+        text: "A first conversation with no pressure.",
       },
       {
-        title: "Build",
-        when: "Weeks 3–6",
-        text: "We model your cash flow and tax over five years and design your strategy: compensation, equity, investments, protection and estate.",
+        title: "Discovery & intake",
+        when: "Step 2",
+        text: "Priorities, decision-makers, timing and financial situation.",
       },
       {
-        title: "Execute",
-        when: "Quarters 2–3",
-        text: "We put the strategy to work with your accountant and attorney, and meet every quarter to review progress and adjust.",
+        title: "Scope, disclosures & agreement",
+        when: "Step 3",
+        text: "Services, responsibilities, fees and disclosures are reviewed before any commitment.",
       },
       {
-        title: "Refine",
-        when: "Quarter 4",
-        text: "A full year-end review, a tax plan for the year ahead and an updated roadmap, so the second year starts faster than the first.",
+        title: "Onboarding & documents",
+        when: "Step 4",
+        text: "Documents and account information are gathered securely, only after you agree.",
+      },
+      {
+        title: "Ongoing relationship & review",
+        when: "Step 5",
+        text: "A review rhythm that you and your adviser agree on.",
       },
     ],
   },
   included: {
-    heading: "What is included",
+    heading: "The seven decisions, together",
     items: [
-      {
-        title: "Quarterly strategy sessions",
-        text: "Four focused sessions with Jae, each with an agenda, a written summary and clear next steps.",
-      },
-      {
-        title: "Five-year tax roadmap",
-        text: "Projections that show when to realise income, when to defer it, and what each choice costs or saves.",
-      },
-      {
-        title: "Equity and compensation plan",
-        text: "Options, RSUs, bonuses and deferred pay planned together, with exercise and sale timing mapped out.",
-      },
-      {
-        title: "Cash-flow and liquidity view",
-        text: "One live picture of what you earn, spend, owe and hold, updated each quarter.",
-      },
-      {
-        title: "Specialist access",
-        text: "Direct sessions with a CPA, an estate attorney and an insurance specialist when your plan needs them.",
-      },
-      {
-        title: "Priority support",
-        text: "Questions answered within one business day, and a call within the week when something big happens.",
-      },
+      { title: "Taxes", text: "Federal and state taxes, considered alongside every other choice." },
+      { title: "Early-withdrawal rules", text: "Section 72(t) and how it shapes when savings can be used." },
+      { title: "Social Security", text: "When to claim, and what that does to the rest of the plan." },
+      { title: "Moving savings to Roth", text: "Roth conversions and their effect on taxes and premiums." },
+      { title: "Health coverage", text: "ACA credits and how income changes them." },
+      { title: "Required withdrawals", text: "RMD rules and the years they begin to matter." },
+      { title: "Medicare premiums", text: "IRMAA rules, and how income can raise what you pay." },
     ],
   },
   audience: {
     heading: "Who it is for",
     items: [
       {
-        title: "Founders and business owners",
-        text: "Preparing for a sale, a funding round or a change of role, and wanting the business and household plans to line up.",
+        title: "People approaching retirement",
+        text: "Deciding when to claim Social Security, where to draw from first, and how to handle health coverage.",
       },
       {
-        title: "Executives with equity pay",
-        text: "Holding options, RSUs or restricted stock and unsure when to exercise, sell or diversify.",
+        title: "People already retired",
+        text: "Wanting to understand how taxes, Medicare premiums and required withdrawals interact year to year.",
       },
       {
-        title: "High-earning professionals",
-        text: "Earning well, paying a lot of tax, and wanting a deliberate strategy instead of a yearly scramble.",
+        title: "Anyone who wants the whole picture",
+        text: "Preferring related choices to be considered together instead of one at a time.",
       },
     ],
   },
   topics: [
     {
       id: "1",
-      title: "How much does GH2 EDGE cost?",
-      text: "The program is a flat annual fee, agreed in writing before you begin. Book a conversation and we will confirm the fee for your situation.",
+      title: "What does simultaneous resolution mean?",
+      text: "A change in one place can affect another. Simultaneous resolution means considering related choices together instead of one at a time.",
     },
     {
       id: "2",
-      title: "Do I need to move my investments?",
-      text: "No. GH2 EDGE is a planning program. You can keep your existing accounts, and we advise on them alongside everything else.",
+      title: "Is GH² EDGE available today?",
+      text: "No. GH² EDGE is a proposed concept. It is not an active service or a proven tool, and GH² Investments is not yet active.",
     },
     {
       id: "3",
-      title: "How many people join each year?",
-      text: "We limit each intake to a small group so that every member gets Jae's personal attention.",
+      title: "Is this advice?",
+      text: "No. This page is general and educational. It is not individualized investment, tax, legal or accounting advice.",
     },
     {
       id: "4",
-      title: "When does the next intake start?",
-      text: "The next intake opens in the new year. Join the list and we will contact you with dates before it opens.",
+      title: "What happens if I get in touch?",
+      text: "This site is a pre-launch preview. Your message is a way to register interest, and you should not send sensitive personal or financial information.",
     },
   ],
   form: {
-    heading: "Join the list for the next intake",
-    text: "Leave your name and email. We will send the dates, the fee and an invitation to a short introductory call.",
+    heading: "Register your interest",
+    text: "Leave your name and email. Please do not include sensitive personal or financial information.",
   },
-  button: "Join the list",
+  button: "Register interest",
 };

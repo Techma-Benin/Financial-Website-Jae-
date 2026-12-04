@@ -42,7 +42,7 @@ export default function Gh2EdgePage() {
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <h2 className="heading md:col-span-7">{included.heading}</h2>
             <p className="max-w-md text-white/65 md:col-span-5">
-              Everything is delivered by your lead adviser, in plain language.
+              Related choices, considered together and explained in plain language.
             </p>
           </div>
           <ul role="list" data-stagger className="mt-14 grid gap-4 md:grid-cols-6">
@@ -54,21 +54,22 @@ export default function Gh2EdgePage() {
                 "md:col-span-4",
                 "md:col-span-3",
                 "md:col-span-3",
+                "md:col-span-6",
               ][index];
               const tone =
                 index === 0
                   ? "bg-mist text-ink"
                   : index === 3
                     ? "bg-linear-to-br from-gold-soft to-gold-light text-ink"
-                    : "bg-turquoise-light/22 text-white";
+                    : "bg-accent-light/22 text-white";
               const muted =
                 index === 0 || index === 3 ? "text-ink/85" : "text-white/90";
               const numberTone =
                 index === 0
-                  ? "text-turquoise-deep"
+                  ? "text-accent-deep"
                   : index === 3
                     ? "text-gold-ink"
-                    : "text-turquoise-light";
+                    : "text-accent-light";
               return (
                 <li
                   key={title}
@@ -93,7 +94,7 @@ export default function Gh2EdgePage() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:col-span-5">
             <Image
               src="/images/work-table.webp"
-              alt="Two advisers reviewing a plan at a table"
+              alt="Two people reviewing a plan at a table"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
@@ -116,7 +117,7 @@ export default function Gh2EdgePage() {
       <section className="section-space bg-mist">
         <Container className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-6">
-            <h2 className="heading mb-8">Before you join</h2>
+            <h2 className="heading mb-8">Good to know</h2>
             <Accordion items={topics} headingAs="h3" previewOnHover />
           </div>
           <div id="join" className="min-w-0 scroll-mt-28 lg:col-span-6">

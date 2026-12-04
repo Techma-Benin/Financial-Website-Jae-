@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { FooterWordmarkMotion } from "@/components/motion/FooterWordmarkMotion";
 import { site } from "@/content/site";
@@ -31,19 +31,6 @@ export function Footer() {
                   {site.contact.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone size={17} aria-hidden className="text-paper" />
-                <a
-                  href={`tel:${site.contact.phone.replace(/[^\d]/g, "")}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {site.contact.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <MapPin size={17} aria-hidden className="text-paper" />
-                {site.contact.location}
-              </li>
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7 md:pl-10">
@@ -64,9 +51,58 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-paper/20 pt-6 text-xs leading-relaxed text-paper/65">
-          <p className="max-w-4xl">{site.disclosure}</p>
-          <p className="mt-4">{site.copyright}</p>
+        <div className="mt-14 grid gap-10 border-t border-paper/20 pt-10 md:grid-cols-12 md:gap-12">
+          <section
+            data-reveal
+            aria-labelledby="footer-regulatory"
+            className="md:col-span-5"
+          >
+            <h2 id="footer-regulatory" className="font-medium text-paper">
+              Regulatory resources
+            </h2>
+            <p className="mt-1 text-sm text-paper/60">
+              Reserved placeholders, not yet active
+            </p>
+            <ul
+              role="list"
+              data-stagger
+              className="mt-4 grid list-disc gap-2.5 pl-5 text-[0.95rem] text-paper/85 marker:text-gold"
+            >
+              {site.regulatory.items.map(({ label, text }) => (
+                <li key={label} className="pl-1">
+                  <span className="font-medium text-paper">{label}</span>
+                  <span className="block text-paper/65">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
+            data-reveal
+            aria-labelledby="footer-disclosures"
+            className="md:col-span-7"
+          >
+            <h2 id="footer-disclosures" className="font-medium text-paper">
+              Important disclosures
+            </h2>
+            <p className="mt-1 text-sm text-paper/60">Draft, pending legal review</p>
+            <ul
+              role="list"
+              data-stagger
+              className="mt-4 grid list-disc gap-2.5 pl-5 text-[0.95rem] leading-relaxed text-paper/80 marker:text-gold"
+            >
+              {site.disclosure.map(({ title, text }) => (
+                <li key={title} className="pl-1">
+                  <span className="font-medium text-paper">{title}.</span> {text}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-paper/20 pt-6 text-sm text-paper/65 md:flex-row md:justify-between">
+          <p>{site.copyright}</p>
+          <p className="max-w-xl md:text-right">{site.regulatory.note}</p>
         </div>
       </Container>
       <FooterWordmarkMotion />

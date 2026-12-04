@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
-type Variant = "primary" | "turquoise" | "light" | "gold" | "glass" | "secondary";
+type Variant = "primary" | "accent" | "light" | "gold" | "glass" | "secondary";
 
 type CommonProps = {
   variant?: Variant;

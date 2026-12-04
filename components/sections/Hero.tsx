@@ -1,18 +1,19 @@
 import { BadgeCheck, Landmark, PiggyBank, ScrollText } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Headline } from "@/components/ui/Headline";
+import VelvetHaze from "@/components/ui/velvet-haze";
+import { calmHaze } from "@/components/ui/HazeSurface";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
 
 const quickLinks = [
   {
-    title: "Financial planning",
-    line: "One plan for every goal",
-    href: "/services#financial-planning",
+    title: "Retirement income",
+    line: "Know when you can stop",
+    href: "/services#retirement-planning",
     Icon: BadgeCheck,
   },
   {
@@ -22,9 +23,9 @@ const quickLinks = [
     Icon: ScrollText,
   },
   {
-    title: "Retirement",
-    line: "Know when you can stop",
-    href: "/services#retirement-planning",
+    title: "Social Security & Medicare",
+    line: "Timing that fits together",
+    href: "/services#social-security-medicare",
     Icon: PiggyBank,
   },
   {
@@ -46,19 +47,14 @@ export function Hero() {
       data-home-hero
       className="relative isolate overflow-hidden bg-night text-white"
     >
-      <Image
-        src="/images/architecture.webp"
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        className="slow-zoom -z-20 object-cover object-[50%_35%]"
-      />
+      <div aria-hidden="true" className="absolute inset-0 -z-20">
+        <VelvetHaze height="100%" interactive params={calmHaze} />
+      </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_20_19/0.9)_0%,rgb(4_20_19/0.66)_48%,rgb(4_20_19/0.3)_100%),linear-gradient(0deg,rgb(4_20_19/0.88)_0%,transparent_46%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(14_26_43/0.55)_0%,transparent_70%)]"
       />
-      <Container className="flex min-h-[100svh] flex-col justify-between gap-14 pb-8 pt-36 sm:pt-44">
+      <Container className="flex min-h-[100svh] flex-col justify-between gap-14 pb-8 pt-28 sm:pt-32">
         <div className="max-w-[52rem]">
           <Headline
             as="h1"

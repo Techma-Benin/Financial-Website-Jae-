@@ -81,7 +81,7 @@ function DashboardNavigation({ mobile = false }: { mobile?: boolean }) {
         <Link
           href="/client"
           prefetch={false}
-          className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-turquoise hover:bg-mist"
+          className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-accent hover:bg-mist"
         >
           {dashboard.signOut}
         </Link>
@@ -108,7 +108,7 @@ function DashboardCard({
       className="site-card min-w-0 p-5 sm:p-6"
     >
       <div className="mb-5 flex items-center gap-3">
-        <Icon className="shrink-0 text-turquoise" size={20} aria-hidden />
+        <Icon className="shrink-0 text-accent" size={20} aria-hidden />
         <h2 id={`dashboard-${id}-heading`} className="subheading">
           {title}
         </h2>
@@ -151,7 +151,7 @@ export function ClientDashboard() {
           className="mb-8 flex flex-wrap items-center justify-between gap-4 md:mb-10"
         >
           <h1 className="heading">{dashboard.headline}</h1>
-          <p className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-turquoise">
+          <p className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-accent">
             {portal.badge}
           </p>
         </div>
@@ -204,7 +204,7 @@ export function ClientDashboard() {
                       href={previewPdf(name)}
                       download={name}
                       aria-label={`${documents.button} ${name}`}
-                      className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm font-semibold text-turquoise hover:underline"
+                      className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm font-semibold text-accent hover:underline"
                     >
                       <Download size={15} aria-hidden />
                       {documents.button}

@@ -98,7 +98,7 @@ export function ContactForm({
       >
         {success && (
           <div className="grid justify-items-start gap-3 py-8">
-            <span className="grid size-12 place-items-center rounded-full bg-turquoise text-white">
+            <span className="grid size-12 place-items-center rounded-full bg-accent text-white">
               <Check size={22} aria-hidden />
             </span>
             <p className="text-2xl font-medium tracking-tight">

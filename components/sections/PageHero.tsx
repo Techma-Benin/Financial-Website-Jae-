@@ -23,7 +23,7 @@ export function PageHero({
   return (
     <HazeSurface as="section" className={className}>
       <Container
-        className={`grid items-end gap-10 pb-16 pt-40 sm:pb-24 sm:pt-48 ${image ? "lg:grid-cols-12 lg:gap-14" : ""}`}
+        className={`grid items-end gap-10 pb-14 pt-28 sm:pb-20 sm:pt-32 ${image ? "lg:grid-cols-12 lg:gap-14" : ""}`}
       >
         <div className={image ? "lg:col-span-7" : undefined}>
           <Headline as="h1" text={headline} className="display text-wrap!" />

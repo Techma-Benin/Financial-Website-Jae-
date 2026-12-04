@@ -74,7 +74,7 @@ export function ServiceList() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="grid min-w-0 flex-1 gap-1">
-                      <span className="subheading transition-colors group-hover:text-turquoise">
+                      <span className="subheading transition-colors group-hover:text-accent">
                         {service.title}
                       </span>
                       <span className="text-base font-normal text-muted">
@@ -162,7 +162,7 @@ export function ServiceList() {
                 />
               </motion.div>
             </AnimatePresence>
-            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(4_20_19/0.9)_0%,transparent_55%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(14_26_43/0.9)_0%,transparent_55%)]" />
             <div className="absolute inset-x-0 bottom-0 p-8 text-white">
               <p className="text-sm text-white/70">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}

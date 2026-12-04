@@ -1,37 +1,37 @@
 export const faq = [
   {
     id: "1",
-    title: "What does a financial planner actually do?",
-    text: "We look at your whole financial life (savings, investments, taxes, insurance and estate) and turn it into one plan with clear priorities. Then we help you carry it out and adjust it as life changes.",
+    title: "Is GH² Investments active?",
+    text: "No. GH² Investments is a planned advisory brand and is not yet active. No advisory services are currently offered.",
   },
   {
     id: "2",
-    title: "How is financial planning different from investment management?",
-    text: "Investment management is about the portfolio. Planning is about everything the portfolio is for: when you can retire, how to pay less tax, who inherits. We do both, and keep them connected.",
+    title: "What does a financial planner actually do?",
+    text: "A planner looks at your whole financial picture (savings, taxes, retirement income, health coverage and estate) and turns it into clear priorities, then helps you review them as life changes.",
   },
   {
     id: "3",
     title: "Do I need you if I already have an accountant or an attorney?",
-    text: "Often, yes. We don't replace them; we coordinate them, so tax, legal and investment decisions point in the same direction and nothing falls between the cracks.",
+    text: "They stay in your corner. The aim is to help related tax, legal and retirement decisions point in the same direction.",
   },
   {
     id: "4",
-    title: "How are you paid?",
-    text: "Fees are agreed in writing before any work starts, so you always know what you pay and why. Planning clients pay a flat annual fee. Clients who also use our investment management pay a simple, declining percentage of assets instead. We never earn commissions on the products we recommend.",
+    title: "How will fees work?",
+    text: "No fee schedule exists yet. Before any engagement, fees, conflicts of interest and services will be reviewed with you in writing.",
   },
   {
     id: "5",
-    title: "What does working together look like?",
-    text: "A free first conversation, then a plan within a few weeks, then regular reviews. And a phone call whenever something important changes.",
+    title: "What would working together look like?",
+    text: "An introductory conversation, discovery, a review of scope and disclosures, secure onboarding, then reviews on a rhythm we agree together.",
   },
   {
     id: "6",
-    title: "Who do you work with?",
-    text: "Individuals, families, professionals and business owners who want careful, personal advice, whether they are just getting organised or preparing for retirement.",
+    title: "Who is this for?",
+    text: "People approaching or in retirement who want related decisions looked at together, in plain language.",
   },
   {
     id: "7",
     title: "Is my information kept private?",
-    text: "Yes. We only use your information to advise you, we never sell it, and documents are exchanged through a secure client site.",
+    text: "This site is a pre-launch preview. Please do not send sensitive personal or financial information through the contact form.",
   },
 ];

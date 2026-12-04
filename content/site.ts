@@ -1,13 +1,13 @@
 export const site = {
-  name: "Jae O Financial",
-  tagline: "Independent financial planning",
+  name: "GH² Investments",
+  tagline: "Great Hope · Great Humanity",
   nav: [
     {
       label: "Services",
       href: "/services",
     },
     {
-      label: "GH2 EDGE",
+      label: "GH² EDGE",
       href: "/gh2-edge",
     },
     {
@@ -20,11 +20,9 @@ export const site = {
     },
   ],
   contact: {
-    email: "hello@jaeofinancial.com",
-    phone: "(617) 555-0148",
-    location: "Boston, Massachusetts",
+    email: "hello@gh2investments.com",
   },
-  footerLine: "Thoughtful planning for the decisions that shape your life.",
+  footerLine: "Great Hope · Great Humanity. Thoughtful retirement planning, seen as a whole.",
   footerGroups: [
     {
       title: "Explore",
@@ -34,7 +32,7 @@ export const site = {
           href: "/services",
         },
         {
-          label: "GH2 EDGE",
+          label: "GH² EDGE",
           href: "/gh2-edge",
         },
         {
@@ -86,7 +84,35 @@ export const site = {
     label: "Client login",
     href: "/client",
   },
-  disclosure:
-    "Jae O Financial provides financial planning and advisory services. The information on this website is for general educational purposes only and is not individual investment, tax or legal advice. Past performance does not guarantee future results. All investing involves risk, including the possible loss of principal. Jae O Financial is a registered investment adviser. Registration does not imply a certain level of skill or training. Our Form ADV Part 2A and Form CRS are available on request.",
-  copyright: "© 2026 Jae O Financial. All rights reserved.",
+  disclosure: [
+    {
+      title: "Pre-launch status",
+      text: "GH² Investments is a planned advisory brand and is not yet active. No advisory services are currently offered, and nothing on this website is an offer of services.",
+    },
+    {
+      title: "No offer or advice",
+      text: "Content here is general and educational. It is not individualized investment, tax, legal or accounting advice, and it is not a recommendation to buy or sell any security.",
+    },
+    {
+      title: "Investment risk",
+      text: "All investing involves risk, including the possible loss of principal. Market data shown is supplied by third parties, may be delayed, and is not GH² research or a recommendation.",
+    },
+    {
+      title: "GH² EDGE",
+      text: "GH² EDGE is a proposed concept. It is not an active service or a proven tool.",
+    },
+  ],
+  disclosureNote:
+    "DRAFT: all regulatory and disclosure language is placeholder copy and requires review and approval by qualified counsel and compliance professionals before use.",
+  regulatory: {
+    label: "Regulatory links · reserved placeholders",
+    title: "Filings & professional checks",
+    items: [
+      { label: "Adviser disclosure", text: "Form ADV / regulator profile" },
+      { label: "Client relationship summary", text: "Form CRS · if required" },
+      { label: "Broker-dealer / representative lookup", text: "FINRA BrokerCheck® · if applicable" },
+    ],
+    note: "Placeholder only. Official, approved assets and verified destinations will be used after regulatory and compliance review. A BrokerCheck badge is not a representation of RIA registration.",
+  },
+  copyright: "© 2026 GH² Investments. All rights reserved.",
 };

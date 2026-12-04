@@ -3,19 +3,19 @@
 @source "../components";
 
 @theme {
-  --color-ink: #0e1c1b;
-  --color-paper: #fcfcfa;
-  --color-mist: #e9f4f2;
-  --color-line: #d0e2df;
-  --color-muted: #4a5c5a;
-  --color-turquoise: #00766b;
-  --color-turquoise-deep: #00594f;
-  --color-turquoise-light: #56d8c7;
-  --color-gold: #ffae47;
-  --color-gold-light: #ffdb84;
-  --color-gold-soft: #ffebb9;
-  --color-gold-ink: #865000;
-  --color-night: #06201e;
+  --color-ink: #0e1a2b;
+  --color-paper: #fbf9f4;
+  --color-mist: #f0eadb;
+  --color-line: #ddd6c6;
+  --color-muted: #4f5b6b;
+  --color-accent: #1d3a63;
+  --color-accent-deep: #142a49;
+  --color-accent-light: #b9c2cf;
+  --color-gold: #d8b66a;
+  --color-gold-light: #e9d9b4;
+  --color-gold-soft: #f3ead2;
+  --color-gold-ink: #7a5a1a;
+  --color-night: #0e1a2b;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-card: 1.25rem;
 }
@@ -80,7 +80,7 @@ main {
   min-height: 45vh;
 }
 :focus-visible {
-  outline: 2px solid var(--color-turquoise);
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
 ::selection {
@@ -164,8 +164,8 @@ button:not(:disabled) {
   line-height: 1.2;
 }
 .site-button--primary,
-.site-button--turquoise {
-  background: var(--color-turquoise);
+.site-button--accent {
+  background: var(--color-accent);
   color: white;
 }
 .site-button--gold {
@@ -214,7 +214,7 @@ button:not(:disabled) {
 .site-card-link:hover,
 .site-card-link:focus-visible {
   transform: translateY(-4px);
-  box-shadow: 0 14px 32px #0e1c1b14;
+  box-shadow: 0 14px 32px #0e1a2b14;
 }
 .accordion-trigger .accordion-icon {
   transition: rotate 0.4s var(--ease-out);

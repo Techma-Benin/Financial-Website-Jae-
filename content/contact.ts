@@ -4,9 +4,9 @@ export const contact = {
     headline: "Say hello. *We'll take it from there.*",
   },
   reassurance: [
-    "A free first conversation, with no obligation.",
-    "A real person replies within one business day.",
-    "Your information stays private.",
+    "A first conversation with no pressure.",
+    "This site is a pre-launch preview; no services are offered yet.",
+    "Please do not send sensitive personal or financial information.",
   ],
   fields: {
     name: "Name",
@@ -23,12 +23,12 @@ export const contact = {
     "Estate",
     "Investments",
     "Business",
-    "GH2 EDGE",
+    "GH² EDGE",
     "Something else",
   ],
   button: "Send message",
   success:
-    "Thank you. Your message is on its way, and we'll reply within one business day.",
+    "Thank you. Your message is on its way.",
   error:
-    "Something went wrong. Please try again or email us at hello@jaeofinancial.com.",
+    "Something went wrong. Please try again or email us at hello@gh2investments.com.",
 };

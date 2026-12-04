@@ -30,7 +30,7 @@ export const legal = {
       {
         id: "contact",
         heading: "Contact",
-        text: "For any question about this policy, write to hello@jaeofinancial.com or call (617) 555-0148.",
+        text: "For any question about this policy, write to hello@gh2investments.com.",
       },
     ],
   },
@@ -40,22 +40,22 @@ export const legal = {
       {
         id: "advisory-services",
         heading: "Advisory services",
-        text: "Jae O Financial provides financial planning and investment advisory services to individuals, families and business owners. A full description of our services, fees and practices is set out in our Form ADV Part 2A, available on request.",
+        text: "GH² Investments is a planned advisory brand and is not yet active. No advisory services are currently offered, and nothing on this website is an offer of services. All regulatory and disclosure language is draft copy pending review by qualified counsel and compliance professionals.",
       },
       {
         id: "regulatory-registration",
         heading: "Regulatory registration",
-        text: "Jae O Financial is a registered investment adviser. Registration does not imply a certain level of skill or training. Our Form ADV Part 2A and Form CRS are available on request.",
+        text: "GH² Investments is not currently registered or active, and this website does not assert any registration. Form ADV, Form CRS and any regulator or BrokerCheck links will be added only after review by counsel and compliance.",
       },
       {
         id: "conflicts-of-interest",
         heading: "Conflicts of interest",
-        text: "We do not accept commissions, referral fees or other payments from product providers. Where a conflict could arise, we disclose it in writing before giving advice and put your interest first.",
+        text: "Potential conflicts of interest, custody arrangements and affiliations will be disclosed in writing before any engagement.",
       },
       {
         id: "fees",
         heading: "Fees",
-        text: "Fees are agreed in writing before work begins. Planning clients pay a flat annual fee, and clients who use our investment management pay a declining percentage of assets. Full terms are in your advisory agreement.",
+        text: "No fee schedule exists yet. Fees will be disclosed in writing before any engagement.",
       },
       {
         id: "important-information",
@@ -70,7 +70,7 @@ export const legal = {
       {
         id: "using-this-website",
         heading: "Using this website",
-        text: "By using this website you agree to these terms. The website is provided for general information about Jae O Financial and its services, and you agree to use it lawfully and respectfully.",
+        text: "By using this website you agree to these terms. The website is provided for general information about GH² Investments and its services, and you agree to use it lawfully and respectfully.",
       },
       {
         id: "no-individual-advice",
@@ -80,12 +80,12 @@ export const legal = {
       {
         id: "intellectual-property",
         heading: "Intellectual property",
-        text: "The text, graphics and design of this website belong to Jae O Financial. You may read and share links to our articles, but you may not copy or republish them without our written permission.",
+        text: "The text, graphics and design of this website belong to GH² Investments. You may read and share links to our articles, but you may not copy or republish them without our written permission.",
       },
       {
         id: "limitation-of-liability",
         heading: "Limitation of liability",
-        text: "We work to keep this website accurate and available, but we provide it as is. To the fullest extent permitted by law, Jae O Financial is not liable for losses arising from your use of the website or from reliance on its content.",
+        text: "We work to keep this website accurate and available, but we provide it as is. To the fullest extent permitted by law, GH² Investments is not liable for losses arising from your use of the website or from reliance on its content.",
       },
       {
         id: "changes",
@@ -97,4 +97,4 @@ export const legal = {
 } satisfies Record<string, LegalDocument>;
 
 export const legalPlaceholder =
-  "Questions about this document are welcome: write to hello@jaeofinancial.com and a person will reply.";
+  "Questions about this document are welcome: write to hello@gh2investments.com and a person will reply.";

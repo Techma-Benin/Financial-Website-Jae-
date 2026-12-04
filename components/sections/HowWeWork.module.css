@@ -22,7 +22,7 @@
   position: absolute;
   inset-block: 0 -1.75rem;
   left: calc(var(--marker-size) / 2);
-  border-inline-start: 1px dashed var(--color-turquoise);
+  border-inline-start: 1px dashed var(--color-accent);
   content: "";
 }
 
@@ -71,7 +71,7 @@
 
   .dashes {
     fill: none;
-    stroke: var(--color-turquoise);
+    stroke: var(--color-accent);
     stroke-width: 1px;
     stroke-dasharray: 4px 6px;
   }

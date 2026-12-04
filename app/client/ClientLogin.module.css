@@ -25,7 +25,7 @@
   background: linear-gradient(
     to bottom,
     transparent 8%,
-    rgb(6 32 30 / 35%) 45%
+    rgb(14 26 43 / 35%) 45%
   );
   content: "";
 }
@@ -56,8 +56,8 @@
   margin-inline: 0.5rem;
   padding: clamp(1.25rem, 4vw, 2.75rem);
   border-radius: 1.5rem;
-  background: rgb(6 32 30 / 58%);
-  box-shadow: 0 16px 40px rgb(6 32 30 / 18%);
+  background: rgb(14 26 43 / 58%);
+  box-shadow: 0 16px 40px rgb(14 26 43 / 18%);
   color: white;
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
@@ -65,7 +65,7 @@
 }
 
 .panel:focus-within {
-  background: rgb(6 32 30 / 72%);
+  background: rgb(14 26 43 / 72%);
 }
 
 .title {
@@ -105,7 +105,7 @@
     background: linear-gradient(
       to right,
       transparent 45%,
-      rgb(6 32 30 / 40%) 78%
+      rgb(14 26 43 / 40%) 78%
     );
   }
 

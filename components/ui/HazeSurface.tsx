@@ -2,19 +2,19 @@ import type { ReactNode } from "react";
 import VelvetHaze, { type HazeParams } from "@/components/ui/velvet-haze";
 
 // Calmer than the stock palette so white text stays readable on top.
-const calm: Partial<HazeParams> = {
+export const calmHaze: Partial<HazeParams> = {
   exposure: 0.58,
   bloom: 0.9,
   ember: 0.72,
   vignette: 0.6,
   grain: 0.075,
-  // Turquoise light and gold glow for shared hero and callout backgrounds.
-  inkColor: "#0a1211",
-  shadowColor: "#030807",
-  emberColor: "#ffae47",
-  violetColor: "#22a997",
-  lavenderColor: "#8fd6cc",
-  silverColor: "#a9ddd3",
+  // Navy light and gold glow for shared hero and callout backgrounds.
+  inkColor: "#070f1a",
+  shadowColor: "#02060c",
+  emberColor: "#d8b66a",
+  violetColor: "#2f5a92",
+  lavenderColor: "#9db8d8",
+  silverColor: "#c9d3e2",
 };
 
 type HazeSurfaceProps = {
@@ -37,12 +37,12 @@ export function HazeSurface({
   as: Tag = "div",
 }: HazeSurfaceProps) {
   return (
-    <Tag className={`relative isolate overflow-hidden bg-[#0a1211] text-white ${className}`}>
+    <Tag className={`relative isolate overflow-hidden bg-[#070f1a] text-white ${className}`}>
       <div className="absolute inset-0 -z-10">
         <VelvetHaze
           height="100%"
           interactive={interactive}
-          params={{ ...calm, ...params }}
+          params={{ ...calmHaze, ...params }}
         />
       </div>
       <div

@@ -1,4 +1,4 @@
-import { Check, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Mail } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { HazeSurface } from "@/components/ui/HazeSurface";
@@ -15,7 +15,7 @@ export const metadata = pageMetadata({ ...hero, path: "/say-hello" });
 export default function SayHelloPage() {
   return (
     <HazeSurface as="section" className="min-h-screen">
-      <Container className="grid gap-9 pb-20 pt-40 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
+      <Container className="grid gap-9 pb-20 pt-28 sm:pt-32 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
         <div className="min-w-0 md:col-span-5">
           <Headline
             as="h1"
@@ -42,8 +42,6 @@ export default function SayHelloPage() {
             {(
               [
                 [Mail, site.contact.email],
-                [Phone, site.contact.phone],
-                [MapPin, site.contact.location],
               ] as const
             ).map(([Icon, value]) => (
               <span className="flex min-w-0 items-center gap-2" key={value}>

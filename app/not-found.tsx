@@ -27,7 +27,7 @@ export default function NotFound() {
           aria-hidden="true"
           className="grid min-h-48 place-items-center rounded-card border border-line bg-mist px-5 py-10 md:col-span-4 md:min-h-72"
         >
-          <span className="font-heading text-[clamp(5rem,13vw,12rem)] leading-none tracking-tight text-turquoise">
+          <span className="font-heading text-[clamp(5rem,13vw,12rem)] leading-none tracking-tight text-accent">
             404
           </span>
         </div>

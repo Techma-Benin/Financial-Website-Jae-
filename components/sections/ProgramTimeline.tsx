@@ -37,7 +37,7 @@ export function ProgramTimeline() {
               key={title}
               className="group grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-line py-9 first:border-t-0 first:pt-0 sm:grid-cols-[5rem_1fr]"
             >
-              <span className="font-heading text-5xl leading-none tracking-tight text-ink group-[.is-current]:text-orange-700 motion-safe:transition-colors motion-safe:duration-700 motion-safe:ease-out sm:text-6xl">
+              <span className="font-heading text-5xl leading-none tracking-tight text-ink group-[.is-current]:text-accent motion-safe:transition-colors motion-safe:duration-700 motion-safe:ease-out sm:text-6xl">
                 {index + 1}
               </span>
               <div>

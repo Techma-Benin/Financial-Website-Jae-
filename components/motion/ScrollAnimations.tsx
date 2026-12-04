@@ -35,7 +35,7 @@ export function ScrollAnimations() {
           });
 
           document
-            .querySelectorAll<HTMLElement>("main .eyebrow, main .body-large, main [data-reveal]")
+            .querySelectorAll<HTMLElement>("main .eyebrow, main .body-large, :is(main, footer) [data-reveal]")
             .forEach((el) => {
               gsap.from(el, {
                 y: 24,
@@ -46,7 +46,7 @@ export function ScrollAnimations() {
               });
             });
 
-          document.querySelectorAll<HTMLElement>("main [data-stagger]").forEach((group) => {
+          document.querySelectorAll<HTMLElement>(":is(main, footer) [data-stagger]").forEach((group) => {
             gsap.from(group.children, {
               y: 40,
               opacity: 0,

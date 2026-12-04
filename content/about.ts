@@ -1,42 +1,41 @@
 export const about = {
   hero: {
     eyebrow: "Who we are",
-    headline: "A small firm, *on purpose*.",
+    headline: "Before the numbers, *there's your story*.",
     intro:
-      "We'd rather know a few families well than thousands of clients a little. That is how we give advice that is both friendly and rigorous.",
+      "A meaningful financial plan starts by understanding what you're trying to make possible, not by fitting you into a preset portfolio.",
   },
   story: {
-    heading: "Meet Jae O",
-    text: "Jae O started Jae O Financial with a simple idea: the people we advise deserve the same depth of analysis as large institutions, delivered with patience and in plain language. Clients come to Jae for clarity, and stay for the attention to detail behind every recommendation. Before founding the firm, Jae spent eighteen years in wealth management and corporate finance, and holds the CFP® and CFA® designations. Today Jae leads every client relationship personally, from the first conversation to the yearly review.",
+    heading: "Meet Jae W. Oh",
+    text: "Jae W. Oh is the Founder & Managing Principal of GH2 Benefits and holds the CFP®, CLU® and ChFC® designations. Jae earned a B.A. from the University of Michigan, Ann Arbor and an M.B.A. from the University of Chicago Booth School of Business, is a Fellow of the LIMRA Retirement Income Institute, and is the author of Maximize Your Medicare. Biographical details reflect public profiles; this profile does not assert GH² Investments registration or availability.",
     image: "near-window",
   },
   values: {
-    headline: "Plain words. Real numbers. *Your interest first.*",
+    headline: "Listen. Connect. *Explain.*",
     items: [
       {
-        title: "Plain words",
-        text: "If we can't explain it simply, we don't recommend it.",
+        title: "Listen",
+        text: "Make room for context.",
       },
       {
-        title: "Evidence over hype",
-        text: "Decisions are backed by analysis, not headlines or trends.",
+        title: "Connect",
+        text: "See the whole picture.",
       },
       {
-        title: "Your interest first",
-        text: "We don't sell products, so our only incentive is your outcome.",
+        title: "Explain",
+        text: "Keep it understandable.",
       },
     ],
   },
   team: {
-    heading: "One lead, every specialist.",
-    text: "You work with Jae. Jae works with the specialists your situation needs and keeps everyone aligned on one plan.",
+    heading: "One lead, the right specialists.",
+    text: "Planning is a conversation, not a formula. Related decisions are considered together, alongside your own accountant and attorney.",
     client: "Client",
     lead: "Jae",
     specialists: [
       "Accountant",
       "Attorney",
-      "Insurance specialist",
-      "Investment research",
+      "Other professionals",
     ],
   },
 };

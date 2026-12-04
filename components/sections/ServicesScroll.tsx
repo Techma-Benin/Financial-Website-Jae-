@@ -121,7 +121,7 @@ export function ServicesScroll() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(4_20_19/0.88)_0%,rgb(4_20_19/0.35)_50%,transparent_75%)]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(14_26_43/0.88)_0%,rgb(14_26_43/0.35)_50%,transparent_75%)]"
               />
               <span className="absolute left-7 top-7 text-sm text-white/80">
                 {String(index + 1).padStart(2, "0")}
@@ -139,7 +139,7 @@ export function ServicesScroll() {
           <Link
             prefetch={false}
             href="/services"
-            className="group flex h-[min(60vh,28rem)] min-h-[22rem] w-[min(18rem,80vw)] flex-col justify-end rounded-[1.75rem] bg-ink p-7 text-white transition-colors duration-300 hover:bg-turquoise focus-visible:-outline-offset-4"
+            className="group flex h-[min(60vh,28rem)] min-h-[22rem] w-[min(18rem,80vw)] flex-col justify-end rounded-[1.75rem] bg-ink p-7 text-white transition-colors duration-300 hover:bg-accent focus-visible:-outline-offset-4"
           >
             <span className="font-heading text-[1.75rem] leading-tight">
               See every service

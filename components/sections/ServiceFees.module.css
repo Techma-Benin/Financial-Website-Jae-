@@ -15,7 +15,7 @@
   gap: 1px;
   margin-top: clamp(2rem, 5vw, 4rem);
   overflow: hidden;
-  border-radius: 0.875rem;
+  border-radius: 0.5rem;
   background: rgb(255 255 255 / 10%);
 }
 

@@ -179,14 +179,14 @@ function TeamMock() {
   );
 }
 
-const mocks: { label: string; Icon: LucideIcon; mock: ReactNode }[] = [
+export const mocks: { label: string; Icon: LucideIcon; mock: ReactNode }[] = [
   { label: "The plan", Icon: BadgeCheck, mock: <PlanMock /> },
   { label: "Taxes", Icon: ScrollText, mock: <TaxMock /> },
   { label: "Family & estate", Icon: FileCheck2, mock: <FamilyMock /> },
   { label: "Coordination", Icon: Network, mock: <TeamMock /> },
 ];
 
-const images = ["planning", "city", "consultation", "work-table"];
+export const images = ["planning", "city", "consultation", "work-table"];
 
 export function ExpertiseCards() {
   return (
@@ -211,7 +211,7 @@ export function ExpertiseCards() {
         <ul role="list" className="grid grid-cols-1 gap-8 lg:col-span-7 lg:gap-12">
           {cards.map((card, index) => (
             <li key={card.number}>
-              <InView className="relative isolate flex min-h-80 w-full flex-col justify-between gap-6 overflow-hidden rounded-[2rem] bg-night p-5 text-white sm:min-h-96 sm:p-8">
+              <InView className="relative isolate flex min-h-80 w-full flex-col justify-between gap-6 overflow-hidden rounded-xl bg-night p-5 text-white sm:min-h-96 sm:p-8">
                 <Parallax className="absolute inset-0 -z-20" amount={7}>
                   <Image
                     src={`/images/${images[index]}.webp`}

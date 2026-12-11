@@ -1,6 +1,12 @@
 export const home = {
   hero: {
     eyebrow: "GH² Investments",
+    // Homepage hero, in Jae's words (Replit chat, 2–4 Dec 2026): a fixed title, two rotating lines, no paragraph.
+    title: "GH² Investments",
+    lines: [
+      "Great Hope: To pursue your dreams",
+      "Great Humanity: To be treated with dignity and respect",
+    ],
     headline: "Great Hope. *Great Humanity.*",
     intro:
       "To pursue your lifetime dreams, and to be treated with dignity and respect. Retirement planning that looks at your whole financial picture.",
@@ -12,8 +18,13 @@ export const home = {
   expertise: {
     eyebrow: "Our expertise",
     headline: "Simple on the front. *Serious* behind it.",
+    // Intro and slider layout follow Jae's clone (Dec 2026): a big word per panel, "01 · What you see".
     intro:
-      "You see a clear picture and a person who listens. Behind it is careful, technical work. Here is what you see, and what happens behind the scenes.",
+      "You see a clear plan and a friendly face. Behind every page is careful, technical work. Here is what you see, and what we do behind the scenes.",
+    panelLabel: "What you see",
+    behindLabel: "Behind it",
+    // The four words from Jae's clone (checked on his preview, 11 Dec 2026).
+    words: ["Clarity", "Foresight", "Legacy", "Together"],
     cards: [
       {
         number: "1",
@@ -26,7 +37,7 @@ export const home = {
       },
       {
         number: "2",
-        frontTitle: "Fewer retirement tax surprises",
+        frontTitle: "Fewer tax surprises",
         frontLine: "We look ahead, not just at filing season.",
         backTitle: "Behind it",
         backText:
@@ -52,10 +63,14 @@ export const home = {
   },
   services: {
     eyebrow: "What we do",
-    headline: "The decisions that shape retirement, *seen together*.",
+    // Wording from docs/04-content.md, as used in Jae's clone.
+    headline: "Everything your money touches, *in one place*.",
     intro:
-      "Start with one question or bring the whole picture. Each area connects back to the same plan.",
+      "Start with one question or bring us the whole picture. Every service connects back to the same plan.",
     link: "See all services",
+    endTitle: "See every service",
+    endLink: "All services",
+    hint: "Hover or tap a card to open it",
   },
   process: {
     eyebrow: "How we work",

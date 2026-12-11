@@ -15,7 +15,7 @@ export function SayHelloBand() {
       className="bg-paper py-6 sm:py-10"
     >
       <Container>
-        <HazeSurface className="rounded-[2rem] px-6 py-24 text-center sm:py-32">
+        <HazeSurface className="rounded-xl px-6 py-24 text-center sm:py-32">
           <Headline
             as="h2"
             id="say-hello-heading"

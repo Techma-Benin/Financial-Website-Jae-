@@ -1,12 +1,10 @@
 import { HomeEdgeBlur } from "@/components/motion/HomeEdgeBlur";
-import { ExpertiseCards } from "@/components/sections/ExpertiseCards";
+import { ExpertiseSlider } from "@/components/sections/ExpertiseSlider";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
-import { HowWeWork } from "@/components/sections/HowWeWork";
 import { InsightsRow } from "@/components/sections/InsightsRow";
-import { MeetJae } from "@/components/sections/MeetJae";
 import { SayHelloBand } from "@/components/sections/SayHelloBand";
-import { ServicesScroll } from "@/components/sections/ServicesScroll";
+import { ServicesAccordion } from "@/components/sections/ServicesAccordion";
 import { home } from "@/content/home";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -14,10 +12,8 @@ export const metadata = pageMetadata({ ...home.hero, path: "/" });
 
 const sections = [
   ["hero", Hero],
-  ["expertise", ExpertiseCards],
-  ["services", ServicesScroll],
-  ["how-we-work", HowWeWork],
-  ["meet-jae", MeetJae],
+  ["expertise", ExpertiseSlider],
+  ["services", ServicesAccordion],
   ["insights", InsightsRow],
   ["faq", Faq],
   ["say-hello-band", SayHelloBand],
@@ -26,7 +22,9 @@ const sections = [
 export default function HomePage() {
   return (
     <>
-      {sections.map(([key, Section]) => <Section key={key} />)}
+      {sections.map(([key, Section]) => (
+        <Section key={key} />
+      ))}
       <HomeEdgeBlur />
     </>
   );

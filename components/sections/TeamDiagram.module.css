@@ -4,7 +4,7 @@
   min-height: 17rem;
   aspect-ratio: 1.65;
   border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 2rem;
+  border-radius: 0.75rem;
   background:
     radial-gradient(60% 60% at 50% 52%, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 70%),
     var(--color-night);
@@ -45,7 +45,7 @@
   padding: 0.45rem clamp(0.45rem, 1.4vw, 1rem);
   transform: translate(-50%, -50%);
   border: 1px solid rgb(255 255 255 / 0.2);
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   background-color: rgb(255 255 255 / 0.08);
   backdrop-filter: blur(6px);
   text-align: center;

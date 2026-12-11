@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 1.5rem;
+  border-radius: 0.625rem;
   background: var(--color-night);
   color: white;
 }

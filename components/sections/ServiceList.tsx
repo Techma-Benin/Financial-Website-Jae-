@@ -97,7 +97,7 @@ export function ServiceList() {
                       exit={animate ? { height: 0, opacity: 0 } : undefined}
                       transition={{ duration: animate ? 0.4 : 0, ease: easeOut }}
                     >
-                      <div className="relative mb-6 aspect-[16/9] overflow-hidden rounded-2xl lg:hidden">
+                      <div className="relative mb-6 aspect-[16/9] overflow-hidden rounded-lg lg:hidden">
                         <Image
                           src={`/images/${service.image}.webp`}
                           alt=""
@@ -143,7 +143,7 @@ export function ServiceList() {
           aria-hidden="true"
           className="sticky top-28 hidden lg:col-span-5 lg:block"
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-night">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-night">
             <AnimatePresence mode="popLayout">
               <motion.div
                 key={active.slug}
@@ -162,7 +162,7 @@ export function ServiceList() {
                 />
               </motion.div>
             </AnimatePresence>
-            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(14_26_43/0.9)_0%,transparent_55%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(16_29_47/0.9)_0%,transparent_55%)]" />
             <div className="absolute inset-x-0 bottom-0 p-8 text-white">
               <p className="text-sm text-white/70">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}

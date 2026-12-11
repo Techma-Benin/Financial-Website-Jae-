@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll>
           <ScrollAnimations />
           <Header />
-          <div data-page-shell className="relative z-10 rounded-b-[2rem] bg-paper">
+          <div data-page-shell className="relative z-10 rounded-b-xl bg-paper">
             <GrainHover />
             <PageTransition>{children}</PageTransition>
           </div>

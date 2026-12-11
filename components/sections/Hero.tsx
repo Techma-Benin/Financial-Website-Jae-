@@ -1,103 +1,125 @@
-import { BadgeCheck, Landmark, PiggyBank, ScrollText } from "lucide-react";
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import { Container } from "@/components/layout/Container";
+"use client";
+
+/**
+ * Homepage hero, from the former landing-lab version B · Éditorial, which Jae chose on the
+ * 11 Dec 2026 call: a full-height photo in a framed panel, the title set low on
+ * the left, the call to action on the right. On load the frame opens, the photo
+ * settles and the title rises line by line; on scroll the photo drifts and the
+ * frame closes in a little. Reduced motion shows everything still.
+ */
+
+import Image from "next/image";
+import { useRef } from "react";
 import { ButtonLink } from "@/components/ui/Button";
-import { Headline } from "@/components/ui/Headline";
-import VelvetHaze from "@/components/ui/velvet-haze";
-import { calmHaze } from "@/components/ui/HazeSurface";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
+import { gsap, gsapEaseOut, SplitText, useGSAP } from "@/lib/gsap";
 
-const quickLinks = [
-  {
-    title: "Retirement income",
-    line: "Know when you can stop",
-    href: "/services#retirement-planning",
-    Icon: BadgeCheck,
-  },
-  {
-    title: "Tax planning",
-    line: "Fewer surprises each year",
-    href: "/services#tax-planning",
-    Icon: ScrollText,
-  },
-  {
-    title: "Social Security & Medicare",
-    line: "Timing that fits together",
-    href: "/services#social-security-medicare",
-    Icon: PiggyBank,
-  },
-  {
-    title: "Estate & legacy",
-    line: "Protect what you build",
-    href: "/services#estate-planning",
-    Icon: Landmark,
-  },
-];
-
-const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
+const plain = (s: string) => s.replace(/\*/g, "");
 
 export function Hero() {
   const { hero } = home;
+  const lines = plain(hero.headline).split(/(?<=\.)\s+/);
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".hero-frame",
+          { clipPath: "inset(6% 6% 6% 6% round 20px)" },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 12px)",
+            duration: 1.6,
+            ease: gsapEaseOut,
+          },
+        );
+        gsap.fromTo(
+          ".hero-photo",
+          { scale: 1.18 },
+          { scale: 1, duration: 2.2, ease: gsapEaseOut },
+        );
+        const split = SplitText.create(".hero-heading", {
+          type: "lines",
+          mask: "lines",
+        });
+        gsap.from(split.lines, {
+          yPercent: 110,
+          duration: 1.2,
+          ease: gsapEaseOut,
+          stagger: 0.1,
+          delay: 0.5,
+        });
+        gsap.from(".hero-side > *", {
+          y: 24,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.1,
+          ease: gsapEaseOut,
+          delay: 0.8,
+        });
+        const scroll = {
+          trigger: root.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        };
+        gsap.to(".hero-photo", {
+          yPercent: 12,
+          ease: "none",
+          scrollTrigger: scroll,
+        });
+        gsap.to(".hero-frame", {
+          scale: 0.94,
+          ease: "none",
+          scrollTrigger: scroll,
+        });
+        return () => split.revert();
+      });
+    },
+    { scope: root },
+  );
 
   return (
     <section
+      ref={root}
       aria-labelledby="home-heading"
       data-home-hero
-      className="relative isolate overflow-hidden bg-night text-white"
+      className="bg-paper px-3 pt-3 sm:px-4 sm:pt-4"
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <VelvetHaze height="100%" interactive params={calmHaze} />
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(14_26_43/0.55)_0%,transparent_70%)]"
-      />
-      <Container className="flex min-h-[100svh] flex-col justify-between gap-14 pb-8 pt-28 sm:pt-32">
-        <div className="max-w-[52rem]">
-          <Headline
-            as="h1"
-            text={hero.headline}
+      <div className="hero-frame relative h-[calc(100svh-1.5rem)] min-h-[40rem] overflow-hidden rounded-xl">
+        <Image
+          src="/hero-lab/couple-balcony.webp"
+          alt="An older couple standing close on a balcony in early morning light."
+          fill
+          priority
+          sizes="100vw"
+          className="hero-photo object-cover object-[62%_40%]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(10_18_30/0.72)_0%,rgb(10_18_30/0.15)_50%,rgb(10_18_30/0.25)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 grid items-end gap-8 p-6 text-white sm:p-10 md:grid-cols-[1.7fr_1fr] md:p-14">
+          <h1
             id="home-heading"
-            className="display rise"
-          />
-          <p
-            className="rise mt-7 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl"
-            style={delay(0.12)}
+            className="hero-heading font-heading text-[clamp(2.8rem,6.2vw,6.6rem)] leading-[0.96] tracking-[-0.035em]"
           >
-            {hero.intro}
-          </p>
-          <div className="rise mt-9 flex flex-wrap gap-3" style={delay(0.24)}>
+            {lines.map((line, i) => (
+              <span key={line}>
+                {line}
+                {i < lines.length - 1 && <br />}
+              </span>
+            ))}
+          </h1>
+          <div className="hero-side md:pb-3">
             <ButtonLink href={site.hello.href} variant="gold">
               {hero.primary}
             </ButtonLink>
-            <ButtonLink href="#services" variant="glass">
-              {hero.secondary}
-            </ButtonLink>
+            <p className="mt-6 max-w-md text-[16px] leading-relaxed text-white/85">
+              {hero.intro}
+            </p>
           </div>
         </div>
-
-        <ul role="list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {quickLinks.map(({ title, line, href, Icon }, index) => (
-            <li key={title} className="rise" style={delay(0.4 + index * 0.08)}>
-              <Link
-                prefetch={false}
-                href={href}
-                className="group flex h-full min-h-28 flex-col justify-between rounded-2xl bg-white/15 p-4 backdrop-blur-md transition-colors duration-300 hover:bg-paper/78 hover:text-ink focus-visible:bg-paper/78 focus-visible:text-ink"
-              >
-                <Icon size={22} strokeWidth={1.6} aria-hidden />
-                <span>
-                  <span className="block font-medium">{title}</span>
-                  <span className="block text-sm text-white/80 transition-colors group-hover:text-ink/80 group-focus-visible:text-ink/80">
-                    {line}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Container>
+      </div>
     </section>
   );
 }

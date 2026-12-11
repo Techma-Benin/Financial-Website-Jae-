@@ -29,11 +29,3 @@ Photos and video from Pexels (free licence), saved in `public/hero-lab/`:
 - `couple-walk.mp4` and `couple-walk-poster.webp` — [Pexels video 8970851](https://www.pexels.com/video/an-elderly-couple-walking-at-the-park-8970851/), first 8 seconds, re-encoded
 
 3D models, HDRIs and textures from [Poly Haven](https://polyhaven.com/license) (CC0), fetched by `scripts/fetch-hero-assets.mjs` into `public/models`, `public/hdri` and `public/textures`.
-
-Landing lab (`/landing-lab`, comparison page only)
-
-- 3D icons in `public/landing-lab/icons/` — [3dicons.co](https://3dicons.co/) by Vijay Verma, CC0. Downloaded at 400 px; the white background of each render was removed (made transparent) for the lab.
-- Light oak desk in version E — [Poly Haven "white_oak_veneer"](https://polyhaven.com/a/white_oak_veneer), CC0, fetched by `scripts/fetch-hero-assets.mjs` into `public/textures/white-oak`.
-- Paper grain in version E — Poly Haven "office_notepads" (CC0), already listed above.
-- Font "Anton" in version D — Google Fonts, SIL Open Font License, loaded with `next/font`.
-- Photos and the walking video reuse the hero-lab files credited above.

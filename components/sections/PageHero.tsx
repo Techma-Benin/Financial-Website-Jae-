@@ -35,7 +35,7 @@ export function PageHero({
           {children}
         </div>
         {image && (
-          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-white/15 shadow-2xl lg:col-span-5 lg:block">
+          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-xl border border-white/15 shadow-2xl lg:col-span-5 lg:block">
             <Image
               src={`/images/${image}.webp`}
               alt=""

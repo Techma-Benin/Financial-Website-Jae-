@@ -11,7 +11,7 @@ export const calmHaze: Partial<HazeParams> = {
   // Navy light and gold glow for shared hero and callout backgrounds.
   inkColor: "#070f1a",
   shadowColor: "#02060c",
-  emberColor: "#d8b66a",
+  emberColor: "#f7c59f",
   violetColor: "#2f5a92",
   lavenderColor: "#9db8d8",
   silverColor: "#c9d3e2",

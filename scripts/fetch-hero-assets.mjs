@@ -27,7 +27,6 @@ const HDRIS = [
 const MAPS = { Diffuse: "Diffuse.jpg", nor_gl: "nor_gl.jpg", Rough: "Rough.jpg" };
 const WOODS = [
   ["natural_walnut_veneer", "2k", MAPS, "public/textures/oak"],
-  ["white_oak_veneer", "2k", MAPS, "public/textures/white-oak"],
 ];
 
 async function get(url) {

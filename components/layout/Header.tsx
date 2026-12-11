@@ -71,7 +71,7 @@ export function Header() {
       ref={ref}
       className="site-header fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5"
     >
-      <div data-site-navbar className="mx-auto flex min-h-14 max-w-[86rem] items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white/80 py-1.5 pl-5 pr-2 text-ink shadow-[0_8px_30px_rgb(14_26_43/0.08)] backdrop-blur-xl">
+      <div data-site-navbar className="mx-auto flex min-h-14 max-w-[86rem] items-center justify-between gap-3 rounded-lg border border-black/5 bg-white/80 py-1.5 pl-5 pr-2 text-ink shadow-[0_8px_30px_rgb(16_29_47/0.08)] backdrop-blur-xl">
         <Link
           prefetch={false}
           href="/"

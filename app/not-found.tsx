@@ -6,7 +6,10 @@ import { site } from "@/content/site";
 
 export default function NotFound() {
   return (
-    <section className="page-hero" aria-labelledby="not-found-title">
+    <section
+      className="pb-14 pt-28 sm:pb-20 sm:pt-32"
+      aria-labelledby="not-found-title"
+    >
       <Container className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-8">
           <Headline

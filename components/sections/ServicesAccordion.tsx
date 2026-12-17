@@ -110,7 +110,7 @@ export function ServicesAccordion() {
                     {service.short}
                   </p>
                   <p className="mt-2 max-w-[44ch] text-sm text-white/70">
-                    You get {service.youGet}
+                    {service.cardNote ?? `You get ${service.youGet}`}
                   </p>
                   <Link
                     prefetch={false}
@@ -118,7 +118,7 @@ export function ServicesAccordion() {
                     tabIndex={isOpen ? 0 : -1}
                     className="mt-7 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-medium text-ink transition-[background-color,gap] duration-300 hover:gap-3 hover:bg-gold-light focus-visible:bg-gold-light"
                   >
-                    Explore {service.title.toLowerCase()}{" "}
+                    {service.ctaLabel ?? `Explore ${service.title.toLowerCase()}`}{" "}
                     <ArrowUpRight size={16} aria-hidden />
                   </Link>
                 </div>

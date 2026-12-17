@@ -1,0 +1,204 @@
+/* Footer styles from Jae's Replit project (15 Dec 2026), ported to a CSS module. */
+.wrap {
+  --gh2-cf-night: #0e1c30;
+  --gh2-cf-night-deep: #0a1525;
+  --gh2-cf-paper: #f8f6e4;
+  --gh2-cf-white: #ffffff;
+  --gh2-cf-accent: #ff8600;
+  --gh2-cf-accent-light: #ffb04c;
+  --gh2-cf-heading: var(--font-heading);
+  position: relative;
+  margin-top: -1.5rem;
+  padding-top: 1.5rem;
+  background-color: var(--gh2-cf-night-deep);
+}
+
+.container {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.positioning {
+  background-color: var(--gh2-cf-night-deep);
+  border-top: 1px solid rgba(248, 246, 228, 0.14);
+  border-bottom: 1px solid rgba(248, 246, 228, 0.14);
+  padding-block: 1rem;
+}
+
+.positioning p {
+  margin: 0;
+  text-align: center;
+  font-family: var(--gh2-cf-heading);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--gh2-cf-white);
+}
+
+.footer {
+  background-color: var(--gh2-cf-night);
+  color: var(--gh2-cf-paper);
+  padding-bottom: 3rem;
+  line-height: 1.6;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--gh2-cf-accent-light);
+  outline-offset: 2px;
+}
+
+/* Regulatory strip below the columns */
+.topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(248, 246, 228, 0.16);
+  font-size: 0.82rem;
+}
+
+@media (min-width: 900px) {
+  .topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.topbarLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+}
+
+.topbarLinks a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: rgba(248, 246, 228, 0.88);
+  transition: color 0.18s ease;
+}
+
+.topbarLinks a:hover {
+  color: var(--gh2-cf-accent-light);
+}
+
+.topbarLinks span {
+  color: rgba(248, 246, 228, 0.3);
+}
+
+.topbarMeta {
+  color: rgba(248, 246, 228, 0.68);
+  font-weight: 500;
+}
+
+.topbarMeta a {
+  color: var(--gh2-cf-accent-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Two-part body: Explore column on left + compact summary on right */
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 2.25rem;
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.colTitle {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(248, 246, 228, 0.58);
+}
+
+.cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cols li a {
+  font-size: 0.84rem;
+  color: rgba(248, 246, 228, 0.76);
+  transition: color 0.18s ease;
+}
+
+.cols li a:hover {
+  color: var(--gh2-cf-accent-light);
+}
+
+/* Right-hand concise disclosures */
+.summary {
+  display: grid;
+  gap: 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(248, 246, 228, 0.76);
+}
+
+.summary p {
+  margin: 0;
+}
+
+.lead {
+  font-weight: 600;
+  color: var(--gh2-cf-white);
+}
+
+.summary strong {
+  color: var(--gh2-cf-white);
+  font-weight: 600;
+}
+
+.ctaRow {
+  padding-top: 0.35rem;
+}
+
+.fullLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--gh2-cf-accent-light);
+  border-bottom: 1px solid rgba(255, 176, 76, 0.45);
+  padding-bottom: 2px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.fullLink:hover {
+  color: var(--gh2-cf-white);
+  border-color: var(--gh2-cf-white);
+}
+
+.copyright {
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(248, 246, 228, 0.12);
+  font-size: 0.78rem;
+  color: rgba(248, 246, 228, 0.58);
+}

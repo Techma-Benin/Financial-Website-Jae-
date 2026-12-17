@@ -1,9 +1,9 @@
 export const gh2Edge = {
   hero: {
-    eyebrow: "GH² EDGE",
+    eyebrow: "GH2 EDGE",
     headline: "See how one choice can affect the rest.",
     intro:
-      "Retirement choices can affect one another. When you claim Social Security, take money from savings, or choose health coverage, it may also affect taxes and Medicare costs. GH² EDGE is a proposed concept for looking at them together.",
+      "Retirement choices can affect one another. When you claim Social Security, take money from savings, or choose health coverage, it may also affect taxes and Medicare costs. GH2 EDGE is a proposed concept for looking at them together.",
   },
   stats: [
     { value: "7", label: "linked decisions" },
@@ -80,8 +80,8 @@ export const gh2Edge = {
     },
     {
       id: "2",
-      title: "Is GH² EDGE available today?",
-      text: "No. GH² EDGE is a proposed concept. It is not an active service or a proven tool, and GH² Investments is not yet active.",
+      title: "Is GH2 EDGE available today?",
+      text: "No. GH2 EDGE is a proposed concept. It is not an active service or a proven tool, and GH2 Investments is not yet active.",
     },
     {
       id: "3",

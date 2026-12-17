@@ -6,6 +6,8 @@ import { HazeSurface } from "@/components/ui/HazeSurface";
 
 export type PageHeroProps = {
   headline: string;
+  /** Small label above the headline. */
+  eyebrow?: string;
   intro?: string;
   /** Name of a photo in /public/images shown as a card beside the text. */
   image?: string;
@@ -15,6 +17,7 @@ export type PageHeroProps = {
 
 export function PageHero({
   headline,
+  eyebrow,
   intro,
   image,
   children,
@@ -26,6 +29,7 @@ export function PageHero({
         className={`grid items-end gap-10 pb-14 pt-28 sm:pb-20 sm:pt-32 ${image ? "lg:grid-cols-12 lg:gap-14" : ""}`}
       >
         <div className={image ? "lg:col-span-7" : undefined}>
+          {eyebrow && <p className="eyebrow mb-4 text-gold-light">{eyebrow}</p>}
           <Headline as="h1" text={headline} className="display text-wrap!" />
           {intro && (
             <p className="mt-7 text-lg leading-relaxed text-white/75 sm:text-xl">

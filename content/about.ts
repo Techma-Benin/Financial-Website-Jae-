@@ -7,7 +7,7 @@ export const about = {
   },
   story: {
     heading: "Meet Jae W. Oh",
-    text: "Jae W. Oh is the Founder & Managing Principal of GH2 Benefits and holds the CFP®, CLU® and ChFC® designations. Jae earned a B.A. from the University of Michigan, Ann Arbor and an M.B.A. from the University of Chicago Booth School of Business, is a Fellow of the LIMRA Retirement Income Institute, and is the author of Maximize Your Medicare. Biographical details reflect public profiles; this profile does not assert GH² Investments registration or availability.",
+    text: "Jae W. Oh is the Founder & Managing Principal of GH2 Benefits and holds the CFP®, CLU® and ChFC® designations. Jae earned a B.A. from the University of Michigan, Ann Arbor and an M.B.A. from the University of Chicago Booth School of Business, is a Fellow of the LIMRA Retirement Income Institute, and is the author of Maximize Your Medicare. Biographical details reflect public profiles; this profile does not assert GH2 Investments registration or availability.",
     image: "near-window",
   },
   values: {

@@ -2,30 +2,32 @@ export const servicesHero = {
   eyebrow: "Services",
   headline: "Services built around *one plan*: yours.",
   intro:
-    "Most people don't need more products. They need someone to connect the pieces. These are the areas GH² Investments plans to cover once it launches; no services are offered today.",
+    "Most people don't need more products. They need someone to connect the pieces. These are the areas GH2 Investments plans to cover once it launches; no services are offered today.",
 };
 
-export const services = [
+export type Service = {
+  title: string;
+  slug: string;
+  image: string;
+  short: string;
+  covers: string[];
+  forWho: string;
+  youGet: string;
+  /** Replaces "You get …" on the homepage card, as in Jae's Dec 2026 copy. */
+  cardNote?: string;
+  /** Replaces "Explore <title>" on the homepage card button. */
+  ctaLabel?: string;
+};
+
+// Services as Jae set them in his Replit project (15 Dec 2026): investment advice
+// from GH2 Investments LLC, planning and insurance through GH2 Benefits LLC.
+export const services: Service[] = [
   {
-    title: "Financial planning",
-    slug: "financial-planning",
-    image: "planning",
-    short: "The foundation: your goals, cash flow and priorities in one plan.",
-    covers: [
-      "goals and timelines",
-      "budgeting and cash flow",
-      "savings and debt strategy",
-      "major purchases",
-      "education funding",
-    ],
-    forWho: "anyone who wants a clear picture and a plan to follow.",
-    youGet: "a written plan, a prioritised action list and regular reviews.",
-  },
-  {
-    title: "Investment management",
+    title: "Investment Advice",
     slug: "investment-management",
     image: "city",
-    short: "Portfolios built for your plan, not a model off the shelf.",
+    short:
+      "We research investment options in light of your objectives, time horizon, income needs, and capacity for risk.",
     covers: [
       "asset allocation",
       "diversified, low-cost portfolios",
@@ -34,10 +36,34 @@ export const services = [
       "ongoing monitoring",
     ],
     forWho: "investors who want discipline and transparency.",
-    youGet: "a clear investment policy, regular reporting and no surprises.",
+    youGet:
+      "We explain our recommendations and their trade-offs. You decide whether to implement them.",
+    cardNote:
+      "We explain our recommendations and their trade-offs. You decide whether to implement them.",
+    ctaLabel: "Explore investment advice",
   },
   {
-    title: "Retirement planning",
+    title: "Financial Planning",
+    slug: "financial-planning",
+    image: "planning",
+    short:
+      "GH2 Benefits LLC helps households organize their goals, cash flow, and financial priorities.",
+    covers: [
+      "goals and timelines",
+      "budgeting and cash flow",
+      "savings and debt strategy",
+      "major purchases",
+      "education funding",
+    ],
+    forWho: "anyone who wants a clear picture and a plan to follow.",
+    youGet:
+      "Ask GH2 Benefits LLC what the planning engagement includes and how follow-up works.",
+    cardNote:
+      "Ask GH2 Benefits LLC what the planning engagement includes and how follow-up works.",
+    ctaLabel: "Explore planning at GH2 Benefits",
+  },
+  {
+    title: "Retirement Planning",
     slug: "retirement-planning",
     image: "near-window",
     short: "When you can stop, how much you can spend, and what to draw first.",
@@ -51,22 +77,28 @@ export const services = [
     youGet: "a retirement income plan you can actually live on.",
   },
   {
-    title: "Tax planning",
-    slug: "tax-planning",
+    title: "Insurance Planning",
+    slug: "insurance-planning",
     image: "work-table",
-    short: "Year-round, forward-looking tax strategy.",
+    short:
+      "Evaluate coverage that protects your household income, health, and long-term plans.",
     covers: [
-      "multi-year tax projections",
-      "timing of income and deductions",
-      "Roth conversions",
-      "federal and state taxes",
-      "coordination with your accountant",
+      "life insurance review",
+      "disability and income protection",
+      "long-term care considerations",
+      "Medicare and ACA health coverage",
+      "coordination through GH2 Benefits LLC",
     ],
-    forWho: "anyone whose tax bill feels bigger than it should be.",
-    youGet: "a yearly tax plan and a list of actions before deadlines.",
+    forWho:
+      "households reviewing how coverage fits alongside retirement and investment goals.",
+    youGet:
+      "Ask GH2 Benefits LLC about insurance options, trade-offs, and coverage coordination.",
+    cardNote:
+      "Ask GH2 Benefits LLC about insurance options, trade-offs, and coverage coordination.",
+    ctaLabel: "Explore insurance planning",
   },
   {
-    title: "Estate & legacy planning",
+    title: "Estate & Legacy Planning",
     slug: "estate-planning",
     image: "architecture",
     short: "Make sure the right people receive what you intend.",
@@ -116,5 +148,5 @@ export const serviceFees = {
     },
   ],
   heading: "How fees will work",
-  text: "GH² Investments is not yet active, so no fee schedule exists today. Before any engagement, fees, conflicts of interest and services will be disclosed in writing, including Form ADV and Form CRS where required.",
+  text: "GH2 Investments is not yet active, so no fee schedule exists today. Before any engagement, fees, conflicts of interest and services will be disclosed in writing, including Form ADV and Form CRS where required.",
 };

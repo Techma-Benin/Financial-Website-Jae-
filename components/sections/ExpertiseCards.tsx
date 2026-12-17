@@ -1,13 +1,4 @@
-import {
-  BadgeCheck,
-  FileCheck2,
-  FileSignature,
-  Network,
-  ScrollText,
-  ShieldCheck,
-  UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+import { BadgeCheck, ShieldCheck, UsersRound } from "lucide-react";
 import Image from "next/image";
 import { Parallax } from "@/components/motion/Parallax";
 import type { CSSProperties, ReactNode } from "react";
@@ -91,30 +82,29 @@ function TaxMock() {
 
 function FamilyMock() {
   const nodes = [
-    { label: "Will", Icon: FileSignature },
-    { label: "Trust", Icon: ShieldCheck },
-    { label: "Beneficiaries", Icon: UsersRound },
+    { label: "People you support", Icon: UsersRound },
+    { label: "Beneficiary goals", Icon: ShieldCheck },
   ];
   return (
     <div className="w-full max-w-sm">
       <div className={`mx-auto w-fit px-5 py-2.5 text-sm font-medium ${glassSurface}`}>
-        You
+        Your household
       </div>
-      <div className="relative mx-auto h-8 w-2/3">
+      <div className="relative mx-auto h-8 w-1/2">
         <span className="reveal-col absolute left-1/2 top-0 h-4 w-px bg-white/65" />
         <span className="reveal-bar absolute inset-x-0 top-4 h-px bg-white/65" />
-        {["left-0", "left-1/2", "right-0"].map((position) => (
+        {["left-0", "right-0"].map((position) => (
           <span
             key={position}
             className={`reveal-col absolute top-4 h-4 w-px bg-white/65 ${position}`}
           />
         ))}
       </div>
-      <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+      <ul className="grid grid-cols-2 gap-3">
         {nodes.map(({ label, Icon }, index) => (
           <li
             key={label}
-            className={`reveal-fade px-0.5 py-3 text-center text-[clamp(0.625rem,3vw,0.75rem)] font-medium sm:px-2 sm:text-sm ${glassSurface}`}
+            className={`reveal-fade px-3 py-3 text-center text-xs font-medium sm:text-sm ${glassSurface}`}
             style={d(0.25 + index * 0.12)}
           >
             <Icon className="mx-auto mb-1.5 text-neutral-900" size={20} aria-hidden />
@@ -122,71 +112,88 @@ function FamilyMock() {
           </li>
         ))}
       </ul>
-      <p className="reveal-fade mx-auto mt-4 w-fit rounded-md bg-white/65 px-3 py-1.5 text-center text-xs text-neutral-900 backdrop-blur-md" style={d(0.8)}>
-        Reviewed with your attorney
+      <p className="reveal-fade mx-auto mt-4 w-fit rounded-md bg-white/65 px-3 py-1.5 text-center text-xs text-neutral-900 backdrop-blur-md" style={d(0.6)}>
+        Questions for your attorney
       </p>
     </div>
   );
 }
 
-function TeamMock() {
-  const people = [
-    ["Accountant", "left-[4%] top-[8%]"],
-    ["Attorney", "right-[4%] top-[8%]"],
-    ["Insurance", "left-[4%] bottom-[8%]"],
-    ["Research", "right-[4%] bottom-[8%]"],
-  ] as const;
+// Interconnected planning topics, as in Jae's Replit project: every node links to every other.
+const diagramNodes = [
+  { label: "FEDERAL & STATE TAX", x: 220, y: 32, w: 174 },
+  { label: "§72(t) WINDOWS", x: 102, y: 88, w: 136 },
+  { label: "SOCIAL SECURITY", x: 338, y: 88, w: 140 },
+  { label: "ROTH CONVERSIONS", x: 88, y: 198, w: 158 },
+  { label: "ACA CREDITS", x: 352, y: 198, w: 120 },
+  { label: "RMDs", x: 156, y: 276, w: 72 },
+  { label: "IRMAA", x: 284, y: 276, w: 78 },
+] as const;
+
+const diagramEdges = diagramNodes.flatMap((from, i) =>
+  diagramNodes.slice(i + 1).map((to, j) => ({
+    key: `${i}-${i + 1 + j}`,
+    x1: from.x,
+    y1: from.y,
+    x2: to.x,
+    y2: to.y,
+  })),
+);
+
+function HouseholdDiagram() {
   return (
-    <div className="relative h-full min-h-60 w-full max-w-sm">
+    <div className="mx-auto w-full max-w-[27rem]">
       <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="absolute inset-0 size-full"
-        aria-hidden="true"
+        viewBox="0 0 440 310"
+        className="h-auto w-full overflow-visible"
+        role="img"
+        aria-label="Interconnected retirement planning diagram linking Federal and State Tax, Section 72(t) Windows, Social Security, Roth Conversions, ACA Credits, RMDs, and IRMAA."
       >
-        {[
-          [18, 18],
-          [82, 18],
-          [18, 82],
-          [82, 82],
-        ].map(([x, y]) => (
-          <line
-            key={`${x}-${y}`}
-            x1="50"
-            y1="50"
-            x2={x}
-            y2={y}
-            stroke="rgb(255 255 255 / .65)"
-            strokeWidth="1"
-            strokeDasharray="3 3"
-            vectorEffect="non-scaling-stroke"
-          />
+        <g stroke="rgb(226 232 240 / 0.55)" strokeWidth="1.25">
+          {diagramEdges.map(({ key, x1, y1, x2, y2 }) => (
+            <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} />
+          ))}
+        </g>
+        {diagramNodes.map(({ label, x, y, w }, index) => (
+          <g key={label} className="reveal-fade" style={d(index * 0.07)}>
+            <rect
+              x={x - w / 2}
+              y={y - 15}
+              width={w}
+              height={30}
+              rx={15}
+              fill="#0e1c30"
+              fillOpacity="0.94"
+              stroke="rgb(255 255 255 / 0.24)"
+              strokeWidth="1"
+            />
+            <text
+              x={x}
+              y={y + 0.5}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#ffffff"
+              fontSize="10.5"
+              fontWeight="600"
+              letterSpacing="0.08em"
+              className="font-sans"
+            >
+              {label}
+            </text>
+          </g>
         ))}
       </svg>
-      <div className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/60 text-sm font-semibold text-neutral-900 shadow-[0_0_0_8px_rgb(255_255_255/0.2)] backdrop-blur-md">
-        Jae
-      </div>
-      {people.map(([label, position], index) => (
-        <span
-          key={label}
-          className={`reveal-fade absolute px-3.5 py-1.5 text-sm font-medium ${glassSurface} ${position}`}
-          style={d(0.15 * index)}
-        >
-          {label}
-        </span>
-      ))}
     </div>
   );
 }
 
-export const mocks: { label: string; Icon: LucideIcon; mock: ReactNode }[] = [
-  { label: "The plan", Icon: BadgeCheck, mock: <PlanMock /> },
-  { label: "Taxes", Icon: ScrollText, mock: <TaxMock /> },
-  { label: "Family & estate", Icon: FileCheck2, mock: <FamilyMock /> },
-  { label: "Coordination", Icon: Network, mock: <TeamMock /> },
-];
-
-export const images = ["planning", "city", "consultation", "work-table"];
+/** The visual of each expertise panel, by the `visual` key in content/home.ts. */
+export const mocks = {
+  together: <HouseholdDiagram />,
+  foresight: <TaxMock />,
+  clarity: <PlanMock />,
+  legacy: <FamilyMock />,
+} satisfies Record<(typeof cards)[number]["visual"], ReactNode>;
 
 export function ExpertiseCards() {
   return (
@@ -209,12 +216,12 @@ export function ExpertiseCards() {
         </div>
 
         <ul role="list" className="grid grid-cols-1 gap-8 lg:col-span-7 lg:gap-12">
-          {cards.map((card, index) => (
+          {cards.map((card) => (
             <li key={card.number}>
               <InView className="relative isolate flex min-h-80 w-full flex-col justify-between gap-6 overflow-hidden rounded-xl bg-night p-5 text-white sm:min-h-96 sm:p-8">
                 <Parallax className="absolute inset-0 -z-20" amount={7}>
                   <Image
-                    src={`/images/${images[index]}.webp`}
+                    src={`/images/${card.image}.webp`}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 55vw, 100vw"
@@ -240,7 +247,7 @@ export function ExpertiseCards() {
                   </div>
                 </div>
                 <div className="flex w-full justify-center sm:justify-end">
-                  {mocks[index].mock}
+                  {mocks[card.visual]}
                 </div>
               </InView>
             </li>

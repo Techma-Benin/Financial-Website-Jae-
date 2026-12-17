@@ -20,7 +20,7 @@ export const INTRO = home.hero.intro;
 /** The four quick links of the homepage hero (same as components/sections/Hero.tsx). */
 export const QUICK_LINKS = [
   { title: "Retirement income", line: "Know when you can stop", href: "/services#retirement-planning", Icon: BadgeCheck },
-  { title: "Tax planning", line: "Fewer surprises each year", href: "/services#tax-planning", Icon: ScrollText },
+  { title: "Insurance planning", line: "Coverage that fits your plan", href: "/services#insurance-planning", Icon: ScrollText },
   { title: "Social Security & Medicare", line: "Timing that fits together", href: "/services#social-security-medicare", Icon: PiggyBank },
   { title: "Estate & legacy", line: "Protect what you build", href: "/services#estate-planning", Icon: Landmark },
 ] as const;

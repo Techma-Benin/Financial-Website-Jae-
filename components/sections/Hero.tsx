@@ -1,26 +1,79 @@
 "use client";
 
 /**
- * Homepage hero, from the former landing-lab version B · Éditorial, which Jae chose on the
- * 11 Dec 2026 call: a full-height photo in a framed panel, the title set low on
- * the left, the call to action on the right. On load the frame opens, the photo
- * settles and the title rises line by line; on scroll the photo drifts and the
- * frame closes in a little. Reduced motion shows everything still.
+ * Homepage hero as in Jae's Replit project (Dec 2026): a framed, full-height
+ * looping video (a still photo on phones and for reduced motion), a small
+ * eyebrow, two statements that fade into each other ("Great Hope." and "Great
+ * Humanity."), one button and two dots to pick a statement. On load the frame
+ * opens and the picture settles; on scroll the picture drifts and the frame
+ * closes in a little. With reduced motion everything stays still and the first
+ * statement is shown.
  */
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { ButtonLink } from "@/components/ui/Button";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
-import { gsap, gsapEaseOut, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, gsapEaseOut, useGSAP } from "@/lib/gsap";
 
-const plain = (s: string) => s.replace(/\*/g, "");
+/** Each statement stays on screen this long, the fade included (Jae's values). */
+const HOLD_MS = 5200;
+const FADE_MS = 900;
+
+const query = "(max-width: 767px)";
+function subscribe(notify: () => void) {
+  const media = window.matchMedia(query);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
+/** Phones get the still photo, so they never download the video. */
+function useIsMobile() {
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => true,
+  );
+}
 
 export function Hero() {
   const { hero } = home;
-  const lines = plain(hero.headline).split(/(?<=\.)\s+/);
   const root = useRef<HTMLElement>(null);
+  const fadeTimer = useRef<number | null>(null);
+  const reduced = useReducedMotion();
+  const mobile = useIsMobile();
+  const [slide, setSlide] = useState(0);
+  const [visible, setVisible] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const current = hero.slides[slide];
+  const showVideo = !mobile && !reduced;
+
+  const goTo = (next: number) => {
+    if (fadeTimer.current !== null) window.clearTimeout(fadeTimer.current);
+    setVisible(false);
+    fadeTimer.current = window.setTimeout(() => {
+      setSlide(next);
+      setVisible(true);
+      fadeTimer.current = null;
+    }, FADE_MS);
+  };
+
+  useEffect(() => {
+    if (paused || reduced) return;
+    const timer = window.setTimeout(
+      () => goTo((slide + 1) % hero.slides.length),
+      HOLD_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [slide, paused, reduced, hero.slides.length]);
+
+  useEffect(
+    () => () => {
+      if (fadeTimer.current !== null) window.clearTimeout(fadeTimer.current);
+    },
+    [],
+  );
 
   useGSAP(
     () => {
@@ -40,24 +93,13 @@ export function Hero() {
           { scale: 1.18 },
           { scale: 1, duration: 2.2, ease: gsapEaseOut },
         );
-        const split = SplitText.create(".hero-heading", {
-          type: "lines",
-          mask: "lines",
-        });
-        gsap.from(split.lines, {
-          yPercent: 110,
-          duration: 1.2,
-          ease: gsapEaseOut,
-          stagger: 0.1,
-          delay: 0.5,
-        });
-        gsap.from(".hero-side > *", {
+        gsap.from(".hero-content > *", {
           y: 24,
           opacity: 0,
           duration: 1,
-          stagger: 0.1,
+          stagger: 0.12,
           ease: gsapEaseOut,
-          delay: 0.8,
+          delay: 0.6,
         });
         const scroll = {
           trigger: root.current,
@@ -75,7 +117,6 @@ export function Hero() {
           ease: "none",
           scrollTrigger: scroll,
         });
-        return () => split.revert();
       });
     },
     { scope: root },
@@ -88,35 +129,94 @@ export function Hero() {
       data-home-hero
       className="bg-paper px-3 pt-3 sm:px-4 sm:pt-4"
     >
-      <div className="hero-frame relative h-[calc(100svh-1.5rem)] min-h-[40rem] overflow-hidden rounded-xl">
-        <Image
-          src="/hero-lab/couple-balcony.webp"
-          alt="An older couple standing close on a balcony in early morning light."
-          fill
-          priority
-          sizes="100vw"
-          className="hero-photo object-cover object-[62%_40%]"
+      <div className="hero-frame relative h-[calc(100svh-1.5rem)] min-h-[40rem] overflow-hidden rounded-xl bg-night">
+        {showVideo ? (
+          <video
+            src={hero.video}
+            poster={hero.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-right"
+          />
+        ) : (
+          <Image
+            src={hero.poster}
+            alt={hero.posterAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="hero-photo object-cover object-[88%_25%] md:object-right"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_50%,rgb(10_18_30/0.54)_0%,rgb(10_18_30/0.22)_65%,rgb(10_18_30/0.38)_100%),linear-gradient(0deg,rgb(10_18_30/0.56)_0%,rgb(10_18_30/0.12)_50%,rgb(10_18_30/0.26)_100%)]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(10_18_30/0.72)_0%,rgb(10_18_30/0.15)_50%,rgb(10_18_30/0.25)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 grid items-end gap-8 p-6 text-white sm:p-10 md:grid-cols-[1.7fr_1fr] md:p-14">
-          <h1
-            id="home-heading"
-            className="hero-heading font-heading text-[clamp(2.8rem,6.2vw,6.6rem)] leading-[0.96] tracking-[-0.035em]"
+
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-16 text-center text-white sm:px-10">
+          <div
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+            className="hero-content flex max-w-4xl flex-col items-center"
           >
-            {lines.map((line, i) => (
-              <span key={line}>
-                {line}
-                {i < lines.length - 1 && <br />}
-              </span>
-            ))}
-          </h1>
-          <div className="hero-side md:pb-3">
-            <ButtonLink href={site.hello.href} variant="gold">
-              {hero.primary}
-            </ButtonLink>
-            <p className="mt-6 max-w-md text-[16px] leading-relaxed text-white/85">
-              {hero.intro}
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-sm">
+              {hero.title}
             </p>
+
+            <div
+              aria-live="polite"
+              className="mt-5 flex min-h-[10.5rem] w-full flex-col items-center justify-center transition-opacity ease-out sm:min-h-[12.5rem]"
+              style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
+            >
+              <h1
+                id="home-heading"
+                className="font-heading text-[clamp(3rem,7.2vw,6.6rem)] leading-none tracking-[-0.03em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.38)]"
+              >
+                {current.headline}
+              </h1>
+              <p className="mt-4 max-w-2xl text-[clamp(1.15rem,2.2vw,1.7rem)] tracking-[-0.01em] text-white/90 drop-shadow-[0_2px_14px_rgba(0,0,0,0.4)]">
+                {current.subcaption}
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-col items-center gap-5">
+              <ButtonLink href={site.hello.href} variant="gold">
+                {hero.primary}
+              </ButtonLink>
+              <div
+                role="group"
+                aria-label="Hero statements"
+                className="flex items-center gap-1"
+              >
+                {hero.slides.map(({ headline }, index) => {
+                  const active = index === slide;
+                  return (
+                    <button
+                      key={headline}
+                      type="button"
+                      aria-label={`Show ${headline}`}
+                      aria-pressed={active}
+                      onClick={() => {
+                        if (!active) goTo(index);
+                      }}
+                      className="grid h-6 w-9 place-items-center"
+                    >
+                      <span
+                        className={`h-2 rounded-full transition-all duration-500 ${
+                          active ? "w-8 bg-gold" : "w-2 bg-white/45"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,33 +1,34 @@
+// Questions as Jae reworded them in his Replit project (15 Dec 2026).
 export const faq = [
   {
     id: "1",
-    title: "Is GH² Investments active?",
-    text: "No. GH² Investments is a planned advisory brand and is not yet active. No advisory services are currently offered.",
+    title: "Is GH2 Investments accepting clients?",
+    text: "GH2 Investments LLC is accepting inquiries for non-discretionary investment advice. Contact us to discuss scope and availability.",
   },
   {
     id: "2",
-    title: "What does a financial planner actually do?",
-    text: "A planner looks at your whole financial picture (savings, taxes, retirement income, health coverage and estate) and turns it into clear priorities, then helps you review them as life changes.",
+    title: "Which GH2 company should I contact?",
+    text: "Contact GH2 Investments LLC for non-discretionary investment advice. Contact GH2 Benefits LLC for financial planning or insurance.",
   },
   {
     id: "3",
-    title: "Do I need you if I already have an accountant or an attorney?",
-    text: "They stay in your corner. The aim is to help related tax, legal and retirement decisions point in the same direction.",
+    title: "How does investment advice fit with my accountant's or attorney's work?",
+    text: "We consider relevant tax and legal information when making investment recommendations. Your accountant and attorney advise you on tax and legal matters.",
   },
   {
     id: "4",
-    title: "How will fees work?",
-    text: "No fee schedule exists yet. Before any engagement, fees, conflicts of interest and services will be reviewed with you in writing.",
+    title: "How are advisory fees disclosed?",
+    text: "Before you engage GH2 Investments LLC, review the applicable services, fees, and material conflicts in the firm's disclosures and advisory agreement.",
   },
   {
     id: "5",
-    title: "What would working together look like?",
-    text: "An introductory conversation, discovery, a review of scope and disclosures, secure onboarding, then reviews on a rhythm we agree together.",
+    title: "What does non-discretionary advice mean for me?",
+    text: "We make investment recommendations and explain our reasoning. You retain control of your accounts and decide whether to act.",
   },
   {
     id: "6",
     title: "Who is this for?",
-    text: "People approaching or in retirement who want related decisions looked at together, in plain language.",
+    text: "Households looking for investment guidance and who want to make their own investment decisions, including people approaching or already in retirement.",
   },
   {
     id: "7",

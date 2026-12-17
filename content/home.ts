@@ -1,63 +1,87 @@
 export const home = {
   hero: {
-    eyebrow: "GH² Investments",
-    // Homepage hero, in Jae's words (Replit chat, 2–4 Dec 2026): a fixed title, two rotating lines, no paragraph.
-    title: "GH² Investments",
+    eyebrow: "GH2 Investments",
+    // Homepage hero as in Jae's Replit project (Dec 2026): a looping video, a small
+    // eyebrow, two statements that fade into each other, and one button. No paragraph.
+    title: "GH2 Investments",
+    slides: [
+      { headline: "Great Hope.", subcaption: "to pursue your dreams" },
+      {
+        headline: "Great Humanity.",
+        subcaption: "to be treated with dignity and respect",
+      },
+    ],
     lines: [
       "Great Hope: To pursue your dreams",
       "Great Humanity: To be treated with dignity and respect",
     ],
     headline: "Great Hope. *Great Humanity.*",
-    intro:
-      "To pursue your lifetime dreams, and to be treated with dignity and respect. Retirement planning that looks at your whole financial picture.",
+    intro: "To pursue your dreams, and to be treated with dignity and respect.",
     primary: "Start a conversation",
     secondary: "Explore our approach",
     note: "A planned advisory brand · Not yet active",
     image: "consultation",
+    video: "/hero-lab/hero-households.mp4",
+    poster: "/hero-lab/hero-households-poster.jpg",
+    posterAlt: "An older couple laughing together beside a sunlit window.",
   },
   expertise: {
     eyebrow: "Our expertise",
-    headline: "Simple on the front. *Serious* behind it.",
-    // Intro and slider layout follow Jae's clone (Dec 2026): a big word per panel, "01 · What you see".
+    // Words and panels as in Jae's Replit project (15 Dec 2026), now about how
+    // GH2 Investments researches investment decisions.
+    headline: "How we research investment decisions",
     intro:
-      "You see a clear plan and a friendly face. Behind every page is careful, technical work. Here is what you see, and what we do behind the scenes.",
+      "Two households with the same portfolio balance can have different income needs, healthcare costs, and capacity for risk. We start with those differences and research how investment options fit each household.",
     panelLabel: "What you see",
     behindLabel: "Behind it",
-    // The four words from Jae's clone (checked on his preview, 11 Dec 2026).
-    words: ["Clarity", "Foresight", "Legacy", "Together"],
+    words: [
+      "Start with the household",
+      "Consider the timing of income",
+      "Understand the recommendation",
+      "Legacy",
+    ],
     cards: [
       {
         number: "1",
-        frontTitle: "A plan you can actually read",
-        frontLine:
-          "Your goals, priorities and next steps on a few clear pages.",
+        visual: "together" as const,
+        image: "work-table",
+        frontTitle: "Start with the household",
+        frontLine: "Begin with the facts that shape your investment decisions.",
         backTitle: "Behind it",
         backText:
-          "Cash-flow modelling, scenario testing and retirement projections behind every line of the plan.",
+          "We consider income needs, healthcare costs, and tax circumstances when they affect an investment recommendation.",
       },
       {
         number: "2",
-        frontTitle: "Fewer tax surprises",
-        frontLine: "We look ahead, not just at filing season.",
+        visual: "foresight" as const,
+        image: "city",
+        frontTitle: "Consider the timing of income",
+        frontLine:
+          "The timing of income and withdrawals can affect investment choices.",
         backTitle: "Behind it",
         backText:
-          "Multi-year tax projections, timing of income and withdrawals, Roth conversions and coordination with your accountant.",
+          "When evaluating investment options, we consider relevant tax assumptions. Review tax decisions with your tax professional.",
       },
       {
         number: "3",
+        visual: "clarity" as const,
+        image: "planning",
+        frontTitle: "Understand the recommendation",
+        frontLine:
+          "See how the recommendation relates to your goals, what assumptions it depends on, and what you would need to decide.",
+        backTitle: "Behind it",
+        backText:
+          "We compare investment options and explain the assumptions and trade-offs that matter to your decision.",
+      },
+      {
+        number: "4",
+        visual: "legacy" as const,
+        image: "consultation",
         frontTitle: "Your family, protected",
         frontLine: "Who receives what, and who decides when you can't.",
         backTitle: "Behind it",
         backText:
-          "A review of wills, trusts and beneficiaries, with gaps flagged and resolved alongside your attorney.",
-      },
-      {
-        number: "4",
-        frontTitle: "One person who sees everything",
-        frontLine: "No more repeating your story to every adviser.",
-        backTitle: "Behind it",
-        backText:
-          "Related decisions are considered together, with one shared record of every choice.",
+          "We consider relevant family and beneficiary goals when discussing investments. Review legal documents and estate decisions with your attorney.",
       },
     ],
   },
@@ -66,7 +90,7 @@ export const home = {
     // Wording from docs/04-content.md, as used in Jae's clone.
     headline: "Everything your money touches, *in one place*.",
     intro:
-      "Start with one question or bring us the whole picture. Every service connects back to the same plan.",
+      "GH2 Investments LLC provides exclusively non-discretionary investment advice. You retain control of your accounts and decide whether to act on our recommendations. GH2 Benefits LLC separately provides financial planning and insurance services.",
     link: "See all services",
     endTitle: "See every service",
     endLink: "All services",
@@ -107,7 +131,7 @@ export const home = {
     eyebrow: "Who you'll work with",
     headline: "A real person, *not a call centre*.",
     intro:
-      "Jae W. Oh is the Founder & Managing Principal of GH2 Benefits and the author of Maximize Your Medicare. The aim of GH² Investments is to give individuals and families careful, joined-up retirement planning, explained in plain language.",
+      "Jae W. Oh is the Founder & Managing Principal of GH2 Benefits and the author of Maximize Your Medicare. The aim of GH2 Investments is to give individuals and families careful, joined-up retirement planning, explained in plain language.",
     quote:
       '"Before the numbers, there\'s your story."',
     pillars: [
@@ -136,11 +160,11 @@ export const home = {
   },
   faq: {
     eyebrow: "Questions",
-    headline: "Good questions, *straight answers*.",
+    headline: "Questions about working with GH2",
   },
   band: {
-    headline: "Could your retirement choices work *better together*?",
-    text: "Tell us a little about yourself. This site is a pre-launch preview, and no services are currently offered.",
-    button: "Say hello",
+    headline: "Have a question about your investments?",
+    text: "Ask about the scope and availability of investment advice from GH2 Investments LLC. For financial planning or insurance, contact GH2 Benefits LLC.",
+    button: "Contact GH2 Investments",
   },
 };

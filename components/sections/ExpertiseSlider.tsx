@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
-import { images, mocks } from "@/components/sections/ExpertiseCards";
+import { mocks } from "@/components/sections/ExpertiseCards";
 import { Headline } from "@/components/ui/Headline";
 import { home } from "@/content/home";
 
@@ -15,12 +15,12 @@ const { headline, intro, cards, words, panelLabel, behindLabel } =
 /** Time each panel stays on screen, the dissolve included (Jae: 9 s, 2 s dissolve). */
 const HOLD_MS = 9000;
 
-/** One frame colour per panel, from the GH² palette. */
+/** One frame colour per panel, alternating as in Jae's Replit project. */
 const frames = [
   { bg: "bg-mist", dark: false },
-  { bg: "bg-gold-soft", dark: false },
   { bg: "bg-night", dark: true },
-  { bg: "bg-line", dark: false },
+  { bg: "bg-mist", dark: false },
+  { bg: "bg-night", dark: true },
 ];
 
 /**
@@ -66,6 +66,14 @@ export function ExpertiseSlider() {
     setActive((index) => (index + step + count) % count);
   const frame = frames[active % frames.length];
   const word = words[active] ?? "";
+  // Multi-word panels wrap word by word; each word keeps the letter-by-letter roll-in.
+  const wordTokens = word.split(" ").reduce<
+    { token: string; start: number; last: boolean }[]
+  >((list, token, index, all) => {
+    const prev = list[list.length - 1];
+    const start = prev ? prev.start + prev.token.length + 1 : 0;
+    return [...list, { token, start, last: index === all.length - 1 }];
+  }, []);
   const number = (index: number) => String(index + 1).padStart(2, "0");
 
   return (
@@ -108,28 +116,40 @@ export function ExpertiseSlider() {
               <p
                 key={active}
                 aria-live={running ? "off" : "polite"}
-                className="expertise-word font-heading text-[clamp(2.75rem,5.4vw,6.25rem)] leading-[0.95] tracking-tight"
+                className={`expertise-word font-heading tracking-tight ${
+                  word.includes(" ")
+                    ? "text-[clamp(2.25rem,3.9vw,4.1rem)] leading-[1.05]"
+                    : "text-[clamp(2.75rem,5.4vw,6.25rem)] leading-[0.95]"
+                }`}
               >
                 <span className="sr-only">{word}.</span>
                 <span
                   aria-hidden="true"
-                  className="inline-flex overflow-hidden pb-[0.12em]"
+                  className="inline-flex flex-wrap gap-x-[0.26em] overflow-hidden pb-[0.12em]"
                 >
-                  {[...word].map((char, index) => (
-                    <span
-                      key={index}
-                      className="expertise-word__char inline-block"
-                      style={{ animationDelay: `${index * 45}ms` }}
-                    >
-                      {char}
+                  {wordTokens.map(({ token, start, last }) => (
+                    <span key={start} className="inline-flex">
+                      {[...token].map((char, index) => (
+                        <span
+                          key={index}
+                          className="expertise-word__char inline-block"
+                          style={{ animationDelay: `${(start + index) * 30}ms` }}
+                        >
+                          {char}
+                        </span>
+                      ))}
+                      {last && (
+                        <span
+                          className="expertise-word__char inline-block text-gold"
+                          style={{
+                            animationDelay: `${(start + token.length) * 30}ms`,
+                          }}
+                        >
+                          .
+                        </span>
+                      )}
                     </span>
                   ))}
-                  <span
-                    className="expertise-word__char inline-block text-gold"
-                    style={{ animationDelay: `${word.length * 45}ms` }}
-                  >
-                    .
-                  </span>
                 </span>
               </p>
 
@@ -223,7 +243,7 @@ export function ExpertiseSlider() {
                   className="expertise-card absolute inset-0 isolate flex flex-col justify-between gap-6 overflow-hidden rounded-xl bg-night p-6 text-white shadow-2xl shadow-black/25 sm:p-8"
                 >
                   <Image
-                    src={`/images/${images[index]}.webp`}
+                    src={`/images/${card.image}.webp`}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"
@@ -245,7 +265,7 @@ export function ExpertiseSlider() {
                     </div>
                   </div>
                   <div className="flex w-full justify-center sm:justify-end">
-                    {mocks[index].mock}
+                    {mocks[card.visual]}
                   </div>
                 </article>
               );

@@ -91,12 +91,14 @@ export function ServicesAccordion() {
                 </button>
 
                 {/* Closed: the title runs up the card on desktop, across it on phones. */}
-                <p
+                <div
                   aria-hidden="true"
-                  className="services-accordion__closed pointer-events-none absolute bottom-0 left-0 px-5 pb-6 font-heading text-[1.35rem] leading-tight max-md:top-0 max-md:flex max-md:items-center max-md:pl-14 max-md:pr-16 max-md:text-[1.15rem] md:px-7 md:[writing-mode:vertical-rl] md:rotate-180 md:text-[1.6rem]"
+                  className="services-accordion__closed pointer-events-none absolute inset-x-0 bottom-0 font-heading text-[1.35rem] leading-tight max-md:top-0 max-md:flex max-md:items-center max-md:pl-14 max-md:pr-16 max-md:text-[1.15rem] md:top-20 md:bottom-6 md:flex md:items-center md:justify-center md:px-3 md:text-[1.45rem]"
                 >
-                  {service.title}
-                </p>
+                  <span className="md:[writing-mode:vertical-rl] md:rotate-180 md:text-center">
+                    {service.title}
+                  </span>
+                </div>
 
                 {/* Open: the full card. */}
                 <div

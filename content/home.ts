@@ -103,27 +103,27 @@ export const home = {
       {
         number: "01",
         title: "Introductory conversation",
-        text: "A first conversation with no pressure, to hear what is on your mind.",
+        text: "A first conversation with no pressure.",
       },
       {
         number: "02",
         title: "Discovery & intake",
-        text: "Your priorities, decision-makers, timing and financial situation.",
+        text: "Priorities, decision-makers, timing and financial situation.",
       },
       {
         number: "03",
         title: "Scope, disclosures & agreement",
-        text: "Services, responsibilities, fees and disclosures reviewed before any commitment.",
+        text: "Services, responsibilities, fees and disclosures are reviewed before any commitment.",
       },
       {
         number: "04",
         title: "Onboarding & documents",
-        text: "Documents and account information gathered securely, only after you agree.",
+        text: "Documents and account information are gathered securely, only after you agree.",
       },
       {
         number: "05",
         title: "Ongoing relationship & review",
-        text: "A review rhythm we set together, and a call whenever life changes.",
+        text: "A review rhythm that you and your adviser agree on.",
       },
     ],
   },

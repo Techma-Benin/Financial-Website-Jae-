@@ -6,9 +6,14 @@ import { InsightsRow } from "@/components/sections/InsightsRow";
 import { SayHelloBand } from "@/components/sections/SayHelloBand";
 import { ServicesAccordion } from "@/components/sections/ServicesAccordion";
 import { home } from "@/content/home";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({ ...home.hero, path: "/" });
+/** The tab reads "GH2 Investments" on the homepage, as in Jae's project. */
+export const metadata = {
+  ...pageMetadata({ ...home.hero, path: "/" }),
+  title: { absolute: site.name },
+};
 
 const sections = [
   ["hero", Hero],

@@ -47,7 +47,17 @@ export function Hero() {
   const [visible, setVisible] = useState(true);
   const [paused, setPaused] = useState(false);
   const current = hero.slides[slide];
-  const showVideo = !mobile && !reduced;
+  // Jae wants the video on every desktop, so it plays even when the system asks
+  // for reduced motion; those visitors get a pause button (WCAG 2.2.2).
+  const showVideo = !mobile;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) void video.play();
+    else video.pause();
+  };
 
   const goTo = (next: number) => {
     if (fadeTimer.current !== null) window.clearTimeout(fadeTimer.current);
@@ -132,6 +142,9 @@ export function Hero() {
       <div className="hero-frame relative h-[calc(100svh-1.5rem)] min-h-[40rem] overflow-hidden rounded-xl bg-night">
         {showVideo ? (
           <video
+            ref={videoRef}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
             src={hero.video}
             poster={hero.poster}
             autoPlay
@@ -152,6 +165,15 @@ export function Hero() {
             className="hero-photo object-cover object-[88%_25%] md:object-right"
           />
         )}
+        {showVideo && reduced ? (
+          <button
+            type="button"
+            onClick={togglePlay}
+            className="absolute bottom-5 right-5 z-20 rounded-full bg-white/15 px-4 py-2 text-xs font-medium text-white backdrop-blur"
+          >
+            {playing ? "Pause video" : "Play video"}
+          </button>
+        ) : null}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_50%,rgb(10_18_30/0.54)_0%,rgb(10_18_30/0.22)_65%,rgb(10_18_30/0.38)_100%),linear-gradient(0deg,rgb(10_18_30/0.56)_0%,rgb(10_18_30/0.12)_50%,rgb(10_18_30/0.26)_100%)]"

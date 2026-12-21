@@ -2,7 +2,7 @@ export const servicesHero = {
   eyebrow: "Services",
   headline: "Services built around *one plan*: yours.",
   intro:
-    "Most people don't need more products. They need someone to connect the pieces. These are the areas GH2 Investments plans to cover once it launches; no services are offered today.",
+    "Most people don't need more products. They need someone to connect the pieces. These are the areas GH² Investments plans to cover once it launches; no services are offered today.",
 };
 
 export type Service = {
@@ -20,7 +20,7 @@ export type Service = {
 };
 
 // Services as Jae set them in his Replit project (15 Dec 2026): investment advice
-// from GH2 Investments LLC, planning and insurance through GH2 Benefits LLC.
+// from GH² Investments LLC, planning and insurance through GH² Benefits LLC.
 export const services: Service[] = [
   {
     title: "Investment Advice",
@@ -47,7 +47,7 @@ export const services: Service[] = [
     slug: "financial-planning",
     image: "planning",
     short:
-      "GH2 Benefits LLC helps households organize their goals, cash flow, and financial priorities.",
+      "GH² Benefits LLC helps households organize their goals, cash flow, and financial priorities.",
     covers: [
       "goals and timelines",
       "budgeting and cash flow",
@@ -57,10 +57,10 @@ export const services: Service[] = [
     ],
     forWho: "anyone who wants a clear picture and a plan to follow.",
     youGet:
-      "Ask GH2 Benefits LLC what the planning engagement includes and how follow-up works.",
+      "Ask GH² Benefits LLC what the planning engagement includes and how follow-up works.",
     cardNote:
-      "Ask GH2 Benefits LLC what the planning engagement includes and how follow-up works.",
-    ctaLabel: "Explore planning at GH2 Benefits",
+      "Ask GH² Benefits LLC what the planning engagement includes and how follow-up works.",
+    ctaLabel: "Explore planning at GH² Benefits",
   },
   {
     title: "Retirement Planning",
@@ -87,14 +87,14 @@ export const services: Service[] = [
       "disability and income protection",
       "long-term care considerations",
       "Medicare and ACA health coverage",
-      "coordination through GH2 Benefits LLC",
+      "coordination through GH² Benefits LLC",
     ],
     forWho:
       "households reviewing how coverage fits alongside retirement and investment goals.",
     youGet:
-      "Ask GH2 Benefits LLC about insurance options, trade-offs, and coverage coordination.",
+      "Ask GH² Benefits LLC about insurance options, trade-offs, and coverage coordination.",
     cardNote:
-      "Ask GH2 Benefits LLC about insurance options, trade-offs, and coverage coordination.",
+      "Ask GH² Benefits LLC about insurance options, trade-offs, and coverage coordination.",
     ctaLabel: "Explore insurance planning",
   },
   {
@@ -148,5 +148,5 @@ export const serviceFees = {
     },
   ],
   heading: "How fees will work",
-  text: "GH2 Investments is not yet active, so no fee schedule exists today. Before any engagement, fees, conflicts of interest and services will be disclosed in writing, including Form ADV and Form CRS where required.",
+  text: "GH² Investments is not yet active, so no fee schedule exists today. Before any engagement, fees, conflicts of interest and services will be disclosed in writing, including Form ADV and Form CRS where required.",
 };

@@ -62,7 +62,7 @@ export const legal = {
     hero: {
       eyebrow: "Regulatory Disclosures & Transparency",
       intro:
-        "GH2 Investments LLC · Independent Registered Investment Adviser · Ann Arbor, Michigan · CRD No. 343265",
+        "GH² Investments LLC · Independent Registered Investment Adviser · Ann Arbor, Michigan · CRD No. 343265",
       tagline: "Independent Advice. Client Control. Research-Driven Decisions.",
     },
     sections: [
@@ -70,7 +70,7 @@ export const legal = {
         id: "identity",
         toc: "Firm Identity & Regulatory Status",
         eyebrow: "Regulatory status",
-        heading: "GH2 Investments LLC",
+        heading: "GH² Investments LLC",
         subtitle:
           "Independent Registered Investment Adviser · Ann Arbor, Michigan · CRD No. 343265",
         card: {
@@ -80,9 +80,9 @@ export const legal = {
           link: { label: "LARA", href: LARA_URL },
           suffix: ") · CRD No. 343265",
         },
-        text: "GH2 Investments LLC is an investment adviser registered with the State of Michigan through the Department of Licensing and Regulatory Affairs (LARA).",
+        text: "GH² Investments LLC is an investment adviser registered with the State of Michigan through the Department of Licensing and Regulatory Affairs (LARA).",
         more: [
-          "Registration as an investment adviser does not imply endorsement by any regulatory authority or a particular level of skill or training. Advisory services are offered only in jurisdictions where GH2 Investments LLC is registered or otherwise permitted to conduct business.",
+          "Registration as an investment adviser does not imply endorsement by any regulatory authority or a particular level of skill or training. Advisory services are offered only in jurisdictions where GH² Investments LLC is registered or otherwise permitted to conduct business.",
         ],
       },
       {
@@ -128,17 +128,17 @@ export const legal = {
       {
         id: "fiduciary",
         heading: "Fiduciary Responsibility",
-        text: "GH2 Investments LLC provides investment advisory services consistent with its fiduciary obligations under applicable law, including its duties of care and loyalty to advisory clients.",
+        text: "GH² Investments LLC provides investment advisory services consistent with its fiduciary obligations under applicable law, including its duties of care and loyalty to advisory clients.",
       },
       {
         id: "advisory-services",
         heading: "Advisory Services",
-        text: "GH2 Investments LLC provides non-discretionary investment advisory services. Clients retain ultimate authority over investment decisions and responsibility for authorizing and executing transactions in their accounts.",
+        text: "GH² Investments LLC provides non-discretionary investment advisory services. Clients retain ultimate authority over investment decisions and responsibility for authorizing and executing transactions in their accounts.",
       },
       {
         id: "custody",
         heading: "Custody and Client Assets",
-        text: "GH2 Investments LLC does not maintain custody of client assets. Client assets are held at independent financial institutions selected by the client.",
+        text: "GH² Investments LLC does not maintain custody of client assets. Client assets are held at independent financial institutions selected by the client.",
       },
       {
         id: "investment-risk",
@@ -158,7 +158,7 @@ export const legal = {
       {
         id: "separate-entities",
         heading: "Separate Business Activities",
-        text: "GH2 Investments LLC and GH2 Benefits LLC are separate legal entities. Investment advisory services provided by GH2 Investments LLC are distinct from the financial planning and insurance-related services offered by GH2 Benefits LLC. Applicable compensation arrangements and material conflicts of interest are described in the relevant firm disclosures.",
+        text: "GH² Investments LLC and GH² Benefits LLC are separate legal entities. Investment advisory services provided by GH² Investments LLC are distinct from the financial planning and insurance-related services offered by GH² Benefits LLC. Applicable compensation arrangements and material conflicts of interest are described in the relevant firm disclosures.",
       },
       {
         id: "tax-legal",
@@ -168,7 +168,7 @@ export const legal = {
       {
         id: "privacy",
         heading: "Privacy & Data Handling",
-        text: "GH2 Investments LLC respects client and visitor privacy. Please do not transmit confidential personal information, account credentials or sensitive financial information through unsecured communication channels.",
+        text: "GH² Investments LLC respects client and visitor privacy. Please do not transmit confidential personal information, account credentials or sensitive financial information through unsecured communication channels.",
       },
       {
         id: "terms",
@@ -183,7 +183,7 @@ export const legal = {
       {
         id: "using-this-website",
         heading: "Using this website",
-        text: "By using this website you agree to these terms. The website is provided for general information about GH2 Investments and its services, and you agree to use it lawfully and respectfully.",
+        text: "By using this website you agree to these terms. The website is provided for general information about GH² Investments and its services, and you agree to use it lawfully and respectfully.",
       },
       {
         id: "no-individual-advice",
@@ -193,12 +193,12 @@ export const legal = {
       {
         id: "intellectual-property",
         heading: "Intellectual property",
-        text: "The text, graphics and design of this website belong to GH2 Investments. You may read and share links to our articles, but you may not copy or republish them without our written permission.",
+        text: "The text, graphics and design of this website belong to GH² Investments. You may read and share links to our articles, but you may not copy or republish them without our written permission.",
       },
       {
         id: "limitation-of-liability",
         heading: "Limitation of liability",
-        text: "We work to keep this website accurate and available, but we provide it as is. To the fullest extent permitted by law, GH2 Investments is not liable for losses arising from your use of the website or from reliance on its content.",
+        text: "We work to keep this website accurate and available, but we provide it as is. To the fullest extent permitted by law, GH² Investments is not liable for losses arising from your use of the website or from reliance on its content.",
       },
       {
         id: "changes",

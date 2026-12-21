@@ -9,7 +9,7 @@ import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
-/** The tab reads "GH2 Investments" on the homepage, as in Jae's project. */
+/** The tab reads "GH² Investments" on the homepage, as in Jae's project. */
 export const metadata = {
   ...pageMetadata({ ...home.hero, path: "/" }),
   title: { absolute: site.name },

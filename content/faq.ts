@@ -2,13 +2,13 @@
 export const faq = [
   {
     id: "1",
-    title: "Is GH2 Investments accepting clients?",
-    text: "GH2 Investments LLC is accepting inquiries for non-discretionary investment advice. Contact us to discuss scope and availability.",
+    title: "Is GH² Investments accepting clients?",
+    text: "GH² Investments LLC is accepting inquiries for non-discretionary investment advice. Contact us to discuss scope and availability.",
   },
   {
     id: "2",
-    title: "Which GH2 company should I contact?",
-    text: "Contact GH2 Investments LLC for non-discretionary investment advice. Contact GH2 Benefits LLC for financial planning or insurance.",
+    title: "Which GH² company should I contact?",
+    text: "Contact GH² Investments LLC for non-discretionary investment advice. Contact GH² Benefits LLC for financial planning or insurance.",
   },
   {
     id: "3",
@@ -18,7 +18,7 @@ export const faq = [
   {
     id: "4",
     title: "How are advisory fees disclosed?",
-    text: "Before you engage GH2 Investments LLC, review the applicable services, fees, and material conflicts in the firm's disclosures and advisory agreement.",
+    text: "Before you engage GH² Investments LLC, review the applicable services, fees, and material conflicts in the firm's disclosures and advisory agreement.",
   },
   {
     id: "5",

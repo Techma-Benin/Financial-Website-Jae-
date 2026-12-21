@@ -1,9 +1,9 @@
 export const home = {
   hero: {
-    eyebrow: "GH2 Investments",
+    eyebrow: "GH² Investments",
     // Homepage hero as in Jae's Replit project (Dec 2026): a looping video, a small
     // eyebrow, two statements that fade into each other, and one button. No paragraph.
-    title: "GH2 Investments",
+    title: "GH² Investments",
     slides: [
       { headline: "Great Hope.", subcaption: "to pursue your dreams" },
       {
@@ -28,7 +28,7 @@ export const home = {
   expertise: {
     eyebrow: "Our expertise",
     // Words and panels as in Jae's Replit project (15 Dec 2026), now about how
-    // GH2 Investments researches investment decisions.
+    // GH² Investments researches investment decisions.
     headline: "How we research investment decisions",
     intro:
       "Two households with the same portfolio balance can have different income needs, healthcare costs, and capacity for risk. We start with those differences and research how investment options fit each household.",
@@ -90,7 +90,7 @@ export const home = {
     // Wording from docs/04-content.md, as used in Jae's clone.
     headline: "Everything your money touches, *in one place*.",
     intro:
-      "GH2 Investments LLC provides exclusively non-discretionary investment advice. You retain control of your accounts and decide whether to act on our recommendations. GH2 Benefits LLC separately provides financial planning and insurance services.",
+      "GH² Investments LLC provides exclusively non-discretionary investment advice. You retain control of your accounts and decide whether to act on our recommendations. GH² Benefits LLC separately provides financial planning and insurance services.",
     link: "See all services",
     endTitle: "See every service",
     endLink: "All services",
@@ -131,7 +131,7 @@ export const home = {
     eyebrow: "Who you'll work with",
     headline: "A real person, *not a call centre*.",
     intro:
-      "Jae W. Oh is the Founder & Managing Principal of GH2 Benefits and the author of Maximize Your Medicare. The aim of GH2 Investments is to give individuals and families careful, joined-up retirement planning, explained in plain language.",
+      "Jae W. Oh is the Founder & Managing Principal of GH² Benefits and the author of Maximize Your Medicare. The aim of GH² Investments is to give individuals and families careful, joined-up retirement planning, explained in plain language.",
     quote:
       '"Before the numbers, there\'s your story."',
     pillars: [
@@ -160,11 +160,11 @@ export const home = {
   },
   faq: {
     eyebrow: "Questions",
-    headline: "Questions about working with GH2",
+    headline: "Questions about working with GH²",
   },
   band: {
     headline: "Have a question about your investments?",
-    text: "Ask about the scope and availability of investment advice from GH2 Investments LLC. For financial planning or insurance, contact GH2 Benefits LLC.",
-    button: "Contact GH2 Investments",
+    text: "Ask about the scope and availability of investment advice from GH² Investments LLC. For financial planning or insurance, contact GH² Benefits LLC.",
+    button: "Contact GH² Investments",
   },
 };

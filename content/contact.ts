@@ -23,7 +23,7 @@ export const contact = {
     "Estate",
     "Investments",
     "Business",
-    "GH2 EDGE",
+    "GH² EDGE",
     "Something else",
   ],
   button: "Send message",
